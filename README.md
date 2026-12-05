@@ -21,5 +21,18 @@ Python 3.11: with 3.14 numba segfaults inside `librosa.beat.beat_track`.
 `cqt_db` (84 semitones C1–B7), `rms`, `onset`, `beats`, `tempo`. A track is recomputed only if its
 parameters changed (hash stored in each `.npz`). Load with `extract_features.load_features(stem)`.
 
-## Next
-Self-similarity: transposition-invariant chroma SSM with path enhancement, track × track overview.
+## 2. Self-similarity (`ssm.py`, v3)
+```bash
+.venv/bin/python ssm.py --jobs 6          # ~90 s, all 465 track pairs
+.venv/bin/python ssm.py --pair 14 18      # one cross-similarity figure
+.venv/bin/python clips.py --top 10        # listening clips for the strongest pairs
+```
+Log-compressed chroma_cqt, centred per frame and per track, at 5.38 frames/s. Similarity of two
+moments = max over 12 key shifts and 5 tempo slopes of the 7 s diagonal average of frame cosines;
+static windows (held chords) excluded; other keys must beat the threshold by 0.05. Pair score =
+longest continuous shared passage above the 99th percentile. A pair whose matched passages have
+CQT-spectrogram correlation ≥ 0.6 is marked as the *same cue* (same recorded music).
+Outputs in `~/ResearchData/lotr_ssm/v3/`: `tracks.npz`, `overview.npz`, `figures/`, `clips/`.
+
+`ssm_v1.py` (CENS, mostly key/texture) and `ssm_v2.py`/`clips_v2.py` (no static filter, no
+same-cue check) are kept for comparison.
