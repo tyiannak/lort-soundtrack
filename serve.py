@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Serve web/ locally with HTTP Range support (needed to seek inside the audio tracks).
 
-Usage: python3 serve.py [port]   ->  http://127.0.0.1:8780/
+Usage: python3 serve.py [port]   ->  http://localhost:8780/  (use localhost, not 127.0.0.1: YouTube refuses these embeds on IP hosts)
 web/audio is a symlink to ~/ResearchData/lotr_tracks and is never published.
+
+The page has two audio modes (switch in the toolbar, or by URL):
+  ?audio=local     the WAV tracks in web/audio (only here)
+  ?audio=youtube   the official YouTube uploads (the only mode a public copy has)
+  &calibrate       ±0.5 s nudges to line YouTube up with our copies
 """
 import os
 import re
@@ -61,5 +66,6 @@ class RangeHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8780
-    print(f"http://127.0.0.1:{port}/")
+    print(f"local audio:   http://localhost:{port}/?audio=local")
+    print(f"YouTube audio: http://localhost:{port}/?audio=youtube   (+ &calibrate to tune offsets)")
     ThreadingHTTPServer(("127.0.0.1", port), RangeHandler).serve_forever()

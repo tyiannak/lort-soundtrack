@@ -40,13 +40,12 @@ same-cue check) are kept for comparison.
 ## 3. Web page (`web/`, D3 + canvas)
 ```bash
 .venv/bin/python export_web.py      # -> web/data/data.json (match segments) + heatmap.png
-python3 serve.py                     # http://127.0.0.1:8780/ (HTTP Range, so audio can seek)
+python3 serve.py                     # http://localhost:8780/ (HTTP Range, so audio can seek)
 ```
 Zoomable self-similarity map: heatmap underneath, every returning passage (≥ 4 s) as a line,
 coloured by same key / another key / same recorded cue; filters, per-film zoom, a 30×30 track
 grid (click to zoom), a list of the longest passages, and a detail panel. `web/audio` is a local
-symlink to `~/ResearchData/lotr_tracks` (git-ignored): the play buttons appear only when it exists,
-so a published copy has no audio.
+symlink to `~/ResearchData/lotr_tracks` (git-ignored), never published.
 
 ## 4. Film context (`context/`, `context_export.py`)
 Scenes and leitmotifs per track from published sources, no audio: mainly Doug Adams' annotated
@@ -62,3 +61,35 @@ The detail panel shows the scene and motifs of both moments and why the melody r
 (hand-written explanation, else the shared motif family, else "no documented shared theme").
 Tracklist caveat: track 12 "The Caverns of Isengard" is a Fellowship cue and track 17
 "Eowyn's Dream" a Return of the King cue, both filed under The Two Towers.
+
+## 5. Audio: local files or the official YouTube uploads
+
+The same play buttons have two sources, switched in the toolbar or by URL:
+
+| URL | Plays | Where it works |
+|---|---|---|
+| `?audio=local` | our WAV tracks in `web/audio` | only on this machine |
+| `?audio=youtube` | the official YouTube upload of each track, in YouTube's embedded player, from the passage start to its end | anywhere; the only mode of a public copy |
+
+Without `?audio=` the page uses the local files when they are there, otherwise YouTube.
+
+Which sources a copy may use is fixed when it is built, not chosen by the visitor: the
+`<meta name="audio-sources">` tag in `web/index.html` reads `local youtube`. The online copy
+comes from
+
+```bash
+.venv/bin/python build_public.py     # -> public/ (git-ignored): index.html + data/, no audio
+```
+
+which sets the tag to `youtube`. That copy has no audio switch, ignores `?audio=local`, and never
+looks for the WAV files. Deploy the contents of `public/`.
+
+`context/youtube.json` maps the 30 tracks to their official videos, checked 2026-12-06 (all embeddable):
+- 28 tracks are on "Howard Shore – Topic", provided to YouTube by Reprise or Rhino/Warner Records.
+- "Into the West" is on "Annie Lennox – Topic".
+- "May It Be" is the lyric video on Enya's official channel. It is a different edit (3:34 against our 4:12), so its times do not line up.
+
+The page says explicitly that the audio comes from these official uploads, lists the 30 videos, credits the rightsholders and hosts no audio. It uses the privacy-enhanced `youtube-nocookie.com` player.
+
+- **Offsets.** Fourteen soundtrack-album uploads are 3–6 s longer than our copies, and it is not known whether the extra time is at the start or the end. Open `?audio=youtube&calibrate` to get ±0.5 s nudges per track. Line each track up by ear, press "Copy offsets", and write the values into `offset_s` in `context/youtube.json`. Then run `export_web.py --context-only`.
+- **Host name.** YouTube refuses these label videos (error 150) on pages opened by IP address, such as `http://127.0.0.1:8780` or a server reached by raw IP. Use `localhost` locally, and a real domain for a public copy.

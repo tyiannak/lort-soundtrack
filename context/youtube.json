@@ -1,0 +1,324 @@
+{
+ "about": "Official YouTube uploads of the 30 tracks, for the page's YouTube audio mode. Channels are YouTube 'Topic' (auto-generated from the label's delivery; the description reads 'Provided to YouTube by <label>') or the artist's official channel. offset_s is added to our track-local times to get the YouTube time; 0 until calibrated by ear. len_diff_s = YouTube length − our length.",
+ "checked": "2026-12-06",
+ "checked_from": "GR",
+ "all_playable_in_embed": true,
+ "tracks": [
+  {
+   "n": 1,
+   "video_id": "UJNeiBaEMIE",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Rhino/Warner Records",
+   "release": "The Fellowship of the Ring – The Complete Recordings",
+   "yt_len_s": 436,
+   "len_diff_s": 0.4,
+   "offset_s": 0.0
+  },
+  {
+   "n": 2,
+   "video_id": "CL_3mlOPnGI",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 175,
+   "len_diff_s": 6.0,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 6 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 3,
+   "video_id": "t032o9ECs0c",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 213,
+   "len_diff_s": 4.0,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 4,
+   "video_id": "FcuwAp7Reg8",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 214,
+   "len_diff_s": 4.1,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 5,
+   "video_id": "DZAQZ4v91Rc",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 255,
+   "len_diff_s": 4.2,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 6,
+   "video_id": "k3PqqcmWYas",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 185,
+   "len_diff_s": 4.8,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 5 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 7,
+   "video_id": "w6LfRXAuRD0",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 229,
+   "len_diff_s": 4.2,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 8,
+   "video_id": "jpJIdwB0R6g",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 123,
+   "len_diff_s": 5.0,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 5 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 9,
+   "video_id": "f44xDz2tW_I",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Rhino/Warner Records",
+   "release": "The Fellowship of the Ring – The Complete Recordings",
+   "yt_len_s": 480,
+   "len_diff_s": 3.5,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 10,
+   "video_id": "fowHzOH9rqk",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+   "yt_len_s": 441,
+   "len_diff_s": 0.7,
+   "offset_s": 0.0
+  },
+  {
+   "n": 11,
+   "video_id": "nt3Ggo1CE3g",
+   "channel": "enyatv (Enya, official channel)",
+   "provided_by": "",
+   "release": "Enya – May It Be (Official Lyric Video)",
+   "yt_len_s": 214,
+   "len_diff_s": -38.6,
+   "offset_s": 0.0,
+   "note": "Different edit: the album track (4:12, with instrumental coda) is not on YouTube; this is Enya's official lyric video (3:34). Passage times may not line up."
+  },
+  {
+   "n": 12,
+   "video_id": "mfi35d7PdHc",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Rhino/Warner Records",
+   "release": "The Fellowship of the Ring – The Complete Recordings",
+   "yt_len_s": 294,
+   "len_diff_s": 1.4,
+   "offset_s": 0.0
+  },
+  {
+   "n": 13,
+   "video_id": "vyugbFCSTzM",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Two Towers (Original Motion Picture Soundtrack)",
+   "yt_len_s": 178,
+   "len_diff_s": 3.4,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 3 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 14,
+   "video_id": "ZNx5uPWbBIc",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Two Towers (Original Motion Picture Soundtrack)",
+   "yt_len_s": 246,
+   "len_diff_s": 3.6,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 15,
+   "video_id": "0SFwdcT4QOs",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Two Towers (Original Motion Picture Soundtrack)",
+   "yt_len_s": 229,
+   "len_diff_s": 0.5,
+   "offset_s": 0.0
+  },
+  {
+   "n": 16,
+   "video_id": "2mu6faleFUg",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Two Towers (Original Motion Picture Soundtrack)",
+   "yt_len_s": 196,
+   "len_diff_s": 4.7,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 5 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 17,
+   "video_id": "PttCz1zVu3E",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King – The Complete Recordings",
+   "yt_len_s": 84,
+   "len_diff_s": 0.4,
+   "offset_s": 0.0
+  },
+  {
+   "n": 18,
+   "video_id": "heVNb4ureTo",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Rhino/Warner Records",
+   "release": "The Two Towers – The Complete Recordings",
+   "yt_len_s": 372,
+   "len_diff_s": 1.4,
+   "offset_s": 0.0
+  },
+  {
+   "n": 19,
+   "video_id": "99kB9REDqJk",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Two Towers (Original Motion Picture Soundtrack)",
+   "yt_len_s": 233,
+   "len_diff_s": 4.5,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 20,
+   "video_id": "HG9NwkLY9sg",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Two Towers (Original Motion Picture Soundtrack)",
+   "yt_len_s": 196,
+   "len_diff_s": 3.7,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 21,
+   "video_id": "_rmc4DQTE8E",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King (Original Motion Picture Soundtrack)",
+   "yt_len_s": 118,
+   "len_diff_s": 5.6,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 6 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 22,
+   "video_id": "w_hnJNnKZz0",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King – The Complete Recordings",
+   "yt_len_s": 543,
+   "len_diff_s": 2.4,
+   "offset_s": 0.0
+  },
+  {
+   "n": 23,
+   "video_id": "CuXpCVKcNso",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King – The Complete Recordings",
+   "yt_len_s": 533,
+   "len_diff_s": 0.8,
+   "offset_s": 0.0
+  },
+  {
+   "n": 24,
+   "video_id": "MwxlxM7RZLs",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King (Original Motion Picture Soundtrack)",
+   "yt_len_s": 104,
+   "len_diff_s": 3.7,
+   "offset_s": 0.0,
+   "note": "The YouTube upload is 4 s longer than our copy; passages may start a few seconds off until offset_s is calibrated by ear."
+  },
+  {
+   "n": 25,
+   "video_id": "8t9eL-5wMFc",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King – The Complete Recordings",
+   "yt_len_s": 250,
+   "len_diff_s": 2.9,
+   "offset_s": 0.0
+  },
+  {
+   "n": 26,
+   "video_id": "MgJuzJI7qfM",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King – The Complete Recordings",
+   "yt_len_s": 389,
+   "len_diff_s": 0.8,
+   "offset_s": 0.0
+  },
+  {
+   "n": 27,
+   "video_id": "p9MZGG7ntA0",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King – The Complete Recordings",
+   "yt_len_s": 249,
+   "len_diff_s": 0.1,
+   "offset_s": 0.0
+  },
+  {
+   "n": 28,
+   "video_id": "4s2gNErMozc",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King (Original Motion Picture Soundtrack)",
+   "yt_len_s": 614,
+   "len_diff_s": 0.1,
+   "offset_s": 0.0
+  },
+  {
+   "n": 29,
+   "video_id": "OuaoxOVfHS4",
+   "channel": "Howard Shore - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King – The Complete Recordings",
+   "yt_len_s": 455,
+   "len_diff_s": 0.8,
+   "offset_s": 0.0
+  },
+  {
+   "n": 30,
+   "video_id": "HvF31-2bVNE",
+   "channel": "Annie Lennox - Topic",
+   "provided_by": "Reprise",
+   "release": "The Return of the King (Original Motion Picture Soundtrack)",
+   "yt_len_s": 348,
+   "len_diff_s": 0.6,
+   "offset_s": 0.0
+  }
+ ]
+}

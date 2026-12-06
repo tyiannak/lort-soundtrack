@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- audio sources this copy may use; build_public.py writes "youtube" for the online version -->
+<meta name="audio-sources" content="local youtube">
 <title>Echoes of Middle-earth</title>
 <meta name="description" content="Where the melodies of the Lord of the Rings soundtrack return: a zoomable self-similarity map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,6 +134,18 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .chip { font-size: 11px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; color: var(--text-secondary); }
 .chip.shared { border-color: var(--focus); color: var(--text-primary); font-weight: 600; }
 .conf { font-size: 11px; color: var(--text-muted); }
+#ytcard[hidden], #audio-mode[hidden] { display: none; }
+#yt-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+#yt-wrap iframe, #yt-wrap > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#yt-wrap .ph { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; text-align: center; padding: 0 16px; }
+.rights { font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 8px 0 0; }
+.rights summary { cursor: pointer; color: var(--text-muted); margin-top: 6px; }
+.rights ol { margin: 6px 0 0; padding-left: 22px; font-size: 11px; }
+.rights a, .ytlinks a { color: inherit; }
+.ytlinks { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.warn { font-size: 11px; color: var(--text-muted); font-style: italic; }
+.cal { display: inline-flex; gap: 4px; align-items: center; font-size: 11px; margin-left: 6px; }
+.cal .btn { padding: 0 6px; font-size: 11px; }
 #list { max-height: 320px; overflow: auto; margin: 0 -6px; }
 #list button {
   display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: center; width: 100%;
@@ -184,6 +198,11 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     <button class="btn" data-zoom="1">Two Towers</button>
     <button class="btn" data-zoom="2">Return of the King</button>
   </div>
+  <div class="group" id="audio-mode" aria-label="Audio source" hidden>
+    <span class="label">Audio</span>
+    <button class="btn" data-audio="local" aria-pressed="false">Local files</button>
+    <button class="btn" data-audio="youtube" aria-pressed="false">Official YouTube</button>
+  </div>
 </div>
 
 <main>
@@ -195,6 +214,11 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     <section class="card detail" id="detail" aria-live="polite">
       <h2>Selected passage</h2>
       <p class="detail-empty">Click a line on the map, a cell of the track grid, or an entry in the list.</p>
+    </section>
+    <section class="card" id="ytcard" hidden>
+      <h2>Listen on YouTube</h2>
+      <div id="yt-wrap"><div class="ph">Select a passage and press ▶ to play it from the official recording.</div></div>
+      <div class="rights" id="rights"></div>
     </section>
     <section class="card" id="matrix">
       <h2>Track × track: longest shared passage</h2>
@@ -522,14 +546,52 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   minEl.oninput = () => { minLen = +minEl.value; document.getElementById("minlen-v").textContent = minLen + " s"; draw(); renderList(); };
 
   // ---- selection + audio
+  // Two audio sources, same passages:
+  //  local   — the WAV tracks next to the page (web/audio, never published); only works locally.
+  //  youtube — the official uploads (data.youtube, from context/youtube.json), played in YouTube's
+  //            embedded player between the passage's start and end. Nothing is hosted here.
+  // ?audio=local|youtube picks one; otherwise local when the files are there, else YouTube.
+  // ?calibrate adds ±0.5 s nudges per track for lining YouTube up with our copies (saved locally).
   const audio = document.getElementById("audio");
-  let audioOK = false;
-  fetch(`audio/${tracks[0].stem}.wav`, { method: "HEAD" }).then((r) => { audioOK = r.ok; if (selected) select(selected.s, selected.mirror, false); }).catch(() => {});
+  // which sources this copy allows is fixed at deployment (meta audio-sources), not by the visitor
+  const SOURCES = (document.querySelector('meta[name="audio-sources"]')?.content || "youtube").split(/\s+/);
+  const YT_DATA = SOURCES.includes("youtube") ? data.youtube : null;
+  const params = new URLSearchParams(location.search);
+  const CALIBRATE = params.has("calibrate");
+  // YouTube refuses label-music embeds (error 150) on pages opened by bare IP address
+  const IP_HOST = /^\d+\.\d+\.\d+\.\d+$|^\[/.test(location.hostname);
+  let localOK = false, mode = "none";
   let queue = [];
-  audio.addEventListener("timeupdate", () => {
-    if (queue.length && audio.currentTime >= queue[0].end) { queue.shift(); playNext(); }
+  let calib = {};
+  try { calib = JSON.parse(localStorage.getItem("eome-yt-offsets") || "{}"); } catch (e) {}
+  const ytOffset = (n) => (calib[n] ?? YT_DATA.tracks[n].offset ?? 0);
+
+  const modeBox = document.getElementById("audio-mode");
+  function setMode(m, push = true) {
+    mode = m;
+    queue = []; audio.pause(); if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+    modeBox.querySelectorAll("[data-audio]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.audio === m)));
+    document.getElementById("ytcard").hidden = m !== "youtube";
+    if (push) { params.set("audio", m); history.replaceState(null, "", "?" + params.toString()); }
+    if (selected) select(selected.s, selected.mirror, false);
+  }
+  modeBox.querySelectorAll("[data-audio]").forEach((b) => b.onclick = () => setMode(b.dataset.audio));
+  const probeLocal = SOURCES.includes("local")
+    ? fetch(`audio/${tracks[0].stem}.wav`, { method: "HEAD" }).then((r) => r.ok).catch(() => false)
+    : Promise.resolve(false);
+  probeLocal.then((ok) => {
+    localOK = ok;
+    modeBox.hidden = !(localOK && YT_DATA);
+    const want = params.get("audio");
+    setMode(want === "local" && localOK ? "local" : want === "youtube" && YT_DATA ? "youtube"
+            : localOK ? "local" : YT_DATA ? "youtube" : "none", false);
   });
-  function playNext() {
+
+  // local player
+  audio.addEventListener("timeupdate", () => {
+    if (mode === "local" && queue.length && audio.currentTime >= queue[0].end) { queue.shift(); playNext(); }
+  });
+  function playNextLocal() {
     if (!queue.length) { audio.pause(); return; }
     const q = queue[0];
     const go = () => { audio.currentTime = q.start; audio.play().catch(() => {}); };
@@ -538,11 +600,101 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     audio.src = q.src;
     audio.load();
   }
-  function play(parts) { queue = parts; audio.pause(); playNext(); }
+
+  // YouTube player (IFrame API, privacy-enhanced host, loaded on first use)
+  let ytPlayer = null, ytReady = null, ytTimer = null;
+  function loadYT() {
+    if (ytReady) return ytReady;
+    ytReady = new Promise((resolve) => {
+      window.onYouTubeIframeAPIReady = () => {
+        const wrap = document.getElementById("yt-wrap");
+        wrap.innerHTML = '<div id="yt"></div>';
+        ytPlayer = new YT.Player("yt", {
+          host: "https://www.youtube-nocookie.com",
+          playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+          events: { onReady: () => resolve(ytPlayer),
+                    onError: (e) => {
+                      const q = queue[0]; stopAll();
+                      document.getElementById("yt-wrap").insertAdjacentHTML("beforeend",
+                        `<div class="ph" style="background:var(--surface-2)">YouTube refused to play this video here (error ${e.data}).
+                         ${IP_HOST ? "Embeds of label music are refused on pages opened by IP address; open the page by host name (e.g. localhost)." : ""}
+                         ${q ? `<br><a href="${ytLink(q)}" target="_blank" rel="noopener">Open it on YouTube ↗</a>` : ""}</div>`);
+                    },
+                    onStateChange: (e) => { if (e.data !== YT.PlayerState.ENDED || mode !== "youtube" || !queue.length) return;
+                      const q = queue[0], t = ytPlayer.getCurrentTime();   // ignore a late ENDED of the previous clip
+                      if (ytPlayer.getVideoData().video_id === q.yt && t >= q.ytEnd - 1 && t <= q.ytEnd + 2) advanceYT(q); } },
+        });
+      };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    });
+    return ytReady;
+  }
+  function advanceYT(q) {          // ENDED and the timer can both fire for one clip: advance once
+    if (!queue.length || queue[0] !== q || q.done) return;
+    q.done = true; clearInterval(ytTimer); queue.shift(); playNextYT();
+  }
+  async function playNextYT() {
+    if (!queue.length) { if (ytPlayer) ytPlayer.pauseVideo(); return; }
+    const q = queue[0], p = await loadYT();
+    document.querySelectorAll("#yt-wrap .ph").forEach((x) => x.remove());
+    p.loadVideoById({ videoId: q.yt, startSeconds: q.ytStart, endSeconds: q.ytEnd });
+    clearInterval(ytTimer);   // fallback in case ENDED does not fire at endSeconds
+    ytTimer = setInterval(() => {
+      if (mode !== "youtube" || !queue.length || queue[0] !== q) return clearInterval(ytTimer);
+      if (p.getCurrentTime && p.getCurrentTime() >= q.ytEnd - 0.05) { if (queue.length > 1) advanceYT(q); else { p.pauseVideo(); advanceYT(q); } }
+    }, 200);
+  }
+  function playNext() { mode === "youtube" ? playNextYT() : playNextLocal(); }
+  function stopAll() { queue = []; audio.pause(); clearInterval(ytTimer); if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); }
+  function play(parts) { stopAll(); queue = parts.map((c) => ({ ...c })); playNext(); }
+
+  function clipOf(tr, t0, t1) {
+    const start = Math.max(0, t0 - 0.5), end = t1 + 0.5, c = { src: `audio/${tr.stem}.wav`, start, end, n: tr.n };
+    if (YT_DATA && YT_DATA.tracks[tr.n]) {
+      const o = ytOffset(tr.n);
+      Object.assign(c, { yt: YT_DATA.tracks[tr.n].id, ytStart: Math.max(0, start + o), ytEnd: end + o });
+    }
+    return c;
+  }
+  function ytLink(c) { return `https://www.youtube.com/watch?v=${c.yt}&t=${Math.floor(c.ytStart)}s`; }
+  function ytNotes(A, B) {
+    if (!A.yt || !B.yt) return "";
+    const side = (c, label) => {
+      const y = YT_DATA.tracks[c.n];
+      const cal = CALIBRATE ? `<span class="cal">offset ${ytOffset(c.n).toFixed(1)} s
+        <button class="btn" data-nudge="${c.n}:-0.5">−0.5</button><button class="btn" data-nudge="${c.n}:0.5">+0.5</button></span>` : "";
+      return `<div><a href="${ytLink(c)}" target="_blank" rel="noopener">${label} on YouTube at ${fmt(c.ytStart)} ↗</a>${cal}
+        ${y.note ? `<div class="warn">${esc(y.note)}</div>` : ""}</div>`;
+    };
+    const copy = CALIBRATE ? `<button class="btn" data-copy-offsets style="margin-top:4px">Copy offsets (JSON)</button>` : "";
+    return `<div class="ytlinks">${side(A, "First")}${A.n !== B.n ? side(B, "Second") : `<a href="${ytLink(B)}" target="_blank" rel="noopener">Second on YouTube at ${fmt(B.ytStart)} ↗</a>`}${copy}</div>`;
+  }
+
+  // rights notice: says explicitly that the links are the official uploads
+  if (YT_DATA) {
+    const items = tracks.map((t) => {
+      const y = YT_DATA.tracks[t.n];
+      return `<li><a href="https://www.youtube.com/watch?v=${y.id}" target="_blank" rel="noopener">${esc(t.title)}</a>
+        · ${esc(y.channel)}${y.provided_by ? `, provided by ${esc(y.provided_by)}` : ""} · ${esc(y.release)}</li>`;
+    }).join("");
+    document.getElementById("rights").innerHTML = `
+      <p>Audio in this mode comes only from the <b>official uploads on YouTube</b>: the “Howard Shore – Topic”
+      and “Annie Lennox – Topic” channels (provided to YouTube by Reprise and Rhino/Warner Records) and Enya’s
+      official channel. This page hosts no audio; it starts YouTube’s embedded player at the analysed passage.</p>
+      <p>Music by Howard Shore; recordings © New Line Productions / Reprise Records / Warner Records, and their
+      respective rightsholders. A non-commercial research page, not affiliated with or endorsed by them.
+      Links checked ${esc(YT_DATA.checked)}; passage times may be off by a few seconds on some album tracks.</p>
+      <details><summary>The 30 official videos</summary><ol>${items}</ol></details>
+      ${IP_HOST ? `<p class="warn">This page is open by IP address, where YouTube refuses to embed these videos.
+        Open it by host name (e.g. http://localhost:${location.port || 80}/) or use the links.</p>` : ""}`;
+  }
 
   function select(s, mirror = false, zoomIn = true) {
     selected = lines.find((L) => L.s === s && !!L.mirror === !!mirror);
     const d = describe(s, mirror), k = kind(s);
+    const A = clipOf(d.ta, d.a0, d.a1), B = clipOf(d.tb, d.b0, d.b1);
     const el = document.getElementById("detail");
     const keyText = k === "cue" ? "same recorded music (spectrogram match)" :
       s.shift === 0 ? "same key" : `another key: ${KEYNAME[s.shift]} semitones`;
@@ -556,20 +708,26 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       <dl><dt>Length</dt><dd>${s.len.toFixed(1)} s</dd>
         <dt>Key</dt><dd>${keyText}</dd>
         <dt>Similarity</dt><dd>${s.sim.toFixed(2)}</dd></dl>
-      ${audioOK ? `<div class="actions">
+      ${mode === "none" ? `<p class="note">No audio source is available for this page.</p>` : `<div class="actions">
         <button class="btn" data-play="a">▶ First</button>
         <button class="btn" data-play="b">▶ Second</button>
         <button class="btn" data-play="ab">▶ One after the other</button>
-        <button class="btn" data-play="stop">■</button></div>`
-        : `<p class="note">Audio is available only when the page runs locally next to the tracks.</p>`}
+        <button class="btn" data-play="stop">■</button></div>`}
+      ${mode === "youtube" ? ytNotes(A, B) : ""}
       ${contextHTML(d, s)}`;
-    const A = { src: `audio/${d.ta.stem}.wav`, start: Math.max(0, d.a0 - 0.5), end: d.a1 + 0.5 };
-    const B = { src: `audio/${d.tb.stem}.wav`, start: Math.max(0, d.b0 - 0.5), end: d.b1 + 0.5 };
     el.querySelectorAll("[data-play]").forEach((b) => b.onclick = () => {
       const p = b.dataset.play;
-      if (p === "stop") { queue = []; audio.pause(); }
+      if (p === "stop") stopAll();
       else play(p === "a" ? [A] : p === "b" ? [B] : [A, B]);
     });
+    el.querySelectorAll("[data-nudge]").forEach((b) => b.onclick = () => {
+      const [n, dv] = b.dataset.nudge.split(":");
+      calib[n] = Math.round((ytOffset(n) + +dv) * 10) / 10;
+      try { localStorage.setItem("eome-yt-offsets", JSON.stringify(calib)); } catch (e) {}
+      select(s, mirror, false);
+    });
+    const cp = el.querySelector("[data-copy-offsets]");
+    if (cp) cp.onclick = () => navigator.clipboard.writeText(JSON.stringify(calib, null, 1)).then(() => cp.textContent = "Copied");
     draw(); renderList();
     if (zoomIn) {
       const L = selected, pad = 40 / PPS;

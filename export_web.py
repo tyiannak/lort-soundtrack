@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from context_export import load as load_context
+from context_export import load as load_context, load_youtube
 from ssm import OUT, P, pair_block
 from ssm_v1 import load_tracks
 
@@ -59,12 +59,13 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--min-s", type=float, default=4.0)
     ap.add_argument("--context-only", action="store_true",
-                    help="only refresh the film context in an existing data.json")
+                    help="only refresh the film context and YouTube links in an existing data.json")
     a = ap.parse_args()
     WEB.mkdir(parents=True, exist_ok=True)
     if a.context_only:
         data = json.loads((WEB / "data.json").read_text())
         data["context"] = load_context()
+        data["youtube"] = load_youtube()
         (WEB / "data.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
         print(f"context: {len(data['context']['tracks'])} tracks, "
               f"{len(data['context']['explanations'])} explanations -> {WEB / 'data.json'}")
@@ -113,6 +114,7 @@ def main():
         same_cue=tz["same_cue"].astype(bool).tolist(),
         segments=segs,
         context=load_context(),
+        youtube=load_youtube(),
     )
     (WEB / "data.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     sz = (WEB / "data.json").stat().st_size / 1e6

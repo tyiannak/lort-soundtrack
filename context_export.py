@@ -89,6 +89,19 @@ def load():
                              "annotated scores); in-track times are mostly estimates (±10–20 s).")
 
 
+def load_youtube():
+    """Official YouTube uploads per track (context/youtube.json), for the page's YouTube audio mode."""
+    p = CTX / "youtube.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    return dict(checked=d.get("checked", ""),
+                tracks={str(t["n"]): dict(id=t["video_id"], channel=t["channel"],
+                                          provided_by=t.get("provided_by", ""), release=t["release"],
+                                          offset=t.get("offset_s", 0.0), note=t.get("note", ""))
+                        for t in d["tracks"]})
+
+
 if __name__ == "__main__":
     c = load()
     print(len(c["tracks"]), "tracks with context,", len(c["explanations"]), "explanations")
