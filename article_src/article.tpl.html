@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Echoes of Middle-earth: how the music of The Lord of the Rings returns</title>
-<meta name="description" content="How Howard Shore's leitmotifs return across the three Lord of the Rings films: a music information retrieval analysis of the soundtrack, with examples to listen to and the scenes behind them.">
+<title>Echoes of Middle-earth: how the music of The Lord of the Rings returns to tell the story</title>
+<meta name="description" content="How Howard Shore's musical motifs return across the three Lord of the Rings films to underline the story and its emotions: a music information retrieval analysis of the soundtrack, with examples to listen to and the scenes behind them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -75,6 +75,7 @@ svg .ln.cue { stroke: var(--series-cue); stroke-dasharray: 5 4; }
 svg .arrow { stroke: var(--text-muted); stroke-width: 1.5; fill: none; }
 svg .arrowhead { fill: var(--text-muted); }
 /* examples */
+.discovery { border-left: 3px solid var(--border); padding: 2px 0 2px 18px; margin: 18px 0 22px; }
 .example { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 44px; }
 .example h3 { font: 600 24px/1.25 "Cormorant Garamond", Georgia, serif; margin: 14px 0 4px; }
 .pairline { font-size: 14px; color: var(--text-secondary); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
@@ -106,19 +107,29 @@ footer p { margin: 0 0 8px; }
 
 <article>
 <h1>Echoes of Middle-earth</h1>
-<p class="dek">How the music of <em>The Lord of the Rings</em> keeps returning to itself, and what a computer that only listens can find of that design.</p>
+<p class="dek">How musical motifs in <em>The Lord of the Rings</em> return to underline the story and its emotions, and what a computer that only listens can find of that design.</p>
 <p class="byline">By <a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Thodoris Giannakopoulos</a> ·
   <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, NCSR “Demokritos” · An unofficial research project</p>
 
-<p>Howard Shore’s score for <em>The Lord of the Rings</em> is one of the most carefully built works of film music.
-Across about ten hours of film it sets up a vocabulary of musical ideas, or leitmotifs, each tied to a people,
-a place, an object or a bond between characters: the Shire, the Fellowship, Rohan, the Ring itself. Much of the
-score’s meaning lies in how these ideas come back. A tune first heard in a quiet scene returns much later in the
-story, in another key, at another speed, played by other instruments, and that return says something about the plot.</p>
+<div class="discovery">
+<p>At the end of <em>The Fellowship of the Ring</em>, Sam wades into the river after Frodo, nearly drowns, and is
+pulled into the boat; the two set off alone, and the Shire theme plays softly, like a hymn. Two films and almost ten hours
+later, at Aragorn’s coronation, the new king tells the four hobbits that they bow to no one, all of Gondor
+kneels to them, and the same twenty seconds of melody return in full orchestra.</p>
+<div class="listen">
+  <button class="btn" data-listen="10:137.83:158.08">▶ In the boat (Fellowship)</button>
+  <button class="btn" data-listen="28:377.46:399.2">▶ At the coronation (Return of the King)</button>
+</div>
+<div class="player"></div>
+<p>A private promise between two friends comes back as a public anthem, and the music makes the connection before
+anyone says it.</p>
+</div>
+<p>This is how Howard Shore’s score works throughout: it ties musical ideas, or leitmotifs, to peoples, places,
+objects and bonds between characters, and brings them back, in another key, at another speed or with other
+instruments, to underline what the story is going through.</p>
 <p>This project asks how much of that design a computer can find by listening alone. We compared every few seconds
-of 30 tracks from the soundtrack releases with every other, looking for melodies that come back, and drew all the
-results on one map. Then we went back to the films to ask why each strong match is there. The aim is to make
-visible how a carefully structured work reuses its musical patterns, and how closely that reuse follows the story.</p>
+of 30 soundtrack tracks with every other, drew all the returning melodies on one map, and then went back to the films
+to ask why each strong match is there. The return above was found that way, with no knowledge of the films.</p>
 <p><a class="cta" href="./">Open the interactive map →</a></p>
 
 <h2>How the map is made</h2>
@@ -188,9 +199,23 @@ pointing back to them; the row of the finale lights up against much of the first
 
 <h3>Six passages, up close</h3>
 <p>The map holds about 2,600 returning passages between different tracks. Here are six of the clearest, chosen to show
-the different kinds of match. Each one plays from the official recording on YouTube.</p>
+the different kinds of match. Each one plays from the official recording on YouTube. In each zoom the rows are the
+first passage and the columns the second; a diagonal line means the same melody at the same pace, coloured as on the
+map, so under each picture we only note what is special about it.</p>
 
 {EXAMPLES}
+
+<h2>What the map lets us hear</h2>
+<p>Laid out on one map, the returns show that Shore’s themes do more than label characters: they carry memory. A
+melody heard once in a quiet scene is held back and brought in again when the story needs the audience to remember,
+so the music links scenes hours apart: a promise in a boat and a coronation, a failing kingdom and its restored king,
+a farewell without words and the same farewell sung. Listening for these returns changes how the films sound. Many of
+the great moments of the last film turn out to be small moments of the first one, made louder.</p>
+<p>To try it yourself, open the map and set <b>Min. length</b> to 15 s, so that only the longest returns remain.
+Find the row of “The Return of the King”, near the bottom, and click the marks on its left, where it meets the first
+film: you will hear the finale of the trilogy reach back to the boat on the river, to Rivendell and to the Council
+of Elrond.</p>
+<p><a class="cta" href="./">Open the interactive map →</a></p>
 
 <footer>
 <p>Audio plays only from the official uploads on YouTube (the “Howard Shore – Topic” and “Annie Lennox – Topic”
@@ -222,7 +247,7 @@ times inside tracks are approximate. ·
     if (!v) { b.disabled = true; return; }
     const start = Math.max(0, Math.floor(+t0 + v.offset - 1)), end = Math.ceil(+t1 + v.offset + 1);
     b.onclick = () => {
-      const box = b.closest(".example").querySelector(".player");
+      const box = b.closest(".example, .discovery").querySelector(".player");
       box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?start=${start}&end=${end}&autoplay=1&rel=0"
         title="${b.textContent.trim()}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"></iframe>`;

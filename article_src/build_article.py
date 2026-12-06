@@ -19,19 +19,13 @@ FILM = {10: "Fellowship", 28: "Return of the King", 20: "Two Towers", 15: "Two T
         4: "Fellowship", 12: "Fellowship"}
 EX = [
  ("shire", 49, "The Shire hymn: from a boat on the river to the coronation",
-  """One clean line at 45°, twenty seconds long: the same melody at the same speed and in the same key from
-  one end of the box to the other. The shorter parallel lines above and below it are the hymn’s own phrases
-  repeating, each matching another phrase of the other passage.""",
-  """At the end of <em>The Fellowship of the Ring</em>, Sam wades into the river after Frodo, almost drowns, and
-  is pulled into the boat; the two go on alone, and the Shire theme plays in its quiet, hymn-like form. In the
-  last film the same melody returns in full orchestra at Aragorn’s coronation, when the four hobbits bow and the
-  new king tells them they bow to no one, and all of Gondor kneels to them instead. Shore gives one tune to the
-  moment the friendship of Frodo and Sam is sealed and to the moment the whole world honours it. What was a private
-  promise between two hobbits in a boat comes back as a public anthem."""),
+  """The cleanest case on the map: one unbroken line, twenty seconds long. The short parallel lines are the hymn’s own phrases matching each other.""",
+  """This is the return from the opening of the article. The Shire theme stands for home and for the hobbits’
+  plain loyalty to each other: in the boat it belongs to two of them, at the coronation to everyone. Shore keeps the
+  tune the same, in key and in pace, and changes only its size, so that the ending sounds like the earlier promise
+  being kept."""),
  ("fellowship", 68, "The Fellowship theme: from a broken company to the charge at Helm’s Deep",
-  """Again a single line at 45°, eighteen seconds long, with no key change. The two shorter lines at the corners
-  of the box are the opening and closing phrases of the theme meeting each other, a sign that the theme is built
-  from a phrase that repeats.""",
+  """A single line with no key change. The short lines at its corners show that the theme opens and closes with the same phrase.""",
   """The Fellowship theme belongs to the company of nine: it grows as they set out from Rivendell and is heard for
   the last time in the first film as it closes, after the company has broken apart at Amon Hen. In <em>The Two
   Towers</em> the same melody returns in heroic brass at dawn over Helm’s Deep, as Gandalf appears on the ridge with
@@ -40,9 +34,7 @@ EX = [
   alliance is not over. Our reading of the theme in this cue is likely but not certain; some sources hear Gandalf’s
   theme in the same passage."""),
  ("rohan", 88, "The Rohan theme: from a kingdom in decline to its king restored",
-  """One line at 45°, sixteen and a half seconds long, in the same key but from two different recordings. To the
-  left, further lines at the same angle show the theme’s phrases appearing again a few seconds apart in
-  “Théoden King”.""",
+  """The same key, but two different recordings. The extra lines to the left are the theme’s phrases repeating within “Théoden King”.""",
   """When Aragorn, Legolas, Gimli and Gandalf first reach Edoras, the Rohan theme is a thin line on a solo Hardanger
   fiddle, while Éowyn stands alone on the steps of the Golden Hall in the wind. The kingdom is failing: its king sits
   under Saruman’s spell and his son has just died. Later, freed from the spell, Théoden takes up his sword, and the
@@ -50,10 +42,7 @@ EX = [
   both places: Shore introduces Rohan with the tune it will need for its recovery, and saves the full statement for
   the moment the recovery happens."""),
  ("evil", 27, "The music of Sauron: from the forging of the Ring to the gates of Minas Morgul",
-  """Not a thin line but a wide band, taller than it is wide. The prologue passage lasts 44 seconds and its partner in
-  “Minas Morgul” 23, so the later scene moves through the same material about twice as fast. The band is wide because
-  this is slow, low brass harmony rather than a crisp tune: many alignments agree, so the match is as much about
-  harmony and orchestral colour as about melody.""",
+  """A wide band rather than a thin line, and taller than it is wide: the later passage goes through the same material about twice as fast (23 s against 44 s), and slow brass harmony matches over many alignments at once.""",
   """In the prologue of the first film Sauron forges the Ring in Mount Doom, darkness spreads and
   the armies of Mordor gather; this is where Shore introduces the music of the Ring’s evil and the brass figures of Mordor.
   In <em>The Return of the King</em> the same writing returns when Minas Morgul erupts, a green beam shoots into the
@@ -61,18 +50,14 @@ EX = [
   statement as the Evil of the Ring in its classic setting. What the prologue told as ancient history is now happening:
   the music connects the war of the past to the one that is starting."""),
  ("greyhavens", 132, "The Grey Havens and “Into the West”: one farewell, told twice",
-  """An orange line: the same melody, in another key (two semitones apart). Several lines run in parallel because the
-  refrain repeats inside the song; the map finds this passage matching both the first and the later refrain of
-  “Into the West”.""",
+  """Orange, because the song sits two semitones away from the orchestral theme. The parallel lines are the refrain repeating inside the song.""",
   """In the last scene of the trilogy Frodo leaves Middle-earth with the elves. He smiles back from the ship, the ship
   sails into the West, and Sam, Merry and Pippin turn away; the cellos play the Grey Havens theme. Over the end credits
   Annie Lennox sings “Into the West”, and Adams identifies the song as the vocal form of the same theme. The film ends
   twice with the same farewell: first without words, at the moment of parting, then sung, once the story is over and
   the audience is left with it."""),
  ("isengard", 6, "Isengard: the same recording on two albums",
-  """A grey, dark and wide line, the strongest match of its kind on the map. Here not only the notes but the sound
-  itself is identical: a check of the full spectrum along the line flags it as the same recording, not a theme that
-  returns. Matches like this are the longest in the collection because nothing at all differs.""",
+  """Grey: not only the notes but the sound itself is identical, so this is the same recording on two albums. Nothing differs, which makes matches like this the longest on the map.""",
   """This pair is not a return within the story but a trace of how the music was released. The album version of
   “A Knife in the Dark” ends with Shore’s first music for Isengard: Gandalf held at Orthanc while Saruman’s pits are
   dug, built on a five-beat pattern of metal percussion. In the finished film this music sits in a different cue, and
@@ -91,14 +76,14 @@ for k, (key, sid, title, see, story) in enumerate(EX, 1):
   <button class="btn" data-listen="{tb}:{s["b0"]}:{s["b1"]}">▶ {NAMES[tb]}, {mmss(s["b0"])}</button>
 </div>
 <div class="player"></div>
+<p class="label">In the story</p>
+<p>{" ".join(story.split())}</p>
 <div class="ex-grid">
   <div><img src="article/zoom_{key}.png" alt="Similarity map around the two passages: {NAMES[ta]} against {NAMES[tb]}" loading="lazy">
     <p class="cap">Dashed box: the matched passages. Rows: {NAMES[ta]}; columns: {NAMES[tb]}.</p></div>
   <div><p class="label">What the map shows</p><p class="mapnote">{" ".join(see.split())}</p>
     <p class="maplink"><a href="./#seg={sid}">See it on the interactive map →</a></p></div>
 </div>
-<p class="label">In the story</p>
-<p>{" ".join(story.split())}</p>
 </section>''')
 tpl = open(HERE / "article.tpl.html").read()
 html = tpl.replace("{FIG1}", fig1()).replace("{FIG3}", fig3()).replace("{EXAMPLES}", "\n".join(out))
