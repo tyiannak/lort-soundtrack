@@ -74,7 +74,12 @@ body {
 header { padding: 20px 24px 8px; display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
 header .titles { flex: 1 1 420px; }
 h1 { font: 600 32px/1.1 "Cormorant Garamond", Georgia, serif; margin: 0 0 4px; letter-spacing: 0.01em; }
-.sub { color: var(--text-secondary); margin: 0; max-width: 820px; }
+.sub { color: var(--text-secondary); margin: 0; max-width: 900px; }
+.sub .k { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+.sub .k::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 3px solid var(--c);
+                  border-radius: 2px; vertical-align: middle; margin: 0 4px 2px 0; }
+.credit { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+.credit a { color: var(--text-secondary); }
 button, select, input { font: inherit; color: inherit; }
 .btn {
   background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px;
@@ -194,7 +199,14 @@ main {
 <header>
   <div class="titles">
     <h1>Echoes of Middle-earth</h1>
-    <p class="sub">Every line is a passage of the soundtrack whose melody returns elsewhere, in the same key or another, at any tempo. Both axes run through the three films, track by track. Drag to pan, scroll to zoom, hover a line for details.</p>
+    <p class="sub">Each row and each column is one track of the soundtrack, in film order. Wherever you see colour,
+      a melody from the row’s track comes back in the column’s track:
+      <span class="k" style="--c:var(--series-same)">blue</span> the same melody in the same key,
+      <span class="k" style="--c:var(--series-other)">orange</span> the same melody in another key,
+      <span class="k" style="--c:var(--series-cue)">grey</span> the very same recording used twice.
+      Click a mark to see the scene behind it and to listen. Drag to move, scroll to zoom.</p>
+    <p class="credit">By <a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Theodoros Giannakopoulos</a> ·
+      <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, Multimodal Analysis Group, NCSR “Demokritos”</p>
   </div>
   <button class="btn" id="theme" aria-label="Toggle light or dark theme">Theme</button>
 </header>
