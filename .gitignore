@@ -3,3 +3,4 @@ __pycache__/
 *.npz
 *.wav
 *.mp3
+web/audio

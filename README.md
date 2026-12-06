@@ -36,3 +36,14 @@ Outputs in `~/ResearchData/lotr_ssm/v3/`: `tracks.npz`, `overview.npz`, `figures
 
 `ssm_v1.py` (CENS, mostly key/texture) and `ssm_v2.py`/`clips_v2.py` (no static filter, no
 same-cue check) are kept for comparison.
+
+## 3. Web page (`web/`, D3 + canvas)
+```bash
+.venv/bin/python export_web.py      # -> web/data/data.json (match segments) + heatmap.png
+python3 serve.py                     # http://127.0.0.1:8780/ (HTTP Range, so audio can seek)
+```
+Zoomable self-similarity map: heatmap underneath, every returning passage (≥ 4 s) as a line,
+coloured by same key / another key / same recorded cue; filters, per-film zoom, a 30×30 track
+grid (click to zoom), a list of the longest passages, and a detail panel. `web/audio` is a local
+symlink to `~/ResearchData/lotr_tracks` (git-ignored): the play buttons appear only when it exists,
+so a published copy has no audio.

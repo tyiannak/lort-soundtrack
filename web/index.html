@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of Middle-earth</title>
+<meta name="description" content="Where the melodies of the Lord of the Rings soundtrack return: a zoomable self-similarity map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f6f4ef;
+  --surface-1: #ffffff;
+  --surface-2: #efece4;
+  --border: #dcd7cb;
+  --text-primary: #191919;
+  --text-secondary: #5c5c5c;
+  --text-muted: #8a8a8a;
+  --ink: 25, 25, 25;              /* heatmap ink (rgb) */
+  --grid: rgba(25, 25, 25, 0.10);
+  --film-line: rgba(25, 25, 25, 0.45);
+  --series-same: #257de0;         /* same key */
+  --series-other: #f47230;        /* another key */
+  --series-cue: #8a8a8a;          /* same recorded cue */
+  --focus: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #121212;
+    --surface-1: #191919;
+    --surface-2: #232323;
+    --border: #333333;
+    --text-primary: #efefef;
+    --text-secondary: #a8a8a8;
+    --text-muted: #7c7c7c;
+    --ink: 239, 239, 239;
+    --grid: rgba(239, 239, 239, 0.09);
+    --film-line: rgba(239, 239, 239, 0.45);
+    --series-same: #338ced;
+    --series-other: #e76624;
+    --series-cue: #9c9c9c;
+    --focus: #efefef;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121212;
+  --surface-1: #191919;
+  --surface-2: #232323;
+  --border: #333333;
+  --text-primary: #efefef;
+  --text-secondary: #a8a8a8;
+  --text-muted: #7c7c7c;
+  --ink: 239, 239, 239;
+  --grid: rgba(239, 239, 239, 0.09);
+  --film-line: rgba(239, 239, 239, 0.45);
+  --series-same: #338ced;
+  --series-other: #e76624;
+  --series-cue: #9c9c9c;
+  --focus: #efefef;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font: 14px/1.45 Inter, system-ui, sans-serif;
+}
+header { padding: 20px 24px 8px; display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+header .titles { flex: 1 1 420px; }
+h1 { font: 600 32px/1.1 "Cormorant Garamond", Georgia, serif; margin: 0 0 4px; letter-spacing: 0.01em; }
+.sub { color: var(--text-secondary); margin: 0; max-width: 820px; }
+button, select, input { font: inherit; color: inherit; }
+.btn {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px;
+  padding: 5px 10px; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); }
+.btn[aria-pressed="true"] { background: var(--surface-2); border-color: var(--text-secondary); }
+.btn:focus-visible, .chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  padding: 8px 24px 12px; border-bottom: 1px solid var(--border);
+}
+.group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.group .label { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none;
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; background: var(--surface-1);
+}
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.swatch { width: 18px; height: 0; border-top: 3px solid; border-radius: 2px; }
+.swatch.dash { border-top-style: dashed; }
+.chip .count { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 130px; accent-color: var(--text-secondary); }
+.val { font-variant-numeric: tabular-nums; color: var(--text-secondary); min-width: 34px; display: inline-block; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px 24px 24px; }
+.mapwrap {
+  position: relative; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; aspect-ratio: 1 / 1; max-height: calc(100vh - 170px); width: 100%;
+  justify-self: center;
+}
+.mapwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.mapwrap canvas:active { cursor: grabbing; }
+.hint { position: absolute; right: 10px; bottom: 8px; font-size: 12px; color: var(--text-muted); pointer-events: none; }
+aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.card h2 { font: 600 13px/1.3 Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin: 0 0 8px; }
+#matrix svg { display: block; width: 100%; height: auto; }
+#matrix rect.cell { cursor: pointer; }
+#matrix rect.cell:hover { stroke: var(--focus); stroke-width: 1.2; }
+.detail-empty { color: var(--text-muted); }
+.detail .pair { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
+.detail .side { border-left: 3px solid var(--border); padding-left: 8px; }
+.detail .side b { display: block; font-weight: 600; }
+.detail .side span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 6px 0 10px; }
+.detail dt { color: var(--text-muted); }
+.detail dd { margin: 0; font-variant-numeric: tabular-nums; }
+.detail .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.note { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+#list { max-height: 320px; overflow: auto; margin: 0 -6px; }
+#list button {
+  display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: center; width: 100%;
+  text-align: left; background: none; border: 0; border-radius: 6px; padding: 5px 6px; cursor: pointer;
+}
+#list button:hover, #list button[aria-current="true"] { background: var(--surface-2); }
+#list .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list .len { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.tip {
+  position: fixed; pointer-events: none; z-index: 10; max-width: 320px;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); font-size: 13px;
+  display: none;
+}
+.tip .muted { color: var(--text-secondary); }
+.legend-key { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 980px) {
+  main { grid-template-columns: 1fr; padding: 12px 16px 20px; }
+  header, .filters { padding-left: 16px; padding-right: 16px; }
+  .mapwrap { max-height: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="titles">
+    <h1>Echoes of Middle-earth</h1>
+    <p class="sub">Every line is a passage of the soundtrack whose melody returns elsewhere, in the same key or another, at any tempo. Both axes run through the three films, track by track. Drag to pan, scroll to zoom, hover a line for details.</p>
+  </div>
+  <button class="btn" id="theme" aria-label="Toggle light or dark theme">Theme</button>
+</header>
+
+<div class="filters" role="toolbar" aria-label="Filters">
+  <div class="group" aria-label="Match type">
+    <span class="label">Show</span>
+    <span class="chip" role="button" tabindex="0" aria-pressed="true" data-kind="same"><span class="swatch" style="border-color:var(--series-same)"></span>Same key <span class="count" id="c-same"></span></span>
+    <span class="chip" role="button" tabindex="0" aria-pressed="true" data-kind="other"><span class="swatch" style="border-color:var(--series-other)"></span>Another key <span class="count" id="c-other"></span></span>
+    <span class="chip" role="button" tabindex="0" aria-pressed="true" data-kind="cue"><span class="swatch dash" style="border-color:var(--series-cue)"></span>Same recorded cue <span class="count" id="c-cue"></span></span>
+    <span class="chip" role="button" tabindex="0" aria-pressed="true" data-kind="heat"><span class="swatch" style="border-color:rgba(var(--ink),0.5);border-top-width:6px"></span>Similarity map</span>
+  </div>
+  <div class="group">
+    <span class="label">Min. length</span>
+    <input type="range" id="minlen" min="4" max="40" step="1" value="6" aria-label="Minimum match length in seconds">
+    <span class="val" id="minlen-v">6 s</span>
+  </div>
+  <div class="group" aria-label="Zoom to">
+    <span class="label">Zoom</span>
+    <button class="btn" data-zoom="all">All</button>
+    <button class="btn" data-zoom="0">Fellowship</button>
+    <button class="btn" data-zoom="1">Two Towers</button>
+    <button class="btn" data-zoom="2">Return of the King</button>
+  </div>
+</div>
+
+<main>
+  <div class="mapwrap" id="mapwrap">
+    <canvas id="map" aria-label="Self-similarity map of the soundtrack" role="img"></canvas>
+    <div class="hint" id="hint"></div>
+  </div>
+  <aside>
+    <section class="card detail" id="detail" aria-live="polite">
+      <h2>Selected passage</h2>
+      <p class="detail-empty">Click a line on the map, a cell of the track grid, or an entry in the list.</p>
+    </section>
+    <section class="card" id="matrix">
+      <h2>Track × track: longest shared passage</h2>
+    </section>
+    <section class="card">
+      <h2>Longest returning passages</h2>
+      <div id="list" role="list"></div>
+    </section>
+  </aside>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(async function () {
+  const FILMS = ["The Fellowship Of The Ring", "The Two Towers", "The Return of the King"];
+  const SHORT_FILM = ["Fellowship", "Two Towers", "Return of the King"];
+  const KEYNAME = ["same key", "+1", "+2", "+3", "+4", "+5", "±6", "−5", "−4", "−3", "−2", "−1"];
+  const data = await (await fetch("data/data.json")).json();
+  const { meta, tracks, segments } = data;
+  const SIZE = meta.size, PPS = meta.px_per_s;
+
+  // ---- theme
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("eome-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("theme").onclick = () => {
+    const dark = getComputedStyle(root).colorScheme.includes("dark");
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("eome-theme", root.dataset.theme); } catch (e) {}
+    readColors(); tintHeat(); draw(); drawMatrix();
+  };
+  let C = {};
+  function readColors() {
+    const cs = getComputedStyle(root);
+    for (const k of ["ink", "grid", "film-line", "series-same", "series-other", "series-cue", "text-primary",
+                     "text-secondary", "text-muted", "surface-1", "focus", "border"])
+      C[k] = cs.getPropertyValue("--" + k).trim();
+  }
+  readColors();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); tintHeat(); draw(); drawMatrix(); });
+
+  // ---- helpers
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const kind = (s) => s.same_cue ? "cue" : (s.shift === 0 ? "same" : "other");
+  const colorOf = (k) => k === "cue" ? C["series-cue"] : k === "same" ? C["series-same"] : C["series-other"];
+  const filmIdx = (t) => FILMS.indexOf(t.film);
+  // each segment drawn twice (the map is symmetric): rows = track i, cols = track j, and mirrored
+  const lines = [];
+  for (const s of segments) {
+    const ti = tracks[s.i], tj = tracks[s.j];
+    const L = { s, k: kind(s),
+      x0: tj.px0 + s.b0 * PPS, y0: ti.px0 + s.a0 * PPS, x1: tj.px0 + s.b1 * PPS, y1: ti.px0 + s.a1 * PPS };
+    lines.push(L);
+    lines.push({ s, k: L.k, mirror: true, x0: L.y0, y0: L.x0, x1: L.y1, y1: L.x1 });
+  }
+  const counts = { same: 0, other: 0, cue: 0 };
+  segments.forEach((s) => counts[kind(s)]++);
+
+  // ---- state
+  const show = { same: true, other: true, cue: true, heat: true };
+  let minLen = 6, hover = null, selected = null;
+
+  // ---- canvas + zoom
+  const wrap = document.getElementById("mapwrap"), canvas = document.getElementById("map");
+  const ctx = canvas.getContext("2d");
+  const MARGIN = { l: 150, t: 34, r: 10, b: 10 };
+  let W = 0, H = 0, base = 1, dpr = 1, transform = d3.zoomIdentity;
+  const heatImg = new Image();
+  heatImg.src = "data/heatmap.png";
+  let heatTinted = null;
+  function tintHeat() {
+    if (!heatImg.complete || !heatImg.naturalWidth) return;
+    const c = document.createElement("canvas");
+    c.width = heatImg.naturalWidth; c.height = heatImg.naturalHeight;
+    const g = c.getContext("2d");
+    // mask: luminance -> alpha, then fill with ink
+    g.drawImage(heatImg, 0, 0);
+    const im = g.getImageData(0, 0, c.width, c.height), d = im.data;
+    const [r, gg, b] = C.ink.split(",").map(Number);
+    for (let p = 0; p < d.length; p += 4) { const a = d[p]; d[p] = r; d[p + 1] = gg; d[p + 2] = b; d[p + 3] = a * 0.85; }
+    g.putImageData(im, 0, 0);
+    heatTinted = c;
+  }
+  heatImg.onload = () => { tintHeat(); draw(); };
+
+  function resize() {
+    const r = wrap.getBoundingClientRect();
+    dpr = window.devicePixelRatio || 1;
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const narrow = W < 560;
+    MARGIN.l = narrow ? 34 : 150; MARGIN.t = narrow ? 22 : 34;
+    base = Math.min(W - MARGIN.l - MARGIN.r, H - MARGIN.t - MARGIN.b) / SIZE;
+    zoom.extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]);
+    draw();
+  }
+  // data px -> screen px
+  // screen = zoom transform applied to the untransformed layout (margin + data * base)
+  const sx = (x) => transform.applyX(MARGIN.l + x * base);
+  const sy = (y) => transform.applyY(MARGIN.t + y * base);
+  const zoom = d3.zoom().scaleExtent([1, 120])
+    .on("zoom", (ev) => { transform = ev.transform; draw(); hideTip(); });
+  d3.select(canvas).call(zoom).on("dblclick.zoom", null);
+
+  function visible(L) { return show[L.k] && L.s.len >= minLen; }
+
+  function draw() {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C["surface-1"]; ctx.fillRect(0, 0, W, H);
+    // plot area clip
+    ctx.save();
+    ctx.beginPath(); ctx.rect(MARGIN.l, MARGIN.t, W - MARGIN.l - MARGIN.r, H - MARGIN.t - MARGIN.b); ctx.clip();
+    // track grid
+    const k = transform.k;
+    for (const t of tracks) {
+      if (t.px0 === 0) continue;
+      const first = tracks.find((u) => u.film === t.film) === t;
+      ctx.strokeStyle = first ? C["film-line"] : C.grid; ctx.lineWidth = first ? 1.2 : 1;
+      const x = Math.round(sx(t.px0)) + 0.5, y = Math.round(sy(t.px0)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x, MARGIN.t); ctx.lineTo(x, H); ctx.moveTo(MARGIN.l, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    // heatmap
+    if (show.heat && heatTinted) {
+      ctx.imageSmoothingEnabled = k < 4;
+      ctx.drawImage(heatTinted, sx(0), sy(0), SIZE * base * k, SIZE * base * k);
+    }
+    // segments
+    ctx.lineCap = "round";
+    const lw = Math.min(4, 1.4 + k * 0.05);
+    for (const kd of ["same", "other", "cue"]) {
+      if (!show[kd]) continue;
+      ctx.strokeStyle = colorOf(kd); ctx.lineWidth = lw;
+      ctx.setLineDash(kd === "cue" ? [5, 4] : []);
+      ctx.beginPath();
+      for (const L of lines) {
+        if (L.k !== kd || L.s.len < minLen) continue;
+        ctx.moveTo(sx(L.x0), sy(L.y0)); ctx.lineTo(sx(L.x1), sy(L.y1));
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // hover + selected: surface ring then colored stroke
+    for (const [L, w] of [[hover, 3], [selected, 3.5]]) {
+      if (!L) continue;
+      for (const M of lines.filter((m) => m.s === L.s)) {
+        ctx.strokeStyle = C["surface-1"]; ctx.lineWidth = lw + 2 * w;
+        ctx.beginPath(); ctx.moveTo(sx(M.x0), sy(M.y0)); ctx.lineTo(sx(M.x1), sy(M.y1)); ctx.stroke();
+        ctx.strokeStyle = colorOf(M.k); ctx.lineWidth = lw + w;
+        ctx.setLineDash(M.k === "cue" ? [6, 4] : []);
+        ctx.beginPath(); ctx.moveTo(sx(M.x0), sy(M.y0)); ctx.lineTo(sx(M.x1), sy(M.y1)); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+    ctx.restore();
+    drawAxes();
+    document.getElementById("hint").textContent = k > 1.01 ? `zoom ×${k.toFixed(1)} · double-click to reset` : "scroll to zoom · drag to pan";
+  }
+
+  function drawAxes() {
+    const narrow = W < 560;
+    ctx.fillStyle = C["surface-1"];
+    ctx.fillRect(0, 0, MARGIN.l, H); ctx.fillRect(0, 0, W, MARGIN.t);
+    ctx.textBaseline = "middle";
+    for (const t of tracks) {
+      const y0 = sy(t.px0), y1 = sy(t.px1), x0 = sx(t.px0), x1 = sx(t.px1);
+      // left labels
+      if (y1 > MARGIN.t && y0 < H) {
+        const h = y1 - y0, cy = Math.max(MARGIN.t + 6, Math.min(H - 6, (y0 + y1) / 2));
+        if (h >= 11) {
+          ctx.fillStyle = C["text-secondary"]; ctx.textAlign = "right";
+          ctx.font = "12px Inter, sans-serif";
+          const label = narrow || h < 13 ? String(t.n) : `${t.n}. ${t.title}`;
+          ctx.fillText(fit(label, MARGIN.l - 10), MARGIN.l - 6, cy);
+        }
+      }
+      // top labels (numbers)
+      if (x1 > MARGIN.l && x0 < W && x1 - x0 >= 12) {
+        ctx.fillStyle = C["text-secondary"]; ctx.textAlign = "center"; ctx.font = "11px Inter, sans-serif";
+        ctx.fillText(String(t.n), Math.max(MARGIN.l + 8, Math.min(W - 8, (x0 + x1) / 2)), MARGIN.t - 10);
+      }
+    }
+  }
+  function fit(s, w) {
+    if (ctx.measureText(s).width <= w) return s;
+    while (s.length > 3 && ctx.measureText(s + "…").width > w) s = s.slice(0, -1);
+    return s + "…";
+  }
+
+  // ---- hit testing
+  function nearest(mx, my) {
+    let best = null, bd = 9;           // px tolerance (hit target larger than the 2px mark)
+    for (const L of lines) {
+      if (!visible(L)) continue;
+      const x0 = sx(L.x0), y0 = sy(L.y0), x1 = sx(L.x1), y1 = sy(L.y1);
+      const dx = x1 - x0, dy = y1 - y0, len2 = dx * dx + dy * dy || 1;
+      const u = Math.max(0, Math.min(1, ((mx - x0) * dx + (my - y0) * dy) / len2));
+      const d = Math.hypot(mx - (x0 + u * dx), my - (y0 + u * dy));
+      if (d < bd) { bd = d; best = L; }
+    }
+    return best;
+  }
+  const tip = document.getElementById("tip");
+  function hideTip() { tip.style.display = "none"; }
+  function describe(s, mirror) {
+    const A = tracks[s.i], B = tracks[s.j];
+    const [ta, a0, a1, tb, b0, b1] = mirror ? [B, s.b0, s.b1, A, s.a0, s.a1] : [A, s.a0, s.a1, B, s.b0, s.b1];
+    return { ta, a0, a1, tb, b0, b1 };
+  }
+  canvas.addEventListener("mousemove", (ev) => {
+    const r = canvas.getBoundingClientRect();
+    const mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    const L = mx > MARGIN.l && my > MARGIN.t ? nearest(mx, my) : null;
+    if (L !== hover) { hover = L; draw(); }
+    if (!L) { hideTip(); canvas.style.cursor = ""; return; }
+    canvas.style.cursor = "pointer";
+    const d = describe(L.s, L.mirror);
+    tip.innerHTML = `<b>${d.ta.n}. ${d.ta.title}</b> <span class="muted">${fmt(d.a0)}–${fmt(d.a1)}</span><br>
+      returns in <b>${d.tb.n}. ${d.tb.title}</b> <span class="muted">${fmt(d.b0)}–${fmt(d.b1)}</span><br>
+      <span class="legend-key"><span class="swatch${L.k === "cue" ? " dash" : ""}" style="border-color:${colorOf(L.k)}"></span>
+      ${L.k === "cue" ? "same recorded cue" : KEYNAME[L.s.shift] === "same key" ? "same key" : "another key (" + KEYNAME[L.s.shift] + " semitones)"}</span>
+      · <span class="muted">${L.s.len.toFixed(0)} s</span>`;
+    tip.style.display = "block";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.min(window.innerWidth - tw - 8, ev.clientX + 14) + "px";
+    tip.style.top = Math.min(window.innerHeight - th - 8, ev.clientY + 14) + "px";
+  });
+  canvas.addEventListener("mouseleave", () => { hover = null; hideTip(); draw(); });
+  canvas.addEventListener("click", (ev) => {
+    const r = canvas.getBoundingClientRect();
+    const L = nearest(ev.clientX - r.left, ev.clientY - r.top);
+    if (L) select(L.s, L.mirror);
+  });
+  canvas.addEventListener("dblclick", () => zoomTo(0, 0, SIZE, SIZE));
+
+  // ---- zoom helpers
+  function zoomTo(x0, y0, x1, y1, ms = 650) {
+    const pw = W - MARGIN.l - MARGIN.r, ph = H - MARGIN.t - MARGIN.b;
+    const w = (x1 - x0) * base, h = (y1 - y0) * base;
+    const k = Math.max(1, Math.min(30, 0.92 * Math.min(pw / w, ph / h)));
+    const cx = MARGIN.l + (x0 + x1) / 2 * base, cy = MARGIN.t + (y0 + y1) / 2 * base;
+    const t = d3.zoomIdentity.translate(MARGIN.l + pw / 2 - k * cx, MARGIN.t + ph / 2 - k * cy).scale(k);
+    d3.select(canvas).transition().duration(ms).call(zoom.transform, t);
+  }
+  document.querySelectorAll("[data-zoom]").forEach((b) => b.onclick = () => {
+    const z = b.dataset.zoom;
+    if (z === "all") return zoomTo(0, 0, SIZE, SIZE);
+    const ts = tracks.filter((t) => filmIdx(t) === +z);
+    const a = ts[0].px0, e = ts[ts.length - 1].px1;
+    zoomTo(a, a, e, e);
+  });
+
+  // ---- filters
+  document.querySelectorAll(".chip").forEach((c) => {
+    const toggle = () => {
+      const kd = c.dataset.kind; show[kd] = !show[kd];
+      c.setAttribute("aria-pressed", String(show[kd])); draw(); renderList();
+    };
+    c.onclick = toggle;
+    c.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+  });
+  for (const k of ["same", "other", "cue"]) document.getElementById("c-" + k).textContent = counts[k];
+  const minEl = document.getElementById("minlen");
+  minEl.oninput = () => { minLen = +minEl.value; document.getElementById("minlen-v").textContent = minLen + " s"; draw(); renderList(); };
+
+  // ---- selection + audio
+  const audio = document.getElementById("audio");
+  let audioOK = false;
+  fetch(`audio/${tracks[0].stem}.wav`, { method: "HEAD" }).then((r) => { audioOK = r.ok; if (selected) select(selected.s, selected.mirror, false); }).catch(() => {});
+  let queue = [];
+  audio.addEventListener("timeupdate", () => {
+    if (queue.length && audio.currentTime >= queue[0].end) { queue.shift(); playNext(); }
+  });
+  function playNext() {
+    if (!queue.length) { audio.pause(); return; }
+    const q = queue[0];
+    const go = () => { audio.currentTime = q.start; audio.play().catch(() => {}); };
+    if (audio.src.endsWith(q.src) && audio.readyState >= 1) return go();
+    audio.addEventListener("loadedmetadata", go, { once: true });
+    audio.src = q.src;
+    audio.load();
+  }
+  function play(parts) { queue = parts; audio.pause(); playNext(); }
+
+  function select(s, mirror = false, zoomIn = true) {
+    selected = lines.find((L) => L.s === s && !!L.mirror === !!mirror);
+    const d = describe(s, mirror), k = kind(s);
+    const el = document.getElementById("detail");
+    const keyText = k === "cue" ? "same recorded music (spectrogram match)" :
+      s.shift === 0 ? "same key" : `another key: ${KEYNAME[s.shift]} semitones`;
+    el.innerHTML = `<h2>Selected passage</h2>
+      <div class="pair">
+        <div class="side" style="border-left-color:${colorOf(k)}"><b>${d.ta.n}. ${d.ta.title}</b>
+          <span>${SHORT_FILM[filmIdx(d.ta)]} · ${fmt(d.a0)}–${fmt(d.a1)}</span></div>
+        <div class="side" style="border-left-color:${colorOf(k)}"><b>${d.tb.n}. ${d.tb.title}</b>
+          <span>${SHORT_FILM[filmIdx(d.tb)]} · ${fmt(d.b0)}–${fmt(d.b1)}</span></div>
+      </div>
+      <dl><dt>Length</dt><dd>${s.len.toFixed(1)} s</dd>
+        <dt>Key</dt><dd>${keyText}</dd>
+        <dt>Similarity</dt><dd>${s.sim.toFixed(2)}</dd></dl>
+      ${audioOK ? `<div class="actions">
+        <button class="btn" data-play="a">▶ First</button>
+        <button class="btn" data-play="b">▶ Second</button>
+        <button class="btn" data-play="ab">▶ One after the other</button>
+        <button class="btn" data-play="stop">■</button></div>`
+        : `<p class="note">Audio is available only when the page runs locally next to the tracks.</p>`}
+      <p class="note">In the film: placeholder for the scene, mood and story context of both moments.</p>`;
+    const A = { src: `audio/${d.ta.stem}.wav`, start: Math.max(0, d.a0 - 0.5), end: d.a1 + 0.5 };
+    const B = { src: `audio/${d.tb.stem}.wav`, start: Math.max(0, d.b0 - 0.5), end: d.b1 + 0.5 };
+    el.querySelectorAll("[data-play]").forEach((b) => b.onclick = () => {
+      const p = b.dataset.play;
+      if (p === "stop") { queue = []; audio.pause(); }
+      else play(p === "a" ? [A] : p === "b" ? [B] : [A, B]);
+    });
+    draw(); renderList();
+    if (zoomIn) {
+      const L = selected, pad = 40 / PPS;
+      zoomTo(Math.min(L.x0, L.x1) - pad, Math.min(L.y0, L.y1) - pad, Math.max(L.x0, L.x1) + pad, Math.max(L.y0, L.y1) + pad);
+    }
+  }
+
+  // ---- list (table view)
+  function renderList() {
+    const el = document.getElementById("list");
+    const rows = segments.filter((s) => show[kind(s)] && s.len >= minLen && s.i !== s.j).slice(0, 60);
+    el.innerHTML = "";
+    for (const s of rows) {
+      const b = document.createElement("button");
+      b.setAttribute("role", "listitem");
+      if (selected && selected.s === s) b.setAttribute("aria-current", "true");
+      const k = kind(s);
+      b.innerHTML = `<span class="swatch${k === "cue" ? " dash" : ""}" style="border-color:${colorOf(k)}"></span>
+        <span class="t">${tracks[s.i].n}. ${tracks[s.i].title} ↔ ${tracks[s.j].n}. ${tracks[s.j].title}</span>
+        <span class="len">${s.len.toFixed(0)} s</span>`;
+      b.onclick = () => select(s);
+      el.appendChild(b);
+    }
+    if (!rows.length) el.innerHTML = `<p class="detail-empty" style="padding:0 6px">No passages match the filters.</p>`;
+  }
+
+  // ---- 30x30 matrix
+  function drawMatrix() {
+    const n = tracks.length, cell = 11, pad = 22, w = pad + n * cell;
+    const host = d3.select("#matrix");
+    host.select("svg").remove();
+    const svg = host.append("svg").attr("viewBox", `0 0 ${w + 4} ${w + 4}`).attr("role", "img")
+      .attr("aria-label", "Longest shared passage between each pair of tracks");
+    const off = []; data.score.forEach((r, i) => r.forEach((v, j) => { if (i !== j) off.push(v); }));
+    const vmax = d3.quantile(off.sort(d3.ascending), 0.99);
+    const col = d3.scaleSequential([0, vmax], d3.interpolateRgb(C["surface-1"], C["series-same"])).clamp(true);
+    const g = svg.append("g").attr("transform", `translate(${pad},${pad})`);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const v = data.score[i][j];
+      const r = g.append("rect").attr("class", "cell").attr("x", j * cell + 0.5).attr("y", i * cell + 0.5)
+        .attr("width", cell - 1).attr("height", cell - 1).attr("rx", 1.5)
+        .attr("fill", i === j ? C.border : col(v));
+      r.on("mousemove", (ev) => {
+        tip.innerHTML = `<b>${tracks[i].n}. ${tracks[i].title}</b><br>↔ <b>${tracks[j].n}. ${tracks[j].title}</b><br>
+          <span class="muted">${i === j ? "within the track" : `longest shared passage ${v.toFixed(0)} s` +
+          (data.same_cue[i][j] ? " · same recorded cue" : "")}</span>`;
+        tip.style.display = "block";
+        tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 8, ev.clientX + 14) + "px";
+        tip.style.top = Math.min(window.innerHeight - tip.offsetHeight - 8, ev.clientY + 14) + "px";
+      }).on("mouseleave", hideTip)
+        .on("click", () => zoomTo(tracks[j].px0, tracks[i].px0, tracks[j].px1, tracks[i].px1));
+      if (data.same_cue[i][j] && i !== j)
+        g.append("text").attr("x", j * cell + cell / 2).attr("y", i * cell + cell / 2 + 0.5)
+          .attr("text-anchor", "middle").attr("dominant-baseline", "middle")
+          .attr("font-size", 9).attr("fill", C["text-primary"]).attr("pointer-events", "none").text("≡");
+    }
+    // film separators + labels
+    const starts = FILMS.map((f) => tracks.findIndex((t) => t.film === f));
+    starts.forEach((s, f) => {
+      if (s > 0) {
+        g.append("line").attr("x1", s * cell).attr("x2", s * cell).attr("y1", -4).attr("y2", n * cell)
+          .attr("stroke", C["film-line"]);
+        g.append("line").attr("y1", s * cell).attr("y2", s * cell).attr("x1", -4).attr("x2", n * cell)
+          .attr("stroke", C["film-line"]);
+      }
+      const e = f < 2 ? starts[f + 1] : n;
+      g.append("text").attr("x", (s + e) / 2 * cell).attr("y", -8).attr("text-anchor", "middle")
+        .attr("font-size", 8).attr("fill", C["text-secondary"]).text(SHORT_FILM[f]);
+    });
+    svg.append("text").attr("x", 2).attr("y", w + 2).attr("font-size", 7).attr("fill", C["text-muted"])
+      .text("stronger colour = longer shared passage · ≡ same recorded cue · click to zoom");
+  }
+
+  new ResizeObserver(resize).observe(wrap);
+  drawMatrix(); renderList(); resize();
+})();
+</script>
+</body>
+</html>
