@@ -691,7 +691,7 @@ main {
       const cal = CALIBRATE ? `<span class="cal">offset ${ytOffset(c.n).toFixed(1)} s
         <button class="btn" data-nudge="${c.n}:-0.5">−0.5</button><button class="btn" data-nudge="${c.n}:0.5">+0.5</button></span>` : "";
       return `<div><a href="${ytLink(c)}" target="_blank" rel="noopener">${label} on YouTube at ${fmt(c.ytStart)} ↗</a>${cal}
-        ${y.note ? `<div class="warn">${esc(y.note)}</div>` : ""}</div>`;
+        ${CALIBRATE && y.note ? `<div class="warn">${esc(y.note)}</div>` : ""}</div>`;
     };
     const copy = CALIBRATE ? `<button class="btn" data-copy-offsets style="margin-top:4px">Copy offsets (JSON)</button>` : "";
     return `<div class="ytlinks">${side(A, "First")}${A.n !== B.n ? side(B, "Second") : `<a href="${ytLink(B)}" target="_blank" rel="noopener">Second on YouTube at ${fmt(B.ytStart)} ↗</a>`}${copy}</div>`;
@@ -712,7 +712,7 @@ main {
       official channel.</p>
       <p>Music by Howard Shore; recordings © New Line Productions / Reprise Records / Warner Records, and their
       respective rightsholders. An unofficial, non-commercial research page, not affiliated with or endorsed by them.
-      Links checked ${esc(YT_DATA.checked)}; passage times may be off by a few seconds on some album tracks.</p>
+      Links checked ${esc(YT_DATA.checked)}.</p>
       <ol>${items}</ol></details>
       ${IP_HOST ? `<p class="warn">This page is open by IP address, where YouTube refuses to embed these videos.
         Open it by host name (e.g. http://localhost:${location.port || 80}/) or use the links.</p>` : ""}`;
@@ -736,7 +736,6 @@ main {
       ${mode === "none" ? `<p class="note">No audio source is available for this page.</p>` : `<div class="actions">
         <button class="btn" data-play="a">▶ First</button>
         <button class="btn" data-play="b">▶ Second</button>
-        <button class="btn" data-play="ab">▶ One after the other</button>
         <button class="btn" data-play="stop">■</button></div>`}
       ${mode === "youtube" ? ytNotes(A, B) : ""}`;
     const cc = document.getElementById("ctxcard");
@@ -745,7 +744,7 @@ main {
     el.querySelectorAll("[data-play]").forEach((b) => b.onclick = () => {
       const p = b.dataset.play;
       if (p === "stop") stopAll();
-      else play(p === "a" ? [A] : p === "b" ? [B] : [A, B]);
+      else play(p === "a" ? [A] : [B]);
     });
     el.querySelectorAll("[data-nudge]").forEach((b) => b.onclick = () => {
       const [n, dv] = b.dataset.nudge.split(":");
