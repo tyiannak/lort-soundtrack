@@ -1,0 +1,1081 @@
+{
+ "film": "The Fellowship Of The Ring",
+ "tracks": [
+  {
+   "n": 1,
+   "title": "Prologue: One Ring to Rule Them All",
+   "dur_s": 435,
+   "release_guess": "The Complete Recordings (2005), disc 1 track 1 (7:16). Not the 2001 OST, whose opener 'The Prophecy' (3:55) is an earlier, unused prologue score.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 40,
+     "timing": "estimated",
+     "scene": "Black screen and narration over a hushed Elvish choir; the Rings of Power are introduced.",
+     "film_position": "Film opening (prologue, ~0:00-0:45)",
+     "motifs": [
+      "Lothlórien"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://www.filmtracks.com/titles/lord_rings01.html"
+     ]
+    },
+    {
+     "t0": 40,
+     "t1": 105,
+     "timing": "estimated",
+     "scene": "The forging and gifting of the rings to Elves, Dwarves and Men, the Ring passing between holders.",
+     "film_position": "Prologue",
+     "motifs": [
+      "History of the Ring"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 105,
+     "t1": 170,
+     "timing": "estimated",
+     "scene": "Sauron forges the One Ring in Mount Doom; darkness spreads and Mordor's armies muster.",
+     "film_position": "Prologue",
+     "motifs": [
+      "Evil of the Ring (Sauron)",
+      "Mordor Descending Third",
+      "Mordor Skip Beat",
+      "Ringwraiths"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 170,
+     "t1": 250,
+     "timing": "estimated",
+     "scene": "The Last Alliance of Elves and Men fights Mordor on the slopes of Orodruin; Sauron scatters the host and Isildur cuts off the Ring.",
+     "film_position": "Prologue battle",
+     "motifs": [
+      "Mordor Skip Beat",
+      "Evil of the Ring",
+      "Fall of Men",
+      "Fellowship (fleeting fragment)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 250,
+     "t1": 320,
+     "timing": "estimated",
+     "scene": "Isildur keeps the Ring, is ambushed and dies in the river; the Ring lies lost for ages.",
+     "film_position": "Prologue",
+     "motifs": [
+      "History of the Ring",
+      "Fall of Men"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 320,
+     "t1": 385,
+     "timing": "estimated",
+     "scene": "The Ring reaches Gollum in his cave and lengthens his life while consuming him; then it leaves him.",
+     "film_position": "Prologue",
+     "motifs": [
+      "Pity of Gollum",
+      "Nameless Fear",
+      "History of the Ring"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 385,
+     "t1": 435,
+     "timing": "estimated",
+     "scene": "Bilbo finds the Ring; cor anglais statement as it passes to the Shire, leading into the Shire introduction.",
+     "film_position": "End of prologue (~7:00 into film)",
+     "motifs": [
+      "History of the Ring",
+      "The Shire (hint)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 127,
+     "t1": 171,
+     "motif": "Evil of the Ring / Mordor material (Descending Third, Skip Beat)",
+     "note": "Range lies in the forging-of-the-One-Ring / Mordor muster portion of the prologue, where the Sauron/Evil theme and Mordor accompaniments are introduced. The partner passages (RotK 'Minas Morgul', 'The Lighting of the Beacons', 'Shelob's Lair') are all Mordor-side scenes, which supports a shared Mordor/Evil-of-the-Ring figure rather than a melodic theme.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Concerning Hobbits",
+   "dur_s": 169,
+   "release_guess": "2001 Original Soundtrack album, track 2 (2:55); ours ~6 s shorter, likely trimmed silence/crossfade. It is a concert-style suite, not a film cue.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 20,
+     "timing": "estimated",
+     "scene": "Opening outline figure and a light tin-whistle Shire statement.",
+     "film_position": "Concert suite built from early Shire scenes (Hobbiton montage, Gandalf's arrival)",
+     "motifs": [
+      "Hobbit Outline Figure",
+      "The Shire (Pensive setting)"
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Concerning_Hobbits"
+     ]
+    },
+    {
+     "t0": 20,
+     "t1": 65,
+     "timing": "estimated",
+     "scene": "Fiddle tune over plucked accompaniment, musette drones, lush string phrase, fiddle fanfare (the 'Happy Birthday' sign moment, about a minute in).",
+     "film_position": "Gandalf and Frodo ride into Hobbiton / party preparations",
+     "motifs": [
+      "The Shire (Rural/Hobbiton setting)",
+      "Two-Step Figure",
+      "Skip Beat"
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Concerning_Hobbits"
+     ]
+    },
+    {
+     "t0": 65,
+     "t1": 120,
+     "timing": "estimated",
+     "scene": "Quieter Skip Beat variation in strings, then guitars and celesta with bodhrán heartbeat.",
+     "film_position": "Hobbiton scenes",
+     "motifs": [
+      "Hobbit Skip Beat",
+      "Two-Step Figure"
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Concerning_Hobbits"
+     ]
+    },
+    {
+     "t0": 120,
+     "t1": 150,
+     "timing": "estimated",
+     "scene": "Low whistle B-phrase, tutti strings Shire B-phrase, then fiddle Rural theme ending on the End Cap.",
+     "film_position": "Hobbiton scenes",
+     "motifs": [
+      "The Shire (Rural setting)",
+      "The Shire (Pensive B-phrase)",
+      "End Cap"
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Concerning_Hobbits"
+     ]
+    },
+    {
+     "t0": 150,
+     "t1": 169,
+     "timing": "estimated",
+     "scene": "Two-Step dissolves and the tin whistle closes with the Shire theme.",
+     "film_position": "Hobbiton scenes",
+     "motifs": [
+      "The Shire (Pensive setting)"
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Concerning_Hobbits"
+     ]
+    }
+   ],
+   "passage_notes": []
+  },
+  {
+   "n": 3,
+   "title": "The Shadow of the Past",
+   "dur_s": 209,
+   "release_guess": "2001 Original Soundtrack album, track 3 (3:32). Content parallels the end of CR 'Keep It Secret, Keep It Safe' plus 'A Conspiracy Unmasked' but is an album edit/earlier take.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 55,
+     "timing": "estimated",
+     "scene": "Melancholic oboe over strings as Gandalf sets out to research the Ring and Gollum.",
+     "film_position": "Shire act, after Bilbo's departure (~25-30 min into film)",
+     "motifs": [
+      "Pity of Gollum"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/the-shadow-of-the-past-soundtrack/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 55,
+     "t1": 110,
+     "timing": "estimated",
+     "scene": "The Nine ride out of Minas Morgul; rhaita and pounding ostinato, loud chorus.",
+     "film_position": "Nazgûl leave Minas Morgul",
+     "motifs": [
+      "Evil of the Ring (Sauron, rhaita)",
+      "Ringwraiths",
+      "Mordor ostinato (one source calls it the Isengard 5/4)"
+     ],
+     "sources": [
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://elvish.org/gwaith/movie_soundtrack_fotr.htm",
+      "https://v6.elanillounico.com/tolkienpedia/musica/the-shadow-of-the-past-soundtrack/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 110,
+     "t1": 150,
+     "timing": "estimated",
+     "scene": "Ringwraith chant continues (choral text documented at ~1:36 on the album) then brass and percussion subside.",
+     "film_position": "Nazgûl ride toward the Shire",
+     "motifs": [
+      "Ringwraiths"
+     ],
+     "sources": [
+      "https://elvish.org/gwaith/movie_soundtrack_fotr.htm"
+     ]
+    },
+    {
+     "t0": 150,
+     "t1": 190,
+     "timing": "estimated",
+     "scene": "Gandalf returns to Bag End and reveals what the Ring is; quiet oboe and low brass.",
+     "film_position": "Bag End revelation",
+     "motifs": [
+      "History of the Ring",
+      "Threat of Mordor",
+      "Pity of Gollum"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/the-shadow-of-the-past-soundtrack/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 190,
+     "t1": 209,
+     "timing": "estimated",
+     "scene": "Tension rises as Frodo must flee; ends on a brass crescendo.",
+     "film_position": "Frodo prepares to leave (Sam caught eavesdropping)",
+     "motifs": [
+      "Threat of Mordor"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/the-shadow-of-the-past-soundtrack/"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 74,
+     "t1": 88,
+     "motif": "Evil of the Ring (Sauron theme)",
+     "note": "One review places the blaring Sauron theme at ~1:11 of the album track (ours may be offset by a few seconds). Partner passage is the opening of RotK 'The Land of Shadow', a Mordor scene where the same Evil-of-the-Ring material is plausible.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "A Knife in the Dark",
+   "dur_s": 209,
+   "release_guess": "2001 Original Soundtrack album, track 7 (3:34). Combines the Weathertop attack with an early, unused version of Gandalf-at-Isengard music (Five Beat Pattern + Nature's Reclamation) that the final film moved to the 'Caverns of Isengard' cue.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 25,
+     "timing": "estimated",
+     "scene": "Low brass hint of the Wraith theme as the riders close in on Weathertop at night.",
+     "film_position": "Weathertop (~55 min into film)",
+     "motifs": [
+      "Ringwraiths",
+      "Threat of Mordor"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/a-knife-in-the-dark-soundtrack/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 25,
+     "t1": 95,
+     "timing": "estimated",
+     "scene": "The Nazgûl attack the hobbits on Weathertop; chorus builds to full force about a minute in.",
+     "film_position": "Weathertop attack",
+     "motifs": [
+      "Ringwraiths (choral, 'Revelation of the Ringwraiths' text ~0:26 and ~1:05)",
+      "Threat of Mordor"
+     ],
+     "sources": [
+      "https://elvish.org/gwaith/movie_soundtrack_fotr.htm",
+      "https://v6.elanillounico.com/tolkienpedia/musica/a-knife-in-the-dark-soundtrack/"
+     ]
+    },
+    {
+     "t0": 95,
+     "t1": 105,
+     "timing": "estimated",
+     "scene": "The climax fades into a long sinister low-brass note.",
+     "film_position": "Frodo is stabbed",
+     "motifs": [
+      "Ringwraiths"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/a-knife-in-the-dark-soundtrack/"
+     ]
+    },
+    {
+     "t0": 105,
+     "t1": 160,
+     "timing": "estimated",
+     "scene": "Isengard's industry: metallic 5/4 ostinato with brass call; album version of Gandalf watching from Orthanc.",
+     "film_position": "Isengard / Gandalf on Orthanc (interleaved with Weathertop travel)",
+     "motifs": [
+      "Isengard Five Beat Pattern",
+      "Isengard/Orc theme"
+     ],
+     "sources": [
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://v6.elanillounico.com/tolkienpedia/musica/a-knife-in-the-dark-soundtrack/"
+     ]
+    },
+    {
+     "t0": 160,
+     "t1": 185,
+     "timing": "estimated",
+     "scene": "Boys chorus swells over the ostinato, then a boy soloist sings a hopeful line as Gandalf speaks to the moth.",
+     "film_position": "Gandalf and the moth on Orthanc",
+     "motifs": [
+      "Nature's Reclamation"
+     ],
+     "sources": [
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://v6.elanillounico.com/tolkienpedia/musica/a-knife-in-the-dark-soundtrack/"
+     ]
+    },
+    {
+     "t0": 185,
+     "t1": 200,
+     "timing": "estimated",
+     "scene": "Isengard ostinato bursts back in, louder and varied.",
+     "film_position": "Isengard",
+     "motifs": [
+      "Isengard Five Beat Pattern"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/a-knife-in-the-dark-soundtrack/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 200,
+     "t1": 209,
+     "timing": "estimated",
+     "scene": "Abrupt stop; soft reeds and strings close.",
+     "film_position": "Transition",
+     "motifs": [],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/a-knife-in-the-dark-soundtrack/"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 2,
+     "t1": 17,
+     "motif": "Ringwraiths (low brass)",
+     "note": "Opening low-brass glimpse of the Wraith theme; partner is a 15 s passage in RotK 'The Lighting of the Beacons' with a +4 shift, probably a Mordor/Wraith brass figure there too. Texture match possible.",
+     "confidence": "low"
+    },
+    {
+     "t0": 101,
+     "t1": 138,
+     "motif": "Isengard Five Beat Pattern / Isengard-Orc theme",
+     "note": "Strong same-recording match with CR 'The Caverns of Isengard' (in our collection filed under TTT). The annotated score says the OST version of the Orthanc scene introduced the Five Beat Pattern and that the final film placed it in 'Caverns of Isengard'; the samecue flag fits a reused take or identical orchestration.",
+     "confidence": "high"
+    },
+    {
+     "t0": 165,
+     "t1": 178,
+     "motif": "Nature's Reclamation (boy soprano)",
+     "note": "Boy soloist section; in 'Caverns of Isengard' Nature's Reclamation is flanked by the Five Beat Pattern, so the matched Caverns 2:33-2:47 is likely the same vocal line.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 176,
+     "t1": 194,
+     "motif": "Isengard Five Beat Pattern (return after the vocal)",
+     "note": "The pattern re-enters after the boy soloist in both tracks (annotated score notes the re-entry in Caverns), matching Caverns 3:34-3:52.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Flight to the Ford",
+   "dur_s": 250,
+   "release_guess": "2001 Original Soundtrack album, track 8 (4:14). Corresponds to CR 'Give Up the Halfling' (4:49) material, in an album arrangement.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 40,
+     "timing": "documented",
+     "scene": "Arwen appears to the wounded Frodo; soft female voices (sung text timed 0:00-0:40 on the album).",
+     "film_position": "Trollshaws, Arwen arrives (~1:05 into film)",
+     "motifs": [
+      "Arwen"
+     ],
+     "sources": [
+      "https://elvish.org/gwaith/movie_soundtrack_fotr.htm",
+      "https://v6.elanillounico.com/tolkienpedia/musica/flight-to-the-ford-soundtrack/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 40,
+     "t1": 95,
+     "timing": "estimated",
+     "scene": "Strings and brass take over, distant harp; clarinet solo foreshadowing the Rivendell cue.",
+     "film_position": "Arwen tends Frodo, departure",
+     "motifs": [
+      "Arwen",
+      "Rivendell (anticipation)"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/flight-to-the-ford-soundtrack/"
+     ]
+    },
+    {
+     "t0": 95,
+     "t1": 145,
+     "timing": "estimated",
+     "scene": "Suspense with high strings, low brass and gong as the Wraiths give chase.",
+     "film_position": "Chase through the woods",
+     "motifs": [
+      "Ringwraiths (building)"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/flight-to-the-ford-soundtrack/"
+     ]
+    },
+    {
+     "t0": 145,
+     "t1": 170,
+     "timing": "estimated",
+     "scene": "Wraith theme erupts with chorus (text marker ~2:31 on album).",
+     "film_position": "Chase to the Ford of Bruinen",
+     "motifs": [
+      "Ringwraiths"
+     ],
+     "sources": [
+      "https://elvish.org/gwaith/movie_soundtrack_fotr.htm",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    },
+    {
+     "t0": 170,
+     "t1": 200,
+     "timing": "estimated",
+     "scene": "Competing fortissimo trumpets, one trumpet line rises above; gong.",
+     "film_position": "Standoff at the Ford / flood",
+     "motifs": [
+      "Ringwraiths (aleatoric brass climax)"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/flight-to-the-ford-soundtrack/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 200,
+     "t1": 250,
+     "timing": "estimated",
+     "scene": "Arwen's theme returns in strings with faint voices as Frodo fades.",
+     "film_position": "Arwen's prayer over Frodo",
+     "motifs": [
+      "Arwen"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/flight-to-the-ford-soundtrack/",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 170,
+     "t1": 189,
+     "motif": "Ringwraiths climax / dissonant brass texture",
+     "note": "Range falls on the post-chorus trumpet climax at the Ford. Partner passages are two spans of RotK 'Shelob's Lair', a horror cue; the match is probably on dissonant brass/string texture rather than a named theme.",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Many Meetings",
+   "dur_s": 180,
+   "release_guess": "2001 Original Soundtrack album, track 9 (3:05). Content matches CR 'Rivendell' (3:26).",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 40,
+     "timing": "estimated",
+     "scene": "Frodo wakes in Rivendell; shimmering arpeggios with sustained high voices (Hymn to Elbereth).",
+     "film_position": "Rivendell arrival (~1:10 into film)",
+     "motifs": [
+      "Rivendell"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://v6.elanillounico.com/tolkienpedia/musica/many-meetings-soundtrack/"
+     ]
+    },
+    {
+     "t0": 40,
+     "t1": 80,
+     "timing": "estimated",
+     "scene": "Music turns to the Shire hymn tune as Frodo is reunited with Bilbo.",
+     "film_position": "Frodo meets Bilbo",
+     "motifs": [
+      "The Shire (Hymn setting / 'In Dreams')"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://v6.elanillounico.com/tolkienpedia/musica/many-meetings-soundtrack/"
+     ]
+    },
+    {
+     "t0": 80,
+     "t1": 105,
+     "timing": "estimated",
+     "scene": "Clarinet plays a syncopated Shire variant as Bilbo shows his book.",
+     "film_position": "Bilbo's book",
+     "motifs": [
+      "The Shire (Pensive setting)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://v6.elanillounico.com/tolkienpedia/musica/many-meetings-soundtrack/"
+     ]
+    },
+    {
+     "t0": 105,
+     "t1": 130,
+     "timing": "estimated",
+     "scene": "Strings carry the melody over long soft brass notes; clarinet then flute.",
+     "film_position": "Bilbo and Frodo",
+     "motifs": [
+      "The Shire (Pensive / Hymn)"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/many-meetings-soundtrack/"
+     ]
+    },
+    {
+     "t0": 130,
+     "t1": 145,
+     "timing": "estimated",
+     "scene": "Flute brings back the Rivendell figure with voices.",
+     "film_position": "Rivendell",
+     "motifs": [
+      "Rivendell"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/many-meetings-soundtrack/"
+     ]
+    },
+    {
+     "t0": 145,
+     "t1": 172,
+     "timing": "estimated",
+     "scene": "Strings restate the hymn tune.",
+     "film_position": "Rivendell",
+     "motifs": [
+      "The Shire (Hymn setting / 'In Dreams')"
+     ],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/many-meetings-soundtrack/"
+     ]
+    },
+    {
+     "t0": 172,
+     "t1": 180,
+     "timing": "estimated",
+     "scene": "Long fading string note.",
+     "film_position": "",
+     "motifs": [],
+     "sources": [
+      "https://v6.elanillounico.com/tolkienpedia/musica/many-meetings-soundtrack/"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 42,
+     "t1": 56,
+     "motif": "The Shire Hymn setting ('In Dreams' melody)",
+     "note": "Start of the hymn section after the Rivendell opening; matched to 'The Breaking of the Fellowship' 5:19-5:34, where 'In Dreams' is sung. The +10 semitone shift (=-2) is consistent with the same tune in a different key.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 56,
+     "t1": 77,
+     "motif": "The Shire Hymn setting ('In Dreams' melody)",
+     "note": "Continuation of the hymn statement; matched to Breaking 4:40-4:56 (sung 'In Dreams').",
+     "confidence": "medium"
+    },
+    {
+     "t0": 109,
+     "t1": 129,
+     "motif": "The Shire (Pensive/Hymn phrase in strings)",
+     "note": "Middle string statement of the Shire tune; matched to Breaking 4:38-5:05.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 146,
+     "t1": 171,
+     "motif": "The Shire Hymn setting ('In Dreams')",
+     "note": "Closing hymn statement in strings; this single span matches Breaking 2:16-2:39 (Sam/Frodo hymn), Breaking 5:20-5:43 and 6:40 ('In Dreams' and its orchestral coda) and RotK 'The Return of the King' 6:17-6:39. The hymn is Shore's most recurrent Shire/Frodo melody, explaining the many cross-film hits.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "The Council of Elrond",
+   "dur_s": 224,
+   "release_guess": "2001 Original Soundtrack album, track 10 (3:49), 'featuring Aníron'. Album condensation of CR 'The Council of Elrond Assembles' (Aníron) and the Fellowship conclusion of CR 'The Great Eye'.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 110,
+     "timing": "estimated",
+     "scene": "Aragorn and Arwen meet at night in Rivendell; Enya's song with Shore's orchestral backing.",
+     "film_position": "Rivendell, Aragorn and Arwen (~1:20 into film)",
+     "motifs": [
+      "Aníron (Aragorn & Arwen, by Enya)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://elvish.org/gwaith/movie_soundtrack_fotr.htm",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://v6.elanillounico.com/tolkienpedia/musica/the-council-of-elrond-soundtrack/"
+     ]
+    },
+    {
+     "t0": 110,
+     "t1": 175,
+     "timing": "estimated",
+     "scene": "The council gathers and quarrels over the Ring.",
+     "film_position": "Council of Elrond",
+     "motifs": [
+      "Evil of the Ring",
+      "Realm of Gondor (in decline)? (CR only, uncertain on album)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 175,
+     "t1": 224,
+     "timing": "estimated",
+     "scene": "Frodo volunteers; Elrond names the nine companions and the Fellowship theme is heard in full for the first time.",
+     "film_position": "End of the Council",
+     "motifs": [
+      "The Fellowship (first full statement)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 48,
+     "t1": 62,
+     "motif": "Aníron accompaniment (uncertain)",
+     "note": "Falls inside the Enya song. Partner is RotK 'The Lighting of the Beacons' 6:16-6:36 (shift +10), which also matches the Prologue; likely a harmonic/textural similarity of sustained strings and voice rather than a shared leitmotif.",
+     "confidence": "low"
+    },
+    {
+     "t0": 176,
+     "t1": 195,
+     "motif": "The Fellowship / Hobbit-hymn contour (uncertain)",
+     "note": "Range covers Frodo volunteering leading to the Fellowship statement. Partner RotK 'The Return of the King' 7:25-7:44 also matches the 'In Dreams' area of 'Breaking of the Fellowship', suggesting a Shire-hymn or Fellowship melodic contour. Exact theme not documented.",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "The Ring Goes South",
+   "dur_s": 118,
+   "release_guess": "2001 Original Soundtrack album, track 11 (2:03). Corresponds to the Fellowship-departure ending of CR 'Gilraen's Memorial'.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 50,
+     "timing": "estimated",
+     "scene": "Bilbo and Frodo's quiet farewell; sad Shire material.",
+     "film_position": "Rivendell, before departure (~1:30 into film)",
+     "motifs": [
+      "The Shire (Pensive/Hymn)"
+     ],
+     "sources": [
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 50,
+     "t1": 80,
+     "timing": "estimated",
+     "scene": "The Fellowship theme swells as the nine assemble at the gate.",
+     "film_position": "Departure from Rivendell",
+     "motifs": [
+      "The Fellowship"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    },
+    {
+     "t0": 80,
+     "t1": 118,
+     "timing": "estimated",
+     "scene": "Heroic full Fellowship statement with a French-horn Shire phrase as the company crosses the hills.",
+     "film_position": "The Fellowship sets out (aerial walking shots)",
+     "motifs": [
+      "The Fellowship",
+      "The Shire (horn)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://v6.elanillounico.com/tolkienpedia/musica/the-ring-goes-south-soundtrack/"
+     ]
+    }
+   ],
+   "passage_notes": []
+  },
+  {
+   "n": 9,
+   "title": "Khazad-dûm",
+   "dur_s": 476,
+   "release_guess": "The Complete Recordings (2005), disc 3 track 1 'Khazad-dûm' (listed 8:00/8:02). Not the OST 'The Bridge of Khazad-dûm' (5:57), which is a shorter, theatrical-cut version of the same sequence.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "A fiery growl in the depths; the Balrog wakes and the orcs scatter; male choir with grunters.",
+     "film_position": "Moria, Balrog awakens (~1:55 into film)",
+     "motifs": [
+      "Mines of Moria (Dwarvish choir 'The Balrog')",
+      "Dark Places of the World"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 180,
+     "timing": "estimated",
+     "scene": "Flight through the great halls; rising fifths with syncopated rhythms, dense dissonant layers.",
+     "film_position": "Flight to the stairs",
+     "motifs": [
+      "Mines of Moria (rising fifths, syncopated)",
+      "Dark Places of the World"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 180,
+     "t1": 280,
+     "timing": "estimated",
+     "scene": "Crumbling stairs and leaps over the chasm (extended-edition material).",
+     "film_position": "Stairs of Khazad-dûm",
+     "motifs": [
+      "Mines of Moria",
+      "The Fellowship (fragments)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "http://legacy.aintitcool.com/node/11098"
+     ]
+    },
+    {
+     "t0": 280,
+     "t1": 340,
+     "timing": "estimated",
+     "scene": "Eight cross the bridge with a last triumphant Fellowship statement, cut off as Gandalf turns to face the Balrog.",
+     "film_position": "Bridge of Khazad-dûm",
+     "motifs": [
+      "The Fellowship"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 340,
+     "t1": 375,
+     "timing": "estimated",
+     "scene": "The bridge breaks; heavy percussion as Gandalf falls.",
+     "film_position": "Gandalf falls",
+     "motifs": [],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 375,
+     "t1": 476,
+     "timing": "estimated",
+     "scene": "Sound drops away for grief; soprano over a four-chord dirge as the company escapes into daylight.",
+     "film_position": "Lament after Gandalf's fall",
+     "motifs": [
+      "Gandalf's Farewells (four-chord dirge)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 1,
+     "t1": 19,
+     "motif": "Balrog awakening (low choir/brass texture)",
+     "note": "Opening growl and stark choral/brass textures. Partners are RotK 'The Return of the King' 7:25 and 'Shelob's Lair' 4:06 (+3); probably a low-register texture match rather than a recurring melody.",
+     "confidence": "low"
+    },
+    {
+     "t0": 237,
+     "t1": 256,
+     "motif": "Mines of Moria / Dark Places brass (uncertain)",
+     "note": "Mid-cue action portion (stairs or bridge approach); partner RotK 'Battle of the Pelennor Fields' 1:06-1:20 (+3). Likely shared brass-and-choir battle writing; theme not documented for this exact time.",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "The Breaking of the Fellowship",
+   "dur_s": 440,
+   "release_guess": "2001 Original Soundtrack album, track 17 (7:20), featuring 'In Dreams'. The only OST edit not reproduced on the CR (built from CR 'The Road Goes Ever On' Pt 1 + Pt 2).",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 108,
+     "timing": "estimated",
+     "scene": "Frodo alone at the river, recalling Gandalf's words and resolving to go on.",
+     "film_position": "End of film, Parth Galen shore (~2:45 into film)",
+     "motifs": [
+      "The Fellowship (deflated)",
+      "The Shire (Hymn chords + Hobbit's Understanding)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    },
+    {
+     "t0": 108,
+     "t1": 162,
+     "timing": "documented",
+     "scene": "Sam wades after Frodo; Frodo pulls him into the boat (Hobbit material from ~1:48).",
+     "film_position": "Sam joins Frodo",
+     "motifs": [
+      "The Shire (Hymn setting / Hobbit's Understanding)",
+      "whistle"
+     ],
+     "sources": [
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 162,
+     "t1": 200,
+     "timing": "documented",
+     "scene": "A grieving motif (from ~2:42), then remaining companions resolve to hunt the orcs.",
+     "film_position": "Boromir's funeral / three hunters",
+     "motifs": [
+      "loss motif",
+      "The Fellowship"
+     ],
+     "sources": [
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 200,
+     "t1": 240,
+     "timing": "estimated",
+     "scene": "Muscular partial Fellowship statement; Frodo and Sam on the far shore.",
+     "film_position": "Three hunters set out; Frodo and Sam toward Mordor",
+     "motifs": [
+      "The Fellowship",
+      "The Shire (Hobbit's Understanding)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    },
+    {
+     "t0": 240,
+     "t1": 350,
+     "timing": "estimated",
+     "scene": "'In Dreams' sung by boy soprano (end-credit material).",
+     "film_position": "End credits",
+     "motifs": [
+      "The Shire (Hymn setting, 'In Dreams')"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://v6.elanillounico.com/tolkienpedia/musica/the-breaking-of-the-fellowship-soundtrack/"
+     ]
+    },
+    {
+     "t0": 350,
+     "t1": 440,
+     "timing": "estimated",
+     "scene": "Orchestral reprise of the hymn and a final Fellowship statement.",
+     "film_position": "End credits",
+     "motifs": [
+      "The Shire (Hymn)",
+      "The Fellowship"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://www.filmtracks.com/titles/lord_rings01.html"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 136,
+     "t1": 159,
+     "motif": "The Shire Hymn setting / Hobbit's Understanding",
+     "note": "Sam-and-Frodo boat scene (Hobbit theme documented from ~1:48). Matches Many Meetings 2:26-2:51 (+10 key shift) and RotK 'The Return of the King' 6:17-6:39 — the same hymn melody.",
+     "confidence": "high"
+    },
+    {
+     "t0": 213,
+     "t1": 231,
+     "motif": "The Fellowship",
+     "note": "Within the three-hunters passage where the Fellowship theme returns; partner TTT 'Forth Eorlingas' 1:46-2:06 suggests a Fellowship statement there too.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 278,
+     "t1": 305,
+     "motif": "The Shire Hymn ('In Dreams')",
+     "note": "Start of the sung 'In Dreams' / its lead-in; matches Many Meetings hymn spans and RotK 'The Return of the King' 7:25-7:53.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 319,
+     "t1": 343,
+     "motif": "The Shire Hymn ('In Dreams')",
+     "note": "Sung hymn continues; matches Many Meetings 0:42-0:56 and 2:26-2:51 and RotK 6:17-6:39.",
+     "confidence": "high"
+    },
+    {
+     "t0": 372,
+     "t1": 390,
+     "motif": "The Fellowship",
+     "note": "End-credit Fellowship reprise; matches TTT 'Forth Eorlingas' 1:49-2:07.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 396,
+     "t1": 417,
+     "motif": "The Shire Hymn (orchestral)",
+     "note": "Late orchestral hymn statement before the final Fellowship cadence; matches Many Meetings 2:33-2:51 and RotK 6:18-6:39.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "May It Be",
+   "dur_s": 252,
+   "release_guess": "2001 Original Soundtrack album, track 18 (4:16-4:19 incl. instrumental coda); CR version is 3:26 song only. Ours (4:12) fits the OST.",
+   "release_confidence": "medium",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 205,
+     "timing": "estimated",
+     "scene": "Enya's end-credits song blessing the scattered company.",
+     "film_position": "Start of end credits",
+     "motifs": [
+      "May It Be (Enya; non-Shore, no leitmotif link)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/",
+      "https://www.filmtracks.com/titles/lord_rings01.html"
+     ]
+    },
+    {
+     "t0": 205,
+     "t1": 252,
+     "timing": "estimated",
+     "scene": "Orchestral coda closing the album.",
+     "film_position": "Album coda (end credits)",
+     "motifs": [
+      "The Fellowship (reprise)"
+     ],
+     "sources": [
+      "https://raymondusrex.wordpress.com/2020/05/30/lord-of-the-rings-the-fellowship-of-the-ring/"
+     ]
+    }
+   ],
+   "passage_notes": []
+  }
+ ]
+}

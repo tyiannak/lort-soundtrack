@@ -1,0 +1,949 @@
+{
+ "film": "The Return of the King",
+ "tracks": [
+  {
+   "n": 21,
+   "title": "Minas Morgul",
+   "dur_s": 112,
+   "release_guess": "Original Motion Picture Soundtrack (2003), track 6 (listed 1:56-1:58; our copy ~6 s shorter). Film-version content corresponds to the end of Complete Recordings D1/T14 'A Coronal of Silver and Gold'.",
+   "release_confidence": "medium",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 40,
+     "timing": "estimated",
+     "scene": "Gollum brings the hobbits to the gate of the Morgul city; Frodo is drawn towards it under the Ring's pull while Sam and Gollum drag him back; divided-string clusters and choir build.",
+     "film_position": "theatrical, roughly 45-55 min in (just before the beacon sequence)",
+     "motifs": [
+      "Evil/History of the Ring hybrid (cluster texture)",
+      "Mordor/Morgul harmonies"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 40,
+     "t1": 85,
+     "timing": "estimated",
+     "scene": "The city erupts with a green beam into the sky and the Witch-king rises on his fell beast.",
+     "film_position": "same scene",
+     "motifs": [
+      "Descending Third",
+      "Evil of the Ring (muted brass + rhaita)",
+      "Ringwraiths/Witch-king harmonies"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 85,
+     "t1": 112,
+     "timing": "estimated",
+     "scene": "The Orc army pours out of Minas Morgul and marches toward Gondor.",
+     "film_position": "same scene",
+     "motifs": [
+      "Five Beat Pattern",
+      "Witch-king / Orcs of Mordor (inverted Threat of Mordor + Isengard rhythm)",
+      "Mordor"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 60,
+     "t1": 83,
+     "motif": "Evil of the Ring (muted brass/rhaita) over Mordor material",
+     "note": "Matches FOTR Prologue 2:07-2:51 (shift 0), where the prologue's Sauron/Last Alliance music states the same Evil of the Ring / Mordor material; Adams describes the Morgul statement as Evil of the Ring 'in its classic setting'.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "title": "The Lighting of the Beacons",
+   "dur_s": 540,
+   "release_guess": "The Complete Recordings (2007), Disc 1 Track 15 'The Lighting of the Beacons' (9:03) - film version; the 2003 OST has no track of this title (its alternate take is inside OST 'The White Tree').",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "On the winding stairs Sam threatens Gollum, who sneers back; sighing orchestral breaths.",
+     "film_position": "theatrical, ~55 min",
+     "motifs": [
+      "Gollum's Pity (harmonies only)",
+      "Evil/History/Evil Times four-note hybrid (cor anglais)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 150,
+     "timing": "estimated",
+     "scene": "Gandalf sends Pippin to light Minas Tirith's beacon; churning rhythmic patter as Pippin runs through the streets.",
+     "film_position": "~57 min",
+     "motifs": [
+      "Weakness and Redemption figure",
+      "Gondor (brass swell)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 150,
+     "t1": 240,
+     "timing": "estimated",
+     "scene": "Denethor rebukes Faramir in the throne room and briefly hallucinates Boromir.",
+     "film_position": "~58 min",
+     "motifs": [
+      "Evil/History of the Ring hybrid",
+      "Boromir-related string lament"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 240,
+     "t1": 300,
+     "timing": "estimated",
+     "scene": "Pippin climbs to the beacon platform and manages to light it.",
+     "film_position": "~1 h 0 min",
+     "motifs": [
+      "Weakness and Redemption figure (ostinato)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 300,
+     "t1": 400,
+     "timing": "estimated",
+     "scene": "The beacons are lit one after another across the mountains; Gondor's call for aid travels toward Rohan.",
+     "film_position": "~1 h 1 min",
+     "motifs": [
+      "Realm of Gondor (full brass statement)",
+      "Gondor in Decline cadence",
+      "Weakness and Redemption ostinato"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 400,
+     "t1": 450,
+     "timing": "estimated",
+     "scene": "Aragorn spots the last beacon and rushes into Meduseld; Theoden decides to answer Gondor's call.",
+     "film_position": "~1 h 2 min",
+     "motifs": [
+      "Weakness and Redemption figure",
+      "Rohan Fanfare"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 450,
+     "t1": 500,
+     "timing": "estimated",
+     "scene": "Aragorn and Eowyn's parting exchange; Merry offers his sword to Theoden and is accepted as esquire.",
+     "film_position": "~1 h 3 min",
+     "motifs": [
+      "Rohan (tender strings/horn)",
+      "Shire theme (piccolo) with Fellowship harmonies"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 500,
+     "t1": 540,
+     "timing": "estimated",
+     "scene": "The Rohirrim ride out from Edoras.",
+     "film_position": "~1 h 4 min",
+     "motifs": [
+      "Nature's Reclamation",
+      "Rohan Fanfare (final statement, unused in film)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 325,
+     "t1": 339,
+     "motif": "Weakness and Redemption ostinato under the beacon-relay music (Gondor build-up)",
+     "note": "Matches FOTR Prologue 2:24-2:48 (shift 0). Likely a shared churning ostinato/brass texture rather than the same named theme; the Prologue's battle music and this relay both rest on repeated arpeggiated figures.",
+     "confidence": "low"
+    },
+    {
+     "t0": 376,
+     "t1": 406,
+     "motif": "Realm of Gondor / Weakness and Redemption figure",
+     "note": "Matches FOTR Prologue 2:14-2:50 (shift 6), A Knife in the Dark 0:02-0:17 (shift 4) and Council of Elrond 0:48-1:02 (shift 10). The key-shifted matches fit Adams' remark that the four-note triad-plus-flat-sixth figure is woven into many LOTR themes; the cross-track link is probably this figure, not a full theme.",
+     "confidence": "low"
+    },
+    {
+     "t0": 483,
+     "t1": 502,
+     "motif": "Rohan theme / Rohan Fanfare (Rohirrim muster/departure)",
+     "note": "Matches TTT 'Theoden King / Funeral of Theodred' 2:55-3:10 (shift 0); the end of this cue is Rohan music, so a shared Rohan theme statement is the most plausible link. Exact position within the Merry/ride-out segment is estimated.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Shelob's Lair",
+   "dur_s": 532,
+   "release_guess": "The Complete Recordings (2007), Disc 2 Track 13 'Shelob's Lair' (8:53). The OST track of the same title is only 4:07.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "Frodo, prodded by Gollum, enters the tunnel; carcasses and bones; unusually dissonant, contrapuntal writing.",
+     "film_position": "theatrical, ~1 h 55 min",
+     "motifs": [
+      "Shelob (chromatic eight-note motif)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 110,
+     "timing": "estimated",
+     "scene": "Sam, dismissed, weeps on the stairs, slips and finds the discarded lembas.",
+     "film_position": "~1 h 56 min",
+     "motifs": [
+      "Evil Times (chromatically altered)",
+      "scrambling string figures"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 110,
+     "t1": 200,
+     "timing": "estimated",
+     "scene": "Frodo panics in the webbed maze, recalls Galadriel's gift and lifts the phial, revealing Shelob behind him.",
+     "film_position": "~1 h 57 min",
+     "motifs": [
+      "Lothlórien (celli/basses)",
+      "Shelob"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 200,
+     "t1": 280,
+     "timing": "estimated",
+     "scene": "Frodo flees down a narrow passage, is caught in a giant web; Gollum appears and gloats.",
+     "film_position": "~1 h 58 min",
+     "motifs": [
+      "Seduction of the Ring (opening fragments, Moria-like action)",
+      "Shelob eight-note motif"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 280,
+     "t1": 330,
+     "timing": "estimated",
+     "scene": "Frodo hacks free with Sting and escapes, leaving the sword behind.",
+     "film_position": "~2 h 0 min",
+     "motifs": [
+      "Hobbit Antics figure turned into dissonant action motif"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 330,
+     "t1": 440,
+     "timing": "estimated",
+     "scene": "Gollum attacks Frodo for the Ring; Frodo overpowers him, spares him, then Gollum lunges and falls off a cliff.",
+     "film_position": "~2 h 1 min",
+     "motifs": [
+      "Evil of the Ring (six-note version)",
+      "low brass stabs"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 440,
+     "t1": 532,
+     "timing": "estimated",
+     "scene": "Frodo collapses and has a vision of Galadriel, who raises him to his feet.",
+     "film_position": "~2 h 3 min",
+     "motifs": [
+      "Lothlórien / Galadriel theme (cor anglais, female chorus, monochord, sarangi)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 211,
+     "t1": 226,
+     "motif": "Shelob chase / Seduction-of-the-Ring action fragments",
+     "note": "Matches FOTR 'Flight to the Ford' 2:50-3:09 (shift 0): both are fast chase music with driving string/brass ostinati; the link is probably a shared action figure rather than a named theme.",
+     "confidence": "low"
+    },
+    {
+     "t0": 246,
+     "t1": 271,
+     "motif": "Seduction of the Ring (opening stepwise fragments) in action setting",
+     "note": "Matches 'Flight to the Ford' 2:50-3:07 (shift 0) and 'Khazad-dum' 0:02-0:16 (shift 3). Adams explicitly says this chase uses Seduction fragments 'not unlike the music heard in Moria', which fits the Khazad-dum match.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 334,
+     "t1": 350,
+     "motif": "Evil of the Ring (six-note)",
+     "note": "Matches FOTR Prologue 2:15-2:32 (shift 0). Adams places Evil of the Ring statements in the Frodo-Gollum struggle; the Prologue's Sauron material carries the same theme.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Cirith Ungol",
+   "dur_s": 100,
+   "release_guess": "Original Motion Picture Soundtrack (2003), track 9 'Cirith Ungol' (1:44). No Complete Recordings track has this exact title/length; nearest relative is CR D2/T2 'The Stairs of Cirith Ungol' (2:41).",
+   "release_confidence": "medium",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "Probably the stair climb: Gollum eyes the Ring hanging from Frodo's neck and sows distrust of Sam (aleatoric strings).",
+     "film_position": "theatrical, ~1 h 5 min (if this is the stairs scene)",
+     "motifs": [
+      "History of the Ring (cor anglais)",
+      "aleatoric string clusters"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 100,
+     "timing": "estimated",
+     "scene": "Probably the Witch-king over conquered Osgiliath ordering Gothmog's attack (low pedal and dark chords).",
+     "film_position": "~1 h 7 min (uncertain)",
+     "motifs": [
+      "Witch-king / Mordor low brass (uncertain)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": []
+  },
+  {
+   "n": 25,
+   "title": "The Battle of the Pelennor Fields",
+   "dur_s": 247,
+   "release_guess": "The Complete Recordings (2007), Disc 3 Track 4 (4:10). OST equivalent is the shorter 'The Fields of the Pelennor' (3:26).",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 55,
+     "timing": "estimated",
+     "scene": "The Rohirrim line up on the hill above Minas Tirith at dawn; Theoden surveys the besieging host.",
+     "film_position": "theatrical, ~2 h 10 min",
+     "motifs": [
+      "Rohan (French horns)",
+      "Evil Times (noble harmonisation)",
+      "martial percussion"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 55,
+     "t1": 120,
+     "timing": "estimated",
+     "scene": "Theoden rallies the riders, strikes their spears; sunrise breaks behind them.",
+     "film_position": "~2 h 11 min",
+     "motifs": [
+      "Nature's Reclamation (build)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 120,
+     "t1": 200,
+     "timing": "estimated",
+     "scene": "The charge: the Rohirrim gallop downhill into the Orc lines.",
+     "film_position": "~2 h 12 min",
+     "motifs": [
+      "Nature's Reclamation / Rohan on Hardanger fiddle and trumpets"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 200,
+     "t1": 247,
+     "timing": "estimated",
+     "scene": "Brass triplet fanfares as horsemen and Orcs collide in major-mode harmony.",
+     "film_position": "~2 h 13 min",
+     "motifs": [
+      "Rohan fanfares (triplets)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 66,
+     "t1": 80,
+     "motif": "Theoden's rally / start of Nature's Reclamation build (estimated)",
+     "note": "Matches FOTR 'Khazad-dum' 3:57-4:16 (shift 3). No source links these cues; the match is likely a broad chordal/choral brass build (Dwarrowdelf-style) rather than a shared named theme.",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "title": "The Land of Shadow",
+   "dur_s": 388,
+   "release_guess": "The Complete Recordings (2007), Disc 3 Track 14 (6:29). Not on the 2003 OST.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 90,
+     "timing": "estimated",
+     "scene": "Disguised as Orcs, Frodo and Sam are swept into a marching Orc column on the plain of Mordor.",
+     "film_position": "theatrical, ~2 h 45 min",
+     "motifs": [
+      "Mordor",
+      "Ringwraith harmonies (brass)",
+      "Five Beat Pattern + Threat of Mordor",
+      "Isengard/Orc-motto-like line"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 90,
+     "t1": 110,
+     "timing": "estimated",
+     "scene": "Aragorn's army marches toward the Black Gate.",
+     "film_position": "~2 h 46 min",
+     "motifs": [
+      "Gondor/Men brass chords against Five Beat"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 110,
+     "t1": 170,
+     "timing": "estimated",
+     "scene": "An overseer inspects the ranks; Sam strikes Frodo to stage a fight; a brawl lets them slip away.",
+     "film_position": "~2 h 47 min",
+     "motifs": [
+      "Five Beat/Threat of Mordor",
+      "aleatoric low brass"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 170,
+     "t1": 250,
+     "timing": "estimated",
+     "scene": "Sam watches Mordor's sky; a single star appears; Gondor's army sees Sauron's land.",
+     "film_position": "~2 h 49 min",
+     "motifs": [
+      "Evil Times",
+      "hopeful major string harmonies",
+      "Gondor (first three notes)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 250,
+     "t1": 320,
+     "timing": "estimated",
+     "scene": "Sam and Frodo share the last water; Sam admits there will be no return journey.",
+     "film_position": "~2 h 50 min",
+     "motifs": [
+      "Shire theme (opening notes, forwards and backwards)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 320,
+     "t1": 388,
+     "timing": "estimated",
+     "scene": "The Army of the West assembles before the Morannon; the Eye sweeps over Frodo, who collapses unseen.",
+     "film_position": "~2 h 52 min",
+     "motifs": [
+      "military drums",
+      "Ring-theme hints in violins",
+      "dissonant stinger"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 40,
+     "t1": 55,
+     "motif": "Ringwraith (Nazgûl) harmonies / Mordor material during the Orc march",
+     "note": "Matches FOTR 'The Shadow of the Past' 1:14-1:28 (shift 0), a cue whose early part scores the Nine riding out of Minas Morgul; Adams notes the brass uses the Wraiths' murky harmonies here even though no Wraith is on screen.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Mount Doom",
+   "dur_s": 248,
+   "release_guess": "The Complete Recordings (2007), Disc 4 Track 1 'Mount Doom' feat. Renée Fleming (4:09).",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "Sam reaches the Crack of Doom; Frodo holds the Ring over the fire, then claims it.",
+     "film_position": "theatrical, ~3 h 0 min",
+     "motifs": [
+      "History/Evil of the Ring hybrid in canon + Seduction of the Ring (combined 'meta-Ring' texture)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 150,
+     "timing": "estimated",
+     "scene": "Frodo puts on the Ring; the Eye and the Nazgûl turn; Gollum knocks Sam down and bites off Frodo's finger.",
+     "film_position": "~3 h 1 min",
+     "motifs": [
+      "Mount Doom theme (two minor chords, chorus)",
+      "Mordor Outline (timpani)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 150,
+     "t1": 200,
+     "timing": "estimated",
+     "scene": "Gollum exults over the recovered Ring; solo soprano.",
+     "film_position": "~3 h 2 min",
+     "motifs": [
+      "Seduction of the Ring / Ring's celebration (Renée Fleming solo)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 200,
+     "t1": 248,
+     "timing": "estimated",
+     "scene": "Frodo attacks Gollum; both struggle and go over the edge.",
+     "film_position": "~3 h 3 min",
+     "motifs": [
+      "Mount Doom theme"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    }
+   ],
+   "passage_notes": []
+  },
+  {
+   "n": 28,
+   "title": "The Return of the King",
+   "dur_s": 613,
+   "release_guess": "Original Motion Picture Soundtrack (2003), track 17 (10:14) feat. James Galway, Viggo Mortensen, Renée Fleming. An abridged arrangement of material that appears in full in CR D4/T4 'The Fellowship Reunited' (12:18).",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 200,
+     "timing": "estimated",
+     "scene": "Frodo wakes in Minas Tirith to Gandalf and the reunited Fellowship; hushed flute writing, then a calm brass Fellowship statement and the Shire theme on flute as Sam enters.",
+     "film_position": "theatrical, ~3 h 5 min",
+     "motifs": [
+      "Fellowship (placid brass)",
+      "Shire (flute)",
+      "Gondor material"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://bilbopoohreview.blogspot.com/2004/01/lord-of-rings-return-of-king-soundtrack.html"
+     ]
+    },
+    {
+     "t0": 200,
+     "t1": 240,
+     "timing": "estimated",
+     "scene": "The Journey Back Again melody leads into the coronation; Gandalf crowns Aragorn.",
+     "film_position": "~3 h 7 min",
+     "motifs": [
+      "The Journey Back Again",
+      "Gondor Reborn / Gondor in Ascension"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://bilbopoohreview.blogspot.com/2004/01/lord-of-rings-return-of-king-soundtrack.html"
+     ]
+    },
+    {
+     "t0": 240,
+     "t1": 290,
+     "timing": "estimated",
+     "scene": "Aragorn sings his oath-verse in Elvish (vocal solo about 4 min in).",
+     "film_position": "~3 h 8 min",
+     "motifs": [
+      "King's coronation song (Viggo Mortensen)"
+     ],
+     "sources": [
+      "https://modern-soundtrack-review.pages.dev/reviews/the-lord-of-the-rings-the-return-of-the-king",
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 290,
+     "t1": 360,
+     "timing": "estimated",
+     "scene": "Arwen appears behind a banner and is reunited with Aragorn; soprano and chorus.",
+     "film_position": "~3 h 9 min",
+     "motifs": [
+      "Arwen Revealed / Evenstar family (Renée Fleming)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://bilbopoohreview.blogspot.com/2004/01/lord-of-rings-return-of-king-soundtrack.html"
+     ]
+    },
+    {
+     "t0": 360,
+     "t1": 410,
+     "timing": "estimated",
+     "scene": "The hobbits bow; Aragorn tells them they bow to no one and all Gondor kneels to them.",
+     "film_position": "~3 h 10 min",
+     "motifs": [
+      "Shire theme (heroic full-orchestra setting)",
+      "Fellowship"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://bilbopoohreview.blogspot.com/2004/01/lord-of-rings-return-of-king-soundtrack.html"
+     ]
+    },
+    {
+     "t0": 410,
+     "t1": 500,
+     "timing": "estimated",
+     "scene": "Journey home across Middle-earth (map) and return to the Shire.",
+     "film_position": "~3 h 11 min",
+     "motifs": [
+      "The Journey Back Again",
+      "Fellowship",
+      "Shire (Pensive Setting, whistle)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 500,
+     "t1": 613,
+     "timing": "estimated",
+     "scene": "Green Dragon toast, Sam courts and weds Rosie; Frodo's narration about wounds that do not heal.",
+     "film_position": "~3 h 12-3 h 15 min",
+     "motifs": [
+      "Shire (Rural Setting, fiddle)",
+      "Hobbit Outline",
+      "Shire Hymn Setting"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 377,
+     "t1": 399,
+     "motif": "Shire theme in heroic full-orchestra setting ('you bow to no one')",
+     "note": "Matches 'Many Meetings' 2:26-2:51 (shift 10) and 'The Breaking of the Fellowship' 2:17-2:38, 5:21-5:42, 6:36-6:56 (shift 0/2). Adams says the Shire theme blooms into an anthem as Gondor kneels; one review notes the BotF friendship material mixing with the hobbit theme here. The BotF matches fall where that cue states Shire-derived melody (incl. 'In Dreams').",
+     "confidence": "medium"
+    },
+    {
+     "t0": 445,
+     "t1": 473,
+     "motif": "Fellowship theme (possibly within the Journey Back Again passage)",
+     "note": "Matches 'The Breaking of the Fellowship' 4:40-5:05 (shift 0), 'The Council of Elrond' 2:56-3:15 (shift 10; the Fellowship's naming) and 'Khazad-dum' 0:01-0:19 (shift 0). Three FOTR cues with Fellowship statements make the Fellowship theme the most likely content; exact placement in the post-coronation section is estimated.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "title": "The Journey to the Grey Havens",
+   "dur_s": 454,
+   "release_guess": "The Complete Recordings (2007), Disc 4 Track 5 (7:35) feat. James Galway. OST counterpart is the shorter 'The Grey Havens' (5:59).",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "Gandalf arrives by cart with an aged Bilbo to collect Frodo; Bilbo asks about the Ring.",
+     "film_position": "theatrical, ~3 h 15 min",
+     "motifs": [
+      "departure figure (alternating two-note shape, whistle)",
+      "Shire theme"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 150,
+     "timing": "estimated",
+     "scene": "The hobbits escort Bilbo to the Elven port; Elrond, Galadriel and Celeborn board.",
+     "film_position": "~3 h 16 min",
+     "motifs": [
+      "Fellowship (soft)",
+      "departure figure (horn, double reeds)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 150,
+     "t1": 210,
+     "timing": "estimated",
+     "scene": "Gandalf bids the hobbits farewell; humming chorus.",
+     "film_position": "~3 h 17 min",
+     "motifs": [
+      "Gandalf's Farewells"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 210,
+     "t1": 330,
+     "timing": "estimated",
+     "scene": "Frodo reveals he is leaving too and gives Sam the book.",
+     "film_position": "~3 h 18 min",
+     "motifs": [
+      "Shire theme (flute)",
+      "Shire Hymn Setting (chorus)",
+      "departure figure"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 330,
+     "t1": 400,
+     "timing": "estimated",
+     "scene": "Frodo and Sam embrace; Frodo takes Gandalf's hand and boards.",
+     "film_position": "~3 h 19 min",
+     "motifs": [
+      "Shire Hymn Setting (altered)",
+      "departure figure (oboe/whistle)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 400,
+     "t1": 454,
+     "timing": "estimated",
+     "scene": "Frodo smiles back from the ship; the ship sails west as the friends turn away.",
+     "film_position": "~3 h 20 min",
+     "motifs": [
+      "Grey Havens theme (celli, chorus)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 2,
+     "t1": 19,
+     "motif": "Departure figure on whistle / quiet Shire setting (estimated)",
+     "note": "Matches 'The Caverns of Isengard' 0:56-1:16 (shift 0). The cue opens with a soft whistle two-note figure and the Shire theme; the matching passage in the other track is probably a quiet hobbit/Shire setting. Not confirmed by a source.",
+     "confidence": "low"
+    },
+    {
+     "t0": 426,
+     "t1": 442,
+     "motif": "Grey Havens theme (melody of 'Into the West')",
+     "note": "Matches 'Into the West' 1:31-1:46 and 3:27-3:41 (shift 2). Adams identifies the final celli melody as the Grey Havens theme and the song as its vocal rendition, so this match is the theme itself in a different key.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Into the West",
+   "dur_s": 347,
+   "release_guess": "Original Motion Picture Soundtrack (2003), track 19 'Into the West' performed by Annie Lennox (5:47). (On the Complete Recordings the song is embedded in the 11:10 'Days of the Ring'.)",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 30,
+     "timing": "estimated",
+     "scene": "End-credits song introduction (no on-screen action; follows Frodo's departure).",
+     "film_position": "end credits (theatrical ~3 h 21 min)",
+     "motifs": [
+      "Grey Havens theme (instrumental intro)"
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(soundtrack)",
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    },
+    {
+     "t0": 30,
+     "t1": 170,
+     "timing": "estimated",
+     "scene": "Verses and refrain of the song.",
+     "film_position": "end credits",
+     "motifs": [
+      "Grey Havens theme / Into the West (vocal)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 170,
+     "t1": 230,
+     "timing": "estimated",
+     "scene": "Middle section: refrain with orchestral brass counterpoint.",
+     "film_position": "end credits",
+     "motifs": [
+      "Grey Havens theme / Into the West (vocal)",
+      "brass counterpoint"
+     ],
+     "sources": [
+      "https://www.filmtracks.com/titles/lord_rings03.html"
+     ]
+    },
+    {
+     "t0": 230,
+     "t1": 347,
+     "timing": "estimated",
+     "scene": "Final refrains and fade.",
+     "film_position": "end credits",
+     "motifs": [
+      "Grey Havens theme / Into the West (vocal)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20220901104557/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 91,
+     "t1": 106,
+     "motif": "Grey Havens theme (sung refrain)",
+     "note": "Matches 'The Journey to the Grey Havens' 7:06-7:22 (shift 2): the instrumental Grey Havens theme vs. its vocal form.",
+     "confidence": "high"
+    },
+    {
+     "t0": 207,
+     "t1": 221,
+     "motif": "Grey Havens theme (sung refrain, later statement)",
+     "note": "Same pairing with 'The Journey to the Grey Havens' 7:06-7:22 (shift 2).",
+     "confidence": "high"
+    }
+   ]
+  }
+ ]
+}

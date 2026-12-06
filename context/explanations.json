@@ -1,0 +1,257 @@
+{
+ "about": "Hand-written explanations for the strongest cross-track passages, from the scene/motif research in fotr.json, ttt.json and rotk.json (sources there). Times are track-local seconds; a passage uses an explanation when it overlaps both ranges. confidence: how sure the motif reading is.",
+ "explanations": [
+  {
+   "a": {
+    "n": 4,
+    "t0": 95,
+    "t1": 200
+   },
+   "b": {
+    "n": 12,
+    "t0": 80,
+    "t1": 240
+   },
+   "confidence": "high",
+   "text": "A reused recording, not a return within the story. The album version of 'A Knife in the Dark' ends with Shore's first Isengard music, Gandalf held at Orthanc while Saruman's pits are dug, built on the Isengard five-beat pattern with the boy-soprano Nature's Reclamation line in the middle. The Complete Recordings keep the same take as 'The Caverns of Isengard', a Fellowship cue that our tracklist files under The Two Towers."
+  },
+  {
+   "a": {
+    "n": 14,
+    "t0": 135,
+    "t1": 235
+   },
+   "b": {
+    "n": 18,
+    "t0": 38,
+    "t1": 135
+   },
+   "confidence": "high",
+   "text": "The same recording on two releases: Théoden, freed from Saruman's spell, takes up his sword, and the Rohan theme is heard complete for the first time, a lone Hardanger fiddle growing into full brass. The album folds it into 'The Riders of Rohan'; the Complete Recordings keep it in 'Théoden King'."
+  },
+  {
+   "a": {
+    "n": 15,
+    "t0": 65,
+    "t1": 95
+   },
+   "b": {
+    "n": 18,
+    "t0": 55,
+    "t1": 95
+   },
+   "confidence": "medium",
+   "text": "The Rohan theme in two moments of the same story. When the company first sees Edoras it plays as a thin fiddle line over a kingdom in decline; it returns in full when Théoden is restored. Same melody, from despair to recovery."
+  },
+  {
+   "a": {
+    "n": 18,
+    "t0": 170,
+    "t1": 195
+   },
+   "b": {
+    "n": 22,
+    "t0": 475,
+    "t1": 505
+   },
+   "confidence": "medium",
+   "text": "Rohan again, one film apart. In The Two Towers the theme belongs to Théoden's hall; in The Return of the King it carries the Rohirrim mustering to answer Gondor's beacons, the same people now riding to war for another kingdom."
+  },
+  {
+   "a": {
+    "n": 6,
+    "t0": 40,
+    "t1": 175
+   },
+   "b": {
+    "n": 10,
+    "t0": 130,
+    "t1": 165
+   },
+   "confidence": "medium",
+   "text": "The Shire hymn, the tune later sung as 'In Dreams'. It plays when Frodo wakes in Rivendell and finds Bilbo, and again as Fellowship closes: Sam follows Frodo into the boat, the two go on alone, and the boy soprano sings the tune. Shore ties the melody to the hobbits' friendship and to the home they are leaving; here it is in another key."
+  },
+  {
+   "a": {
+    "n": 6,
+    "t0": 40,
+    "t1": 175
+   },
+   "b": {
+    "n": 10,
+    "t0": 270,
+    "t1": 350
+   },
+   "confidence": "medium",
+   "text": "The Shire hymn, the tune later sung as 'In Dreams'. It plays when Frodo wakes in Rivendell and finds Bilbo, and again as Fellowship closes: Sam follows Frodo into the boat, the two go on alone, and the boy soprano sings the tune. Shore ties the melody to the hobbits' friendship and to the home they are leaving; here it is in another key."
+  },
+  {
+   "a": {
+    "n": 6,
+    "t0": 40,
+    "t1": 175
+   },
+   "b": {
+    "n": 10,
+    "t0": 390,
+    "t1": 420
+   },
+   "confidence": "medium",
+   "text": "The Shire hymn, the tune later sung as 'In Dreams'. It plays when Frodo wakes in Rivendell and finds Bilbo, and again as Fellowship closes: Sam follows Frodo into the boat, the two go on alone, and the boy soprano sings the tune. Shore ties the melody to the hobbits' friendship and to the home they are leaving; here it is in another key."
+  },
+  {
+   "a": {
+    "n": 6,
+    "t0": 140,
+    "t1": 175
+   },
+   "b": {
+    "n": 28,
+    "t0": 370,
+    "t1": 405
+   },
+   "confidence": "medium",
+   "text": "The hobbit hymn at both ends of the journey: soft strings as Frodo recovers in Rivendell, and the grandest setting of the Shire theme in the trilogy when the four hobbits bow at the coronation and all of Gondor kneels to them instead."
+  },
+  {
+   "a": {
+    "n": 10,
+    "t0": 130,
+    "t1": 165
+   },
+   "b": {
+    "n": 28,
+    "t0": 370,
+    "t1": 405
+   },
+   "confidence": "medium",
+   "text": "The Shire hymn closes Fellowship, when Sam refuses to let Frodo go alone, and returns in full orchestra at the coronation, when the hobbits are honoured above kings. The friendship that started the quest is what the music celebrates at its end."
+  },
+  {
+   "a": {
+    "n": 10,
+    "t0": 270,
+    "t1": 350
+   },
+   "b": {
+    "n": 28,
+    "t0": 370,
+    "t1": 405
+   },
+   "confidence": "medium",
+   "text": "The Shire hymn closes Fellowship, when Sam refuses to let Frodo go alone, and returns in full orchestra at the coronation, when the hobbits are honoured above kings. The friendship that started the quest is what the music celebrates at its end."
+  },
+  {
+   "a": {
+    "n": 10,
+    "t0": 390,
+    "t1": 420
+   },
+   "b": {
+    "n": 28,
+    "t0": 370,
+    "t1": 405
+   },
+   "confidence": "medium",
+   "text": "The Shire hymn closes Fellowship, when Sam refuses to let Frodo go alone, and returns in full orchestra at the coronation, when the hobbits are honoured above kings. The friendship that started the quest is what the music celebrates at its end."
+  },
+  {
+   "a": {
+    "n": 10,
+    "t0": 270,
+    "t1": 310
+   },
+   "b": {
+    "n": 28,
+    "t0": 440,
+    "t1": 480
+   },
+   "confidence": "medium",
+   "text": "Most likely the Shire hymn: the sung 'In Dreams' from the end of Fellowship returns as the hobbits travel home after the coronation. One source reading puts the Fellowship theme here instead, but both passages also match Shire-hymn passages elsewhere on the map, which favours the hymn."
+  },
+  {
+   "a": {
+    "n": 10,
+    "t0": 200,
+    "t1": 240
+   },
+   "b": {
+    "n": 20,
+    "t0": 100,
+    "t1": 130
+   },
+   "confidence": "medium",
+   "text": "The Fellowship theme. At Amon Hen it sounds in fragments as the company breaks apart; at Helm's Deep it returns in heroic brass as Gandalf leads the riders down the slope at dawn. The fellowship is scattered, but the alliance it started wins the battle."
+  },
+  {
+   "a": {
+    "n": 10,
+    "t0": 365,
+    "t1": 395
+   },
+   "b": {
+    "n": 20,
+    "t0": 100,
+    "t1": 130
+   },
+   "confidence": "medium",
+   "text": "The Fellowship theme: its last statement in Fellowship, as the scattered company chooses its paths, comes back at Helm's Deep in the dawn charge, when the friends who stayed together turn the battle."
+  },
+  {
+   "a": {
+    "n": 1,
+    "t0": 105,
+    "t1": 172
+   },
+   "b": {
+    "n": 21,
+    "t0": 40,
+    "t1": 90
+   },
+   "confidence": "medium",
+   "text": "Sauron's music returns. The prologue scores the forging of the One Ring and Mordor rising with the Evil of the Ring and Mordor material; the same writing comes back when the Witch-king rises above Minas Morgul and sends his army against Gondor. The danger shown as history in the prologue is now on the move."
+  },
+  {
+   "a": {
+    "n": 29,
+    "t0": 420,
+    "t1": 445
+   },
+   "b": {
+    "n": 30,
+    "t0": 85,
+    "t1": 225
+   },
+   "confidence": "high",
+   "text": "One melody, two forms: the Grey Havens theme that plays as Frodo leaves Middle-earth with the elves is the tune Annie Lennox sings in 'Into the West' over the end credits, in another key."
+  },
+  {
+   "a": {
+    "n": 5,
+    "t0": 165,
+    "t1": 195
+   },
+   "b": {
+    "n": 23,
+    "t0": 240,
+    "t1": 275
+   },
+   "confidence": "low",
+   "text": "Two chases: the Ringwraiths hunting Arwen and Frodo to the ford, and Shelob hunting Frodo in her lair. No shared named theme is documented; the match most likely comes from Shore's action writing for pursuit scenes rather than a leitmotif."
+  },
+  {
+   "a": {
+    "n": 3,
+    "t0": 70,
+    "t1": 92
+   },
+   "b": {
+    "n": 26,
+    "t0": 35,
+    "t1": 60
+   },
+   "confidence": "medium",
+   "text": "Evil of the Ring and the Ringwraiths: in Fellowship the music scores Gandalf's warning and the Nine riding out of Minas Morgul; near the end of the trilogy it returns under the Orc host that Frodo and Sam pass in Mordor. Both moments are about Sauron's servants closing in."
+  }
+ ]
+}

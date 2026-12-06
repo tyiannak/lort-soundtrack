@@ -1,0 +1,711 @@
+{
+ "film": "The Two Towers",
+ "tracks": [
+  {
+   "n": 12,
+   "title": "The Caverns of Isengard",
+   "dur_s": 292,
+   "release_guess": "MISLABELLED: actually The Fellowship of the Ring - The Complete Recordings, Disc 2 Track 2 'The Caverns of Isengard' (4:54). Not a Two Towers cue. The FOTR OST track 'A Knife in the Dark' (3:34) contains an edit of the same recording, which explains the same-recording matches.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "Strider charges the Ringwraiths on Weathertop with sword and torch to save the wounded Frodo.",
+     "film_position": "FOTR (extended), end of the Weathertop sequence, roughly 1h20m in",
+     "motifs": [
+      "The Fellowship (fragments)",
+      "Aragorn heroics (horn figure)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf",
+      "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(soundtrack)"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 90,
+     "timing": "estimated",
+     "scene": "The defeated Wraiths retreat into the night.",
+     "film_position": "FOTR, right after Weathertop",
+     "motifs": [
+      "Threat of Mordor / Mordor material",
+      "Ringwraiths"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 90,
+     "t1": 170,
+     "timing": "estimated",
+     "scene": "Cut to Isengard: the land is stripped and turned into forges and pits where Saruman's army is made.",
+     "film_position": "FOTR, Isengard interlude after Weathertop",
+     "motifs": [
+      "Isengard Five Beat Pattern (5/4 metal percussion)",
+      "Isengard/Orc theme"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 170,
+     "t1": 215,
+     "timing": "estimated",
+     "scene": "Inside the industrial Isengard the music briefly lifts: first appearance of the boy-soprano nature melody, framed by the 5/4 hammering.",
+     "film_position": "FOTR, Isengard interlude",
+     "motifs": [
+      "Nature's Reclamation (boy soprano, debut)",
+      "Isengard Five Beat Pattern (underneath)"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    },
+    {
+     "t0": 215,
+     "t1": 292,
+     "timing": "estimated",
+     "scene": "The 5/4 drive re-enters; Isengard's war machinery continues.",
+     "film_position": "FOTR, Isengard interlude",
+     "motifs": [
+      "Isengard Five Beat Pattern",
+      "Isengard/Orc theme"
+     ],
+     "sources": [
+      "https://www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 89,
+     "t1": 127,
+     "motif": "Isengard Five Beat Pattern / Isengard-Orc theme (possibly preceded by tail of Threat of Mordor)",
+     "note": "Same session take as 'A Knife in the Dark' 1:41-2:18: the FOTR OST track is an album edit that ends with this Isengard music. Offset ~12 s.",
+     "confidence": "medium"
+    },
+    {
+     "t0": 153,
+     "t1": 167,
+     "motif": "Isengard Five Beat Pattern, or the entry of Nature's Reclamation",
+     "note": "Same take as 'A Knife in the Dark' 2:45-2:58 (same ~12 s offset as above, so the OST edit runs continuously from about 1:29 to 2:58 of this cue).",
+     "confidence": "medium"
+    },
+    {
+     "t0": 214,
+     "t1": 232,
+     "motif": "Isengard Five Beat Pattern resuming after the boy-soprano passage (or the end of that passage)",
+     "note": "Same take as 'A Knife in the Dark' 2:56-3:14, but the offset jumps to ~38 s: the OST edit seems to skip about 36 s of this cue (around 2:58-3:34), then rejoins near the end.",
+     "confidence": "low"
+    },
+    {
+     "t0": 56,
+     "t1": 76,
+     "motif": "Fellowship fragments / Aragorn heroics (uncertain)",
+     "note": "Melodic match (different recording) with the opening of ROTK 'The Journey to the Grey Havens'. Our best guess is a Fellowship-theme fragment, which would recur in that ROTK track; not confirmed by any source.",
+     "confidence": "low"
+    }
+   ],
+   "film_actual": "Fellowship (Complete Recordings; filed under Two Towers in our tracklist)"
+  },
+  {
+   "n": 13,
+   "title": "The Uruk-hai",
+   "dur_s": 174,
+   "release_guess": "The Two Towers Original Soundtrack (2002), Track 5 'The Uruk-hai' (2:58)",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 120,
+     "timing": "documented",
+     "scene": "Aragorn, Legolas and Gimli run across the Rohan plains after the captured hobbits; the music turns harsher as the scene cuts to Saruman.",
+     "film_position": "TTT extended ~00:16:30-00:18:30 (CR cue 'The Three Hunters')",
+     "motifs": [
+      "The Fellowship (heroic statement)",
+      "Rohan theme (opening phrase, early hint)",
+      "Isengard / Saruman material"
+     ],
+     "sources": [
+      "http://www.moviemusic.com/mb/Forum1/HTML/012082.html",
+      "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers_(soundtrack)"
+     ]
+    },
+    {
+     "t0": 120,
+     "t1": 174,
+     "timing": "estimated",
+     "scene": "Saruman and the Dark Tower linked; the Uruk-hai press on toward Isengard with their prisoners.",
+     "film_position": "TTT extended ~00:18:30-00:19:35",
+     "motifs": [
+      "Mordor (brass, then rhaita)",
+      "Isengard theme",
+      "Isengard Five Beat Pattern"
+     ],
+     "sources": [
+      "http://www.moviemusic.com/mb/Forum1/HTML/012082.html"
+     ]
+    }
+   ],
+   "passage_notes": []
+  },
+  {
+   "n": 14,
+   "title": "The Riders of Rohan",
+   "dur_s": 242,
+   "release_guess": "The Two Towers Original Soundtrack (2002), Track 3 'The Riders of Rohan' (4:05). Album suite made of several film cues, not in film order.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 55,
+     "timing": "documented",
+     "scene": "Éomer's riders sweep past and then surround Aragorn, Legolas and Gimli; sombre Rohirrim music.",
+     "film_position": "TTT extended ~00:30:25-00:31:20",
+     "motifs": [
+      "Rohan (Rohirrim music, sombre setting)",
+      "ostinato strings"
+     ],
+     "sources": [
+      "http://www.moviemusic.com/mb/Forum1/HTML/012097.html",
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html"
+     ]
+    },
+    {
+     "t0": 55,
+     "t1": 100,
+     "timing": "estimated",
+     "scene": "Gandalf the White rides out from Edoras on Shadowfax to look for Éomer and his men.",
+     "film_position": "TTT extended ~01:26:50 (end of CR 'The King's Decision')",
+     "motifs": [
+      "Gandalf the White (White Rider variation, full orchestra)"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html",
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html"
+     ]
+    },
+    {
+     "t0": 100,
+     "t1": 140,
+     "timing": "estimated",
+     "scene": "Théoden, freed from Saruman's spell, slowly recognises his niece Éowyn.",
+     "film_position": "TTT extended ~01:18:00 (start of CR 'Théoden King')",
+     "motifs": [
+      "Éowyn / Shieldmaiden of Rohan (soft strings)"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html"
+     ]
+    },
+    {
+     "t0": 140,
+     "t1": 231,
+     "timing": "estimated",
+     "scene": "Restored king takes up his sword; first full statement of the Rohan theme, Hardanger fiddle then brass, until he turns on Gríma.",
+     "film_position": "TTT extended ~01:18:30-01:20:00 (CR 'Théoden King' ~0:41-2:12)",
+     "motifs": [
+      "Rohan theme (first complete statement)",
+      "Hardanger fiddle"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html",
+      "https://www.filmtracks.com/titles/lord_rings02.html",
+      "https://www.researchgate.net/publication/326006227_Scoring_the_Familiar_and_Unfamiliar_in_Howard_Shore's_The_Lord_of_the_Rings"
+     ]
+    },
+    {
+     "t0": 231,
+     "t1": 242,
+     "timing": "estimated",
+     "scene": "Closing bars of the Rohan statement.",
+     "film_position": "as above",
+     "motifs": [
+      "Rohan theme"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 140,
+     "t1": 170,
+     "motif": "Rohan theme (opening phrases, Hardanger fiddle)",
+     "note": "Same recording as 'Théoden King' 0:41-1:13: the album suite reuses the film take.",
+     "confidence": "high"
+    },
+    {
+     "t0": 152,
+     "t1": 167,
+     "motif": "Rohan theme",
+     "note": "Sub-span of the same shared take (vs 'Théoden King' 1:17-1:31).",
+     "confidence": "high"
+    },
+    {
+     "t0": 170,
+     "t1": 200,
+     "motif": "Rohan theme (full statement building in brass)",
+     "note": "Same recording as 'Théoden King' 1:10-1:44; matches the published location of the first full Rohan statement (~0:44-1:46 of 'Théoden King').",
+     "confidence": "high"
+    },
+    {
+     "t0": 175,
+     "t1": 190,
+     "motif": "Rohan theme",
+     "note": "Sub-span of the same shared take (vs 'Théoden King' 0:54-1:09).",
+     "confidence": "high"
+    },
+    {
+     "t0": 201,
+     "t1": 231,
+     "motif": "Rohan theme (end of full statement) moving toward Gríma confrontation",
+     "note": "Same recording as 'Théoden King' 1:41-2:12.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "The King of the Golden Hall",
+   "dur_s": 228,
+   "release_guess": "The Two Towers Original Soundtrack (2002), Track 6 'The King of the Golden Hall' (3:49)",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 30,
+     "timing": "documented",
+     "scene": "Gandalf and the three hunters crest a grassy rise and see Edoras on its hill.",
+     "film_position": "TTT extended ~01:09:40 (start of CR 'Edoras')",
+     "motifs": [
+      "The Fellowship (brass prelude)",
+      "Rohan theme"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html",
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html"
+     ]
+    },
+    {
+     "t0": 30,
+     "t1": 95,
+     "timing": "estimated",
+     "scene": "Edoras and the Golden Hall; Éowyn stands alone on the steps of Meduseld in the wind.",
+     "film_position": "TTT extended ~01:12:20-01:13:20 (CR 'Edoras')",
+     "motifs": [
+      "Rohan theme (Hardanger fiddle)",
+      "Edoras / Rohan setting"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html",
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html"
+     ]
+    },
+    {
+     "t0": 95,
+     "t1": 152,
+     "timing": "estimated",
+     "scene": "The visitors enter the hall; the music darkens around Gríma Wormtongue and the withered king.",
+     "film_position": "TTT extended ~01:14:30-01:16:30",
+     "motifs": [
+      "Gríma Wormtongue (low brass/strings)",
+      "Rohan theme fragments"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html",
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html"
+     ]
+    },
+    {
+     "t0": 152,
+     "t1": 228,
+     "timing": "documented",
+     "scene": "Théoden mourns his son at the burial mounds with Gandalf; elegiac horn and choir.",
+     "film_position": "TTT extended ~01:22:30 (end of CR 'Théoden King')",
+     "motifs": [
+      "Rohan theme (elegiac setting)",
+      "choral elegy"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html",
+      "http://www.moviemusic.com/mb/Forum1/HTML/012082.html"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 72,
+     "t1": 88,
+     "motif": "Rohan theme (Hardanger fiddle, Edoras setting)",
+     "note": "Melodic match to 'Théoden King' 1:03-1:22 (different recording): the same Rohan melody, here in its Edoras introduction, there in the full statement for the restored king.",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Evenstar",
+   "dur_s": 191,
+   "release_guess": "The Two Towers Original Soundtrack (2002), Track 8 'Evenstar' feat. Isabel Bayrakdarian (3:15). On the Complete Recordings it sits inside Disc 2 Track 7 'One of the Dúnedain' (7:13).",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 60,
+     "timing": "estimated",
+     "scene": "On the road to Helm's Deep, Aragorn remembers Arwen in Rivendell.",
+     "film_position": "TTT, during the exodus from Edoras (roughly mid-film)",
+     "motifs": [
+      "Aragorn and Arwen / Evenstar",
+      "Rivendell"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html",
+      "https://www.maintitles.net/reviews/the-lord-of-the-rings-the-two-towers/"
+     ]
+    },
+    {
+     "t0": 60,
+     "t1": 191,
+     "timing": "estimated",
+     "scene": "Elrond shows Arwen the grief awaiting her if she stays; a soprano sings over a mournful Rivendell-based line.",
+     "film_position": "TTT, flashback/vision sequence, same section",
+     "motifs": [
+      "Evenstar (soprano, Isabel Bayrakdarian)",
+      "Rivendell",
+      "Lothlórien (hint)"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html",
+      "https://www.maintitles.net/reviews/the-lord-of-the-rings-the-two-towers/",
+      "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers_(soundtrack)"
+     ]
+    }
+   ],
+   "passage_notes": []
+  },
+  {
+   "n": 17,
+   "title": "Eowyn's Dream",
+   "dur_s": 83,
+   "release_guess": "MISLABELLED: actually The Return of the King - The Complete Recordings, Disc 1 Track 9 'Éowyn's Dream' (1:24). Extended-edition-only ROTK scene; not a Two Towers cue.",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 30,
+     "timing": "estimated",
+     "scene": "After the victory feast in Edoras, Aragorn tends the fire in the hall; Éowyn wakes from a nightmare.",
+     "film_position": "ROTK extended, early (night after the celebration at Edoras, before Pippin and the palantír)",
+     "motifs": [
+      "Éowyn and Aragorn theme (opening)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20210125211424/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf",
+      "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(soundtrack)",
+      "https://tolkiengateway.net/wiki/%C3%89owyn%27s_Dream"
+     ]
+    },
+    {
+     "t0": 30,
+     "t1": 83,
+     "timing": "estimated",
+     "scene": "She tells him her dream of darkness; he comforts her and she sleeps holding his hand. The love theme finally completes its second phrase.",
+     "film_position": "same scene",
+     "motifs": [
+      "Éowyn and Aragorn theme (complete)"
+     ],
+     "sources": [
+      "https://web.archive.org/web/20210125211424/http://download.wbr.com/lordoftherings/ROTK/rotk_annotated_score.pdf"
+     ]
+    }
+   ],
+   "passage_notes": [],
+   "film_actual": "Return of the King (Complete Recordings; filed under Two Towers in our tracklist)"
+  },
+  {
+   "n": 18,
+   "title": "Theoden King / The Funeral of Theodred",
+   "dur_s": 370,
+   "release_guess": "The Two Towers - The Complete Recordings (2006), Disc 2 Track 3 'Théoden King' featuring 'The Funeral of Théodred' (Miranda Otto) (6:12)",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 41,
+     "timing": "estimated",
+     "scene": "Théoden, freed from Saruman, looks at Éowyn and knows her again.",
+     "film_position": "TTT extended ~01:18:00",
+     "motifs": [
+      "Éowyn / Shieldmaiden of Rohan (strings)"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html"
+     ]
+    },
+    {
+     "t0": 41,
+     "t1": 132,
+     "timing": "documented",
+     "scene": "The king grips his sword; first complete Rohan theme, Hardanger fiddle growing into full brass.",
+     "film_position": "TTT extended ~01:18:30-01:20:00",
+     "motifs": [
+      "Rohan theme (first full statement)",
+      "Hardanger fiddle"
+     ],
+     "sources": [
+      "https://www.researchgate.net/publication/326006227_Scoring_the_Familiar_and_Unfamiliar_in_Howard_Shore's_The_Lord_of_the_Rings",
+      "https://www.filmtracks.com/titles/lord_rings02.html",
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html"
+     ]
+    },
+    {
+     "t0": 132,
+     "t1": 170,
+     "timing": "estimated",
+     "scene": "Théoden turns on Gríma, who is thrown out of the hall; Aragorn stops the king from killing him.",
+     "film_position": "TTT extended ~01:20",
+     "motifs": [
+      "Gríma Wormtongue",
+      "Rohan theme (fragments)"
+     ],
+     "sources": [
+      "https://www.filmtracks.com/titles/lord_rings02.html"
+     ]
+    },
+    {
+     "t0": 170,
+     "t1": 215,
+     "timing": "estimated",
+     "scene": "The people hail their restored king; Rohan material returns in brass.",
+     "film_position": "TTT extended ~01:20-01:21",
+     "motifs": [
+      "Rohan theme"
+     ],
+     "sources": [
+      "https://www.filmtracks.com/titles/lord_rings02.html"
+     ]
+    },
+    {
+     "t0": 215,
+     "t1": 300,
+     "timing": "estimated",
+     "scene": "Théodred is carried to his burial mound; Éowyn sings a lament in Old English.",
+     "film_position": "TTT extended ~01:21",
+     "motifs": [
+      "The Funeral of Théodred (Éowyn, voice)",
+      "Rohan setting"
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers_(soundtrack)",
+      "https://www.filmtracks.com/titles/lord_rings02.html"
+     ]
+    },
+    {
+     "t0": 300,
+     "t1": 370,
+     "timing": "estimated",
+     "scene": "Théoden weeps at his son's tomb and Gandalf consoles him.",
+     "film_position": "TTT extended ~01:22:30",
+     "motifs": [
+      "Rohan theme (elegiac)",
+      "choral elegy"
+     ],
+     "sources": [
+      "https://www.moviemusic.com/mb/Forum1/HTML/012116.html"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 41,
+     "t1": 73,
+     "motif": "Rohan theme (opening phrases, Hardanger)",
+     "note": "Same recording as 'The Riders of Rohan' 2:20-2:50 (OST album reuses this take).",
+     "confidence": "high"
+    },
+    {
+     "t0": 54,
+     "t1": 69,
+     "motif": "Rohan theme",
+     "note": "Sub-span of the shared take (vs 'The Riders of Rohan' 2:55-3:10).",
+     "confidence": "high"
+    },
+    {
+     "t0": 63,
+     "t1": 82,
+     "motif": "Rohan theme",
+     "note": "Melodic match with 'The King of the Golden Hall' 1:12-1:28 (different recording, Edoras introduction of the same theme).",
+     "confidence": "medium"
+    },
+    {
+     "t0": 70,
+     "t1": 104,
+     "motif": "Rohan theme (full statement)",
+     "note": "Same recording as 'The Riders of Rohan' 2:50-3:20; inside the published span of the first full statement (~0:44-1:46).",
+     "confidence": "high"
+    },
+    {
+     "t0": 77,
+     "t1": 91,
+     "motif": "Rohan theme",
+     "note": "Sub-span of the shared take (vs 'The Riders of Rohan' 2:32-2:47).",
+     "confidence": "high"
+    },
+    {
+     "t0": 101,
+     "t1": 132,
+     "motif": "Rohan theme (close of statement, brass)",
+     "note": "Same recording as 'The Riders of Rohan' 3:21-3:51.",
+     "confidence": "high"
+    },
+    {
+     "t0": 175,
+     "t1": 190,
+     "motif": "Rohan theme (brass, likely)",
+     "note": "Melodic match with ROTK 'The Lighting of the Beacons' 8:03-8:22, where Rohan answers Gondor's call; the shared melody is most likely the Rohan theme. Exact scene at this point in our track is an estimate (acclamation of Théoden or start of the funeral).",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Helm's Deep",
+   "dur_s": 228,
+   "release_guess": "The Two Towers Original Soundtrack (2002), Track 12 'Helm's Deep' (3:53)",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 55,
+     "timing": "estimated",
+     "scene": "Saruman's Uruk-hai army sets out from Isengard toward Helm's Deep.",
+     "film_position": "TTT, second half of the film (~2h10m extended)",
+     "motifs": [
+      "Isengard theme",
+      "Isengard Five Beat Pattern",
+      "martial percussion"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html",
+      "http://www.moviemusic.com/mb/Forum1/HTML/012082.html"
+     ]
+    },
+    {
+     "t0": 55,
+     "t1": 97,
+     "timing": "documented",
+     "scene": "Choral lament over the people of Rohan and their plight.",
+     "film_position": "TTT, refuge/exodus scenes",
+     "motifs": [
+      "choral elegy (Rohan)"
+     ],
+     "sources": [
+      "http://www.moviemusic.com/mb/Forum1/HTML/012082.html"
+     ]
+    },
+    {
+     "t0": 97,
+     "t1": 228,
+     "timing": "estimated",
+     "scene": "Defenders prepare the keep in haste; urgent horns as the host approaches and battle nears.",
+     "film_position": "TTT, before and at the start of the Helm's Deep battle",
+     "motifs": [
+      "Rohan theme",
+      "Isengard theme",
+      "Hardanger fiddle with choir"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html",
+      "https://www.filmtracks.com/titles/lord_rings02.html"
+     ]
+    }
+   ],
+   "passage_notes": []
+  },
+  {
+   "n": 20,
+   "title": "Forth Eorlingas",
+   "dur_s": 192,
+   "release_guess": "The Two Towers Original Soundtrack (2002), Track 16 'Forth Eorlingas' feat. Ben Del Maestro (3:15)",
+   "release_confidence": "high",
+   "segments": [
+    {
+     "t0": 0,
+     "t1": 45,
+     "timing": "estimated",
+     "scene": "At dawn Théoden and Aragorn decide to ride out; the horn of the Hornburg sounds; boy soprano line.",
+     "film_position": "TTT, climax of Helm's Deep (last ~25 min of the film)",
+     "motifs": [
+      "Gandalf the White / choral triplet figure",
+      "Rohan theme",
+      "boy soprano (Ben Del Maestro)"
+     ],
+     "sources": [
+      "http://www.moviemusic.com/mb/Forum1/HTML/012097.html",
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html",
+      "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers_(soundtrack)"
+     ]
+    },
+    {
+     "t0": 45,
+     "t1": 100,
+     "timing": "estimated",
+     "scene": "The riders burst out of the gate and cut through the Uruk-hai on the causeway.",
+     "film_position": "TTT, Helm's Deep climax",
+     "motifs": [
+      "Rohan theme / Rohan Fanfare"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html"
+     ]
+    },
+    {
+     "t0": 100,
+     "t1": 150,
+     "timing": "estimated",
+     "scene": "Gandalf appears on the ridge in the sunrise with Éomer's riders; the cavalry charges down the slope.",
+     "film_position": "TTT, Helm's Deep climax",
+     "motifs": [
+      "Gandalf the White",
+      "The Fellowship",
+      "Rohan theme",
+      "full choir"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html"
+     ]
+    },
+    {
+     "t0": 150,
+     "t1": 192,
+     "timing": "estimated",
+     "scene": "The blinded Uruk-hai are routed and flee toward the strange forest.",
+     "film_position": "TTT, end of the battle",
+     "motifs": [
+      "Rohan theme",
+      "choral climax"
+     ],
+     "sources": [
+      "http://tech.mit.edu/V122/N63/Lord_of_the_Rin.63a.html"
+     ]
+    }
+   ],
+   "passage_notes": [
+    {
+     "t0": 106,
+     "t1": 127,
+     "motif": "The Fellowship theme (heroic brass) - likely; possibly Gandalf the White",
+     "note": "Melodic match (no key shift, different recording) with FOTR 'The Breaking of the Fellowship' 3:33-3:51 and 6:12-6:30. Those spans of that track are dominated by the Fellowship theme, and reviewers list the Fellowship among the themes of this cue, so the Fellowship theme over the downhill charge is our best guess.",
+     "confidence": "medium"
+    }
+   ]
+  }
+ ]
+}

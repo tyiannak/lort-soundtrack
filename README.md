@@ -47,3 +47,18 @@ coloured by same key / another key / same recorded cue; filters, per-film zoom, 
 grid (click to zoom), a list of the longest passages, and a detail panel. `web/audio` is a local
 symlink to `~/ResearchData/lotr_tracks` (git-ignored): the play buttons appear only when it exists,
 so a published copy has no audio.
+
+## 4. Film context (`context/`, `context_export.py`)
+Scenes and leitmotifs per track from published sources, no audio: mainly Doug Adams' annotated
+scores for the Complete Recordings, plus album reviews and track lists (`context/*_notes.md`
+lists sources and uncertainties). `fotr.json`, `ttt.json`, `rotk.json` hold, per track, the
+identified release, time segments (scene in our own words, film position, motifs) and notes on the
+motif heard in each strongly matched range. In-track times are mostly estimates (±10–20 s).
+`explanations.json` holds hand-written explanations for the strongest cross-track passages.
+```bash
+.venv/bin/python export_web.py --context-only   # refresh data.json without recomputing matches
+```
+The detail panel shows the scene and motifs of both moments and why the melody returns
+(hand-written explanation, else the shared motif family, else "no documented shared theme").
+Tracklist caveat: track 12 "The Caverns of Isengard" is a Fellowship cue and track 17
+"Eowyn's Dream" a Return of the King cue, both filed under The Two Towers.
