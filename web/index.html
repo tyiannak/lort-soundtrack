@@ -99,16 +99,28 @@ button, select, input { font: inherit; color: inherit; }
 .chip .count { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 input[type="range"] { width: 130px; accent-color: var(--text-secondary); }
 .val { font-variant-numeric: tabular-nums; color: var(--text-secondary); min-width: 34px; display: inline-block; }
-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px 24px 24px; }
+/* Wide screens: the page fills the window. Below the toolbar, a square map as tall as the room
+   left (a little wider than tall, for the track labels), then two panel columns of the same
+   height that scroll on their own: selection | exploration. */
+body { display: flex; flex-direction: column; height: max(100vh, 620px); }
+header, .filters { flex: 0 0 auto; }
+main {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; grid-template-columns: auto minmax(280px, 1fr) minmax(280px, 1fr);
+  grid-template-rows: minmax(0, 1fr); gap: 14px; padding: 14px 24px 18px;
+}
 .mapwrap {
   position: relative; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
-  overflow: hidden; aspect-ratio: 1 / 1; max-height: calc(100vh - 170px); width: 100%;
-  justify-self: center;
+  overflow: hidden; height: 100%; aspect-ratio: 1.16 / 1; max-width: 58vw;
 }
+.col { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; height: 100%;
+       overflow: auto; scrollbar-width: thin; }
+.col > .card { flex: 0 0 auto; }
+#col-browse .grow { flex: 1 1 auto; min-height: 180px; display: flex; flex-direction: column; }
+#col-browse .grow #list { flex: 1 1 auto; max-height: none; min-height: 0; }
 .mapwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .mapwrap canvas:active { cursor: grabbing; }
 .hint { position: absolute; right: 10px; bottom: 8px; font-size: 12px; color: var(--text-muted); pointer-events: none; }
-aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
 .card h2 { font: 600 13px/1.3 Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin: 0 0 8px; }
 #matrix svg { display: block; width: 100%; height: auto; }
@@ -119,17 +131,17 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .detail .side { border-left: 3px solid var(--border); padding-left: 8px; }
 .detail .side b { display: block; font-weight: 600; }
 .detail .side span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.detail dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 6px 0 10px; }
-.detail dt { color: var(--text-muted); }
-.detail dd { margin: 0; font-variant-numeric: tabular-nums; }
+.detail .meta { margin: 0 0 8px; color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
 .detail .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .note { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
-.ctx { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 8px; }
+.ctx { }
 .ctx h3 { font: 600 12px/1.3 Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin: 0 0 6px; }
 .ctx .why { margin: 0 0 8px; line-height: 1.45; }
 .ctx .scene { margin: 0 0 8px; }
 .ctx .scene b { display: block; font-weight: 600; }
 .ctx .scene p { margin: 2px 0; color: var(--text-secondary); line-height: 1.4; }
+.ctx .scene details summary { cursor: pointer; color: var(--text-muted); font-size: 12px; margin-top: 3px; }
+#ctxcard[hidden] { display: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 .chip { font-size: 11px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; color: var(--text-secondary); }
 .chip.shared { border-color: var(--focus); color: var(--text-primary); font-weight: 600; }
@@ -139,7 +151,8 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 #yt-wrap iframe, #yt-wrap > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 #yt-wrap .ph { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; text-align: center; padding: 0 16px; }
 .rights { font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 8px 0 0; }
-.rights summary { cursor: pointer; color: var(--text-muted); margin-top: 6px; }
+.rights p { margin: 0 0 6px; }
+.rights summary { cursor: pointer; color: var(--text-muted); }
 .rights ol { margin: 6px 0 0; padding-left: 22px; font-size: 11px; }
 .rights a, .ytlinks a { color: inherit; }
 .ytlinks { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
@@ -162,7 +175,15 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 }
 .tip .muted { color: var(--text-secondary); }
 .legend-key { display: inline-flex; align-items: center; gap: 6px; }
-@media (max-width: 980px) {
+/* Medium: map across the top, the two columns side by side below it. Narrow: one column. */
+@media (max-width: 1180px) {
+  body { display: block; height: auto; }
+  main { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .mapwrap { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 1 / 1; max-height: 82vh; max-width: none; }
+  .col { height: auto; overflow: visible; }
+  #col-browse .grow #list { max-height: 360px; }
+}
+@media (max-width: 760px) {
   main { grid-template-columns: 1fr; padding: 12px 16px 20px; }
   header, .filters { padding-left: 16px; padding-right: 16px; }
   .mapwrap { max-height: none; }
@@ -210,7 +231,7 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     <canvas id="map" aria-label="Self-similarity map of the soundtrack" role="img"></canvas>
     <div class="hint" id="hint"></div>
   </div>
-  <aside>
+  <aside class="col" id="col-sel" aria-label="Selected passage">
     <section class="card detail" id="detail" aria-live="polite">
       <h2>Selected passage</h2>
       <p class="detail-empty">Click a line on the map, a cell of the track grid, or an entry in the list.</p>
@@ -220,10 +241,13 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       <div id="yt-wrap"><div class="ph">Select a passage and press ▶ to play it from the official recording.</div></div>
       <div class="rights" id="rights"></div>
     </section>
+    <section class="card" id="ctxcard" hidden aria-live="polite"></section>
+  </aside>
+  <aside class="col" id="col-browse" aria-label="Explore">
     <section class="card" id="matrix">
       <h2>Track × track: longest shared passage</h2>
     </section>
-    <section class="card">
+    <section class="card grow">
       <h2>Longest returning passages</h2>
       <div id="list" role="list"></div>
     </section>
@@ -295,7 +319,7 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   }
   function contextHTML(d, s) {
     const A = ctxAt(d.ta, d.a0, d.a1), B = ctxAt(d.tb, d.b0, d.b1);
-    if (!A && !B) return `<div class="ctx"><p class="note">No film context documented for these tracks yet.</p></div>`;
+    if (!A && !B) return `<div class="ctx"><p class="note" style="margin:0">No film context documented for these tracks yet.</p></div>`;
     const shared = A && B ? A.fam.filter((f) => B.fam.includes(f)) : [];
     const ex = explanationFor(d);
     let why;
@@ -314,12 +338,13 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       const film = X.c.film_actual ? `${esc(X.c.film_actual)}` : SHORT_FILM[filmIdx(t)];
       const conf = X.note ? `motif here: ${esc(X.note.conf)} confidence` : `timing ${esc(X.seg.timing)}`;
       return `<div class="scene">${head}
-        <p>${esc(X.seg.scene)}</p>
-        <p class="conf">${film}${X.seg.where ? " · " + esc(X.seg.where) : ""} · ${conf}</p>
-        ${X.note && X.note.note ? `<p>${esc(X.note.note)}</p>` : ""}
-        <div class="chips">${chips}</div></div>`;
+        <div class="chips">${chips}</div>
+        <details><summary>Scene</summary>
+          <p>${esc(X.seg.scene)}</p>
+          <p class="conf">${film}${X.seg.where ? " · " + esc(X.seg.where) : ""} · ${conf}</p>
+          ${X.note && X.note.note ? `<p>${esc(X.note.note)}</p>` : ""}</details></div>`;
     };
-    return `<div class="ctx"><h3>In the film</h3><p class="why">${why}</p>
+    return `<div class="ctx"><p class="why">${why}</p>
       ${side(d.ta, A, d.a0, d.a1)}${side(d.tb, B, d.b0, d.b1)}
       <p class="note">${esc(CTX.sources_note || "")}</p></div>`;
   }
@@ -680,13 +705,15 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
         · ${esc(y.channel)}${y.provided_by ? `, provided by ${esc(y.provided_by)}` : ""} · ${esc(y.release)}</li>`;
     }).join("");
     document.getElementById("rights").innerHTML = `
-      <p>Audio in this mode comes only from the <b>official uploads on YouTube</b>: the “Howard Shore – Topic”
+      <p>Audio: <b>official YouTube uploads only</b>; this page hosts no audio.</p>
+      <details><summary>Sources and rights</summary>
+      <p>Each passage plays in YouTube’s embedded player from the official upload: the “Howard Shore – Topic”
       and “Annie Lennox – Topic” channels (provided to YouTube by Reprise and Rhino/Warner Records) and Enya’s
-      official channel. This page hosts no audio; it starts YouTube’s embedded player at the analysed passage.</p>
+      official channel.</p>
       <p>Music by Howard Shore; recordings © New Line Productions / Reprise Records / Warner Records, and their
-      respective rightsholders. A non-commercial research page, not affiliated with or endorsed by them.
+      respective rightsholders. An unofficial, non-commercial research page, not affiliated with or endorsed by them.
       Links checked ${esc(YT_DATA.checked)}; passage times may be off by a few seconds on some album tracks.</p>
-      <details><summary>The 30 official videos</summary><ol>${items}</ol></details>
+      <ol>${items}</ol></details>
       ${IP_HOST ? `<p class="warn">This page is open by IP address, where YouTube refuses to embed these videos.
         Open it by host name (e.g. http://localhost:${location.port || 80}/) or use the links.</p>` : ""}`;
   }
@@ -696,8 +723,8 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     const d = describe(s, mirror), k = kind(s);
     const A = clipOf(d.ta, d.a0, d.a1), B = clipOf(d.tb, d.b0, d.b1);
     const el = document.getElementById("detail");
-    const keyText = k === "cue" ? "same recorded music (spectrogram match)" :
-      s.shift === 0 ? "same key" : `another key: ${KEYNAME[s.shift]} semitones`;
+    const keyText = k === "cue" ? "same recorded music" :
+      s.shift === 0 ? "same key" : `another key (${KEYNAME[s.shift]} semitones)`;
     el.innerHTML = `<h2>Selected passage</h2>
       <div class="pair">
         <div class="side" style="border-left-color:${colorOf(k)}"><b>${d.ta.n}. ${d.ta.title}</b>
@@ -705,16 +732,16 @@ aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
         <div class="side" style="border-left-color:${colorOf(k)}"><b>${d.tb.n}. ${d.tb.title}</b>
           <span>${SHORT_FILM[filmIdx(d.tb)]} · ${fmt(d.b0)}–${fmt(d.b1)}</span></div>
       </div>
-      <dl><dt>Length</dt><dd>${s.len.toFixed(1)} s</dd>
-        <dt>Key</dt><dd>${keyText}</dd>
-        <dt>Similarity</dt><dd>${s.sim.toFixed(2)}</dd></dl>
+      <p class="meta">${s.len.toFixed(1)} s · ${keyText} · similarity ${s.sim.toFixed(2)}</p>
       ${mode === "none" ? `<p class="note">No audio source is available for this page.</p>` : `<div class="actions">
         <button class="btn" data-play="a">▶ First</button>
         <button class="btn" data-play="b">▶ Second</button>
         <button class="btn" data-play="ab">▶ One after the other</button>
         <button class="btn" data-play="stop">■</button></div>`}
-      ${mode === "youtube" ? ytNotes(A, B) : ""}
-      ${contextHTML(d, s)}`;
+      ${mode === "youtube" ? ytNotes(A, B) : ""}`;
+    const cc = document.getElementById("ctxcard");
+    cc.innerHTML = `<h2>In the film</h2>${contextHTML(d, s)}`;
+    cc.hidden = false;
     el.querySelectorAll("[data-play]").forEach((b) => b.onclick = () => {
       const p = b.dataset.play;
       if (p === "stop") stopAll();
