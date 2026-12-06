@@ -205,8 +205,9 @@ main {
       <span class="k" style="--c:var(--series-other)">orange</span> the same melody in another key,
       <span class="k" style="--c:var(--series-cue)">grey</span> the very same recording used twice.
       Click a mark to see the scene behind it and to listen. Drag to move, scroll to zoom.</p>
-    <p class="credit">By <a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Theodoros Giannakopoulos</a> ·
-      <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, Multimodal Analysis Group, NCSR “Demokritos”</p>
+    <p class="credit">By <a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Thodoris Giannakopoulos</a> ·
+      <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, Multimodal Analysis Group, NCSR “Demokritos” ·
+      <a href="article.html"><b>Read the article: how the map is made, with six examples</b></a></p>
   </div>
   <button class="btn" id="theme" aria-label="Toggle light or dark theme">Theme</button>
 </header>
@@ -841,6 +842,10 @@ main {
 
   new ResizeObserver(resize).observe(wrap);
   drawMatrix(); renderList(); resize();
+  // deep link from the article: #seg=<segment id> selects and zooms to that passage pair
+  const m = location.hash.match(/seg=(\d+)/);
+  const linked = m && segments.find((x) => x.id === +m[1]);
+  if (linked) select(linked);
 })();
 </script>
 </body>

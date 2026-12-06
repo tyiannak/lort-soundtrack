@@ -93,3 +93,14 @@ The page says explicitly that the audio comes from these official uploads, lists
 
 - **Offsets.** Fourteen soundtrack-album uploads are 3–6 s longer than our copies, and it is not known whether the extra time is at the start or the end. Open `?audio=youtube&calibrate` to get ±0.5 s nudges per track. Line each track up by ear, press "Copy offsets", and write the values into `offset_s` in `context/youtube.json`. Then run `export_web.py --context-only`.
 - **Host name.** YouTube refuses these label videos (error 150) on pages opened by IP address, such as `http://127.0.0.1:8780` or a server reached by raw IP. Use `localhost` locally, and a real domain for a public copy.
+
+## 6. Article (`web/article.html`)
+
+A long-form page that explains the method and walks through six passage pairs, each with the
+official YouTube audio, a zoom of the similarity map, and the story connection.
+
+- `article_figs.py` writes the PNG figures to `web/article/`: notes-over-time, the track x track
+  matrix, and one zoom per example. It needs the cached features. The examples are the segment ids in `EXAMPLES`.
+- `article_src/build_article.py` writes `web/article.html` from `article.tpl.html` (the text),
+  `svgs.py` (the two concept diagrams) and `web/data/data.json`.
+- `build_public.py` copies the article and its figures into `public/`. Each example links into the map with `./#seg=<id>`.

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of Middle-earth: how the music of The Lord of the Rings returns</title>
+<meta name="description" content="How Howard Shore's leitmotifs return across the three Lord of the Rings films: a music information retrieval analysis of the soundtrack, with examples to listen to and the scenes behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f6f4ef; --surface-1: #ffffff; --surface-2: #efece4; --border: #dcd7cb;
+  --text-primary: #191919; --text-secondary: #5c5c5c; --text-muted: #8a8a8a;
+  --series-same: #257de0; --series-other: #f47230; --series-cue: #8a8a8a; --ink: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #121212; --surface-1: #191919; --surface-2: #232323; --border: #333333;
+    --text-primary: #efefef; --text-secondary: #a8a8a8; --text-muted: #7c7c7c;
+    --series-same: #338ced; --series-other: #e76624; --series-cue: #9c9c9c; --ink: #efefef;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121212; --surface-1: #191919; --surface-2: #232323; --border: #333333;
+  --text-primary: #efefef; --text-secondary: #a8a8a8; --text-muted: #7c7c7c;
+  --series-same: #338ced; --series-other: #e76624; --series-cue: #9c9c9c; --ink: #efefef;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--surface-0); color: var(--text-primary); font: 16px/1.65 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration-color: var(--text-muted); text-underline-offset: 2px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+       max-width: 1000px; margin: 0 auto; padding: 14px 24px; font-size: 13px; color: var(--text-secondary); }
+.top a { text-decoration: none; }
+.top .nav a { margin-left: 14px; }
+.btn { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px;
+       cursor: pointer; font: inherit; font-size: 13px; color: inherit; white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+article { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
+h1 { font: 600 44px/1.08 "Cormorant Garamond", Georgia, serif; margin: 28px 0 10px; letter-spacing: 0.005em; }
+.dek { font-size: 19px; line-height: 1.5; color: var(--text-secondary); margin: 0 0 14px; }
+.byline { font-size: 13px; color: var(--text-muted); margin: 0 0 36px; }
+h2 { font: 600 30px/1.2 "Cormorant Garamond", Georgia, serif; margin: 52px 0 10px; }
+h3 { font: 600 15px/1.35 Inter, sans-serif; margin: 30px 0 6px; }
+p { margin: 0 0 14px; }
+.cta { display: inline-block; margin: 4px 0 8px; padding: 9px 16px; border-radius: 8px; text-decoration: none;
+       background: var(--text-primary); color: var(--surface-0); font-weight: 600; font-size: 14px; }
+figure { margin: 26px 0 30px; }
+figure.wide { margin-left: calc(50% - min(480px, 50vw - 12px)); margin-right: calc(50% - min(480px, 50vw - 12px)); }
+figure img, figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 13px; line-height: 1.5; color: var(--text-secondary); margin-top: 10px; }
+figcaption b { color: var(--text-primary); }
+.k { font-weight: 600; white-space: nowrap; }
+.k::before { content: ""; display: inline-block; width: 14px; border-top: 3px solid var(--c); border-radius: 2px;
+             vertical-align: middle; margin: 0 4px 3px 0; }
+.k.dash::before { border-top-style: dashed; }
+/* diagrams */
+svg .lab { font: 600 13px Inter, sans-serif; fill: var(--text-primary); }
+svg .sub, svg .tick { font: 12px Inter, sans-serif; fill: var(--text-muted); }
+svg .wave { fill: none; stroke: var(--text-secondary); stroke-width: 1.3; }
+svg .c { fill: var(--series-same); }
+svg .m { fill: var(--text-primary); }
+svg .m.oth { fill: var(--series-other); }
+svg .frame { fill: none; stroke: var(--border); }
+svg .bg { fill: var(--surface-2); stroke: var(--border); }
+svg .film { stroke: var(--text-muted); stroke-width: 0.8; opacity: 0.6; }
+svg .ln { stroke-width: 3; stroke-linecap: round; }
+svg .ln.same { stroke: var(--series-same); }
+svg .ln.other { stroke: var(--series-other); }
+svg .ln.cue { stroke: var(--series-cue); stroke-dasharray: 5 4; }
+svg .arrow { stroke: var(--text-muted); stroke-width: 1.5; fill: none; }
+svg .arrowhead { fill: var(--text-muted); }
+/* examples */
+.example { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 44px; }
+.example h3 { font: 600 24px/1.25 "Cormorant Garamond", Georgia, serif; margin: 14px 0 4px; }
+.pairline { font-size: 14px; color: var(--text-secondary); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.listen { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.player { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; min-height: 200px; border-radius: 8px; overflow: hidden;
+          background: var(--surface-2); display: none; }
+.player.on { display: block; }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ex-grid { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; margin: 16px 0 6px; }
+.ex-grid img { width: 100%; height: auto; display: block; }
+.ex-grid .cap { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 4px; font-weight: 600; }
+.mapnote { font-size: 15px; }
+.maplink { font-size: 13px; }
+@media (max-width: 720px) {
+  h1 { font-size: 34px; }
+  .ex-grid { grid-template-columns: 1fr; }
+  .ex-grid img { max-width: 360px; }
+}
+footer { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 16px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL · Multimodal Analysis Group</a>
+  <span class="nav"><a href="./">Interactive map</a><button class="btn" id="theme" style="margin-left:14px">Theme</button></span>
+</div>
+
+<article>
+<h1>Echoes of Middle-earth</h1>
+<p class="dek">How the music of <em>The Lord of the Rings</em> keeps returning to itself, and what a computer that only listens can find of that design.</p>
+<p class="byline">By <a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Thodoris Giannakopoulos</a> ·
+  <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, NCSR “Demokritos” · An unofficial research project</p>
+
+<p>Howard Shore’s score for <em>The Lord of the Rings</em> is one of the most carefully built works of film music.
+Across about ten hours of film it sets up a vocabulary of musical ideas, or leitmotifs, each tied to a people,
+a place, an object or a bond between characters: the Shire, the Fellowship, Rohan, the Ring itself. Much of the
+score’s meaning lies in how these ideas come back. A tune first heard in a quiet scene returns much later in the
+story, in another key, at another speed, played by other instruments, and that return says something about the plot.</p>
+<p>This project asks how much of that design a computer can find by listening alone. We compared every few seconds
+of 30 tracks from the soundtrack releases with every other, looking for melodies that come back, and drew all the
+results on one map. Then we went back to the films to ask why each strong match is there. The aim is to make
+visible how a carefully structured work reuses its musical patterns, and how closely that reuse follows the story.</p>
+<p><a class="cta" href="./">Open the interactive map →</a></p>
+
+<h2>How the map is made</h2>
+<figure class="wide">
+<svg viewBox="0 0 960 250" role="img" aria-label="The process: recording, notes over time, comparison of every moment, lines on the map"><polyline points="10,100.0 11,117.5 12,88.9 13,88.1 14,122.5 15,98.6 16,83.1 17,120.0 18,111.4 19,76.2 20,105.4 21,126.4 22,73.5 23,86.5 24,135.7 25,93.6 26,67.7 27,133.6 28,113.3 29,56.8 30,112.7 31,125.4 32,62.0 33,87.8 34,138.3 35,87.8 36,60.4 37,137.8 38,110.3 39,46.2 40,122.2 41,140.0 42,60.3 43,92.9 44,145.2 45,70.8 46,62.7 47,135.5 48,102.2 49,60.3 50,133.5 51,127.7 52,51.7 53,100.8 54,144.6 55,72.2 56,76.9 57,146.9 58,95.5 59,50.3 60,133.4 61,125.2 62,49.3 63,109.0 64,140.3 65,74.6 66,80.7 67,148.9 68,88.7 69,66.9 70,132.2 71,110.3 72,59.1 73,111.1 74,123.5 75,79.3 76,90.6 77,136.8 78,91.3 79,76.5 80,121.7 81,103.8 82,79.0 83,111.5 84,117.5 85,86.1 86,97.8 87,113.1 88,89.9 89,89.0 90,122.2 91,101.0 92,78.4 93,117.2 94,113.2 95,80.2 96,101.1 97,120.4 98,83.8 99,84.7 100,133.0 101,96.9 102,76.2 103,129.0 104,114.9 105,54.8 106,108.5 107,131.8 108,70.7 109,84.2 110,144.4 111,88.5 112,63.3 113,136.8 114,117.0 115,55.0 116,114.5 117,140.0 118,66.2 119,89.8 120,158.0 121,80.8 122,64.1 123,131.7 124,107.8 125,50.8 126,117.1 127,134.7 128,53.4 129,96.5 130,149.3 131,75.1 132,67.8 133,140.8 134,101.0 135,50.9 136,120.7 137,119.9 138,53.4 139,103.0 140,135.1 141,72.7 142,78.0 143,136.6 144,95.1 145,68.0 146,125.5 147,117.2 148,67.3 149,106.8 150,133.8 151,80.5 152,87.7 153,135.0 154,92.4 155,79.5 156,125.9 157,106.9 158,78.5 159,108.2 160,119.6 161,85.2 162,95.8 163,117.5 164,91.2 165,88.1 166,119.0 167,102.4 168,81.3 169,111.4 170,118.5 171,78.1 172,98.3 173,121.1 174,84.4 175,84.9 176,133.1 177,100.0 178,74.0 179,118.3 180,122.1 181,63.0 182,103.1 183,132.0 184,79.0 185,82.8 186,145.5 187,94.6 188,65.7 189,129.5 190,117.5" class="wave"/><text x="100" y="214" text-anchor="middle" class="lab">1. A recording</text><text x="100" y="232" text-anchor="middle" class="sub">sound, all instruments mixed</text><rect x="260" y="25" width="180" height="150" class="bg"/><rect x="260.0" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="260.0" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="260.0" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="267.5" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="267.5" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="267.5" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="275.0" y="150.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="275.0" y="137.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="275.0" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="282.5" y="125.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="282.5" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="282.5" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="290.0" y="125.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="290.0" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="290.0" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="297.5" y="150.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="297.5" y="137.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="297.5" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="305.0" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="305.0" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="305.0" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="312.5" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="312.5" y="62.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="312.5" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="320.0" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="320.0" y="62.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="320.0" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="327.5" y="100.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="327.5" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="335.0" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="335.0" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="335.0" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="342.5" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="342.5" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="342.5" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="350.0" y="150.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="350.0" y="137.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="350.0" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="357.5" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="357.5" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="357.5" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="365.0" y="100.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="365.0" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="372.5" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="372.5" y="62.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="372.5" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="380.0" y="137.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="380.0" y="87.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="380.0" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="387.5" y="137.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="387.5" y="87.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="387.5" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="395.0" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="395.0" y="62.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="395.0" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="402.5" y="100.0" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="402.5" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="410.0" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="410.0" y="62.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="410.0" y="25.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="417.5" y="137.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="417.5" y="87.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="417.5" y="50.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="425.0" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="425.0" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="425.0" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="432.5" y="162.5" width="6.5" height="11.5" class="c" style="opacity:0.90"/><rect x="432.5" y="112.5" width="6.5" height="11.5" class="c" style="opacity:0.30"/><rect x="432.5" y="75.0" width="6.5" height="11.5" class="c" style="opacity:0.30"/><text x="254" y="35.0" text-anchor="end" class="tick">B</text><text x="254" y="172.5" text-anchor="end" class="tick">C</text><text x="350" y="214" text-anchor="middle" class="lab">2. Notes over time</text><text x="350" y="232" text-anchor="middle" class="sub">12 pitch classes, 5 times a second</text><rect x="535" y="25" width="150" height="150" class="bg"/><rect x="580.0" y="45.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="585.0" y="45.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="590.0" y="45.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="585.0" y="50.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="590.0" y="50.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="595.0" y="50.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="590.0" y="55.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="595.0" y="55.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="600.0" y="55.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="595.0" y="60.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="600.0" y="60.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="605.0" y="60.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="600.0" y="65.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="605.0" y="65.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="610.0" y="65.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="605.0" y="70.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="610.0" y="70.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="615.0" y="70.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="610.0" y="75.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="615.0" y="75.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="620.0" y="75.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="615.0" y="80.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="620.0" y="80.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="625.0" y="80.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="620.0" y="85.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="625.0" y="85.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="630.0" y="85.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="625.0" y="90.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="630.0" y="90.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="635.0" y="90.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="545.0" y="95.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="630.0" y="95.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="635.0" y="95.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="640.0" y="95.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="550.0" y="100.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="635.0" y="100.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="640.0" y="100.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="645.0" y="100.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="555.0" y="105.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="640.0" y="105.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="645.0" y="105.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="650.0" y="105.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="560.0" y="110.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="645.0" y="110.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="650.0" y="110.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="655.0" y="110.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="565.0" y="115.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="650.0" y="115.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="655.0" y="115.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="660.0" y="115.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="570.0" y="120.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="655.0" y="120.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="660.0" y="120.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="665.0" y="120.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="575.0" y="125.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="660.0" y="125.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="665.0" y="125.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="670.0" y="125.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="580.0" y="130.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="665.0" y="130.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="670.0" y="130.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="675.0" y="130.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="585.0" y="135.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="670.0" y="135.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="675.0" y="135.0" width="5.00" height="5.00" class="m" style="opacity:0.95"/><rect x="680.0" y="135.0" width="5.00" height="5.00" class="m" style="opacity:0.35"/><rect x="590.0" y="140.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><rect x="595.0" y="145.0" width="5.00" height="5.00" class="m" style="opacity:0.80"/><text x="610" y="214" text-anchor="middle" class="lab">3. Every moment vs every other</text><text x="610" y="232" text-anchor="middle" class="sub">bright = similar phrase</text><rect x="785" y="25" width="150" height="150" class="frame"/><line x1="815" y1="65" x2="865" y2="115" class="ln same"/><line x1="880" y1="55" x2="920" y2="95" class="ln other"/><line x1="825" y1="135" x2="855" y2="165" class="ln same"/><line x1="895" y1="125" x2="935" y2="165" class="ln cue"/><line x1="845" y1="80" x2="870" y2="105" class="ln other"/><line x1="805" y1="145" x2="830" y2="170" class="ln other"/><line x1="835" y1="25" x2="835" y2="175" class="film"/><line x1="785" y1="75" x2="935" y2="75" class="film"/><line x1="885" y1="25" x2="885" y2="175" class="film"/><line x1="785" y1="125" x2="935" y2="125" class="film"/><text x="860" y="214" text-anchor="middle" class="lab">4. Lines on the map</text><text x="860" y="232" text-anchor="middle" class="sub">each line = a returning passage</text><path d="M205 100 h36" class="arrow"/><path d="M241 100 l-7 -5 v10 z" class="arrowhead"/><path d="M465 100 h36" class="arrow"/><path d="M501 100 l-7 -5 v10 z" class="arrowhead"/><path d="M720 100 h36" class="arrow"/><path d="M756 100 l-7 -5 v10 z" class="arrowhead"/></svg>
+<figcaption><b>Figure 1.</b> The process in four steps: a recording becomes notes over time; every moment is
+compared with every other; stretches that match become lines on the map.</figcaption>
+</figure>
+
+<h3>From sound to notes</h3>
+<p>A recording mixes orchestra, choir and voices. For every fifth of a second we keep only a <em>chroma</em>
+profile: how strongly each of the twelve notes of the scale (C, C♯, D and so on) sounds, whatever the octave or
+the instrument. The result is a picture of the music as notes over time. Two performances of the same melody give
+similar pictures even when the instruments, the mix and the recording differ (Figure 2).</p>
+<figure class="wide">
+<img src="article/chroma.png" alt="Notes over time for the Grey Havens theme and for Into the West, before and after moving the second by two semitones" loading="lazy">
+<figcaption><b>Figure 2.</b> Notes over time for the Grey Havens theme near the end of <em>The Return of the King</em>
+(left) and the sung refrain of “Into the West” (middle); darker means the note sounds more strongly. The two look
+different until the second is moved by two semitones (right): then the same melody lines up.</figcaption>
+</figure>
+
+<h3>Comparing every moment with every other</h3>
+<p>We then compare every moment of every track with every moment of every other track. The unit is a phrase of
+about seven seconds rather than a single chord, since a leitmotif is a phrase. Before comparing, the second phrase
+may be moved up or down by any number of semitones and played faster or slower, so the same tune is still found in
+another key or at another tempo. To keep the comparison about melody, each track’s overall key colour is removed,
+and held chords and drones are left out, because they would match almost anything. Only the top 1% of all
+comparisons counts as a match.</p>
+
+<h3>From matches to lines</h3>
+<p>The scores form a large square matrix, with the 30 tracks along both axes in film order. When a melody in one
+track returns in another, the matching moments form a diagonal stripe: as the first passage moves forward in time,
+so does the second (Figure 3). Every stripe at least four seconds long becomes a line on the map, coloured by kind:
+<span class="k" style="--c:var(--series-same)">same key</span>,
+<span class="k" style="--c:var(--series-other)">another key</span>, or
+<span class="k dash" style="--c:var(--series-cue)">the same recording</span> used twice, when not only the melody
+but the sound itself is identical. Finally, for each track we listed the scenes and leitmotifs from published
+analyses of the score, mainly Doug Adams’ annotated scores, so every match can be read against the story.</p>
+<figure class="wide">
+<svg viewBox="0 0 960 270" role="img" aria-label="How returning melodies look in the similarity matrix"><rect x="30" y="20" width="180" height="180" class="bg"/><rect x="52.5" y="50.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="60.0" y="57.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="67.5" y="65.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="75.0" y="72.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="82.5" y="80.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="90.0" y="87.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="97.5" y="95.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="105.0" y="102.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="112.5" y="110.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="120.0" y="117.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="127.5" y="125.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="135.0" y="132.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="142.5" y="140.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="150.0" y="147.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="157.5" y="155.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="165.0" y="162.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="172.5" y="170.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><text x="120" y="226" text-anchor="middle" class="lab">Same tune, same speed</text><text x="120" y="244" text-anchor="middle" class="sub">a line at 45°</text><text x="120" y="14" text-anchor="middle" class="tick">track B →</text><text x="24" y="110" text-anchor="middle" class="tick" transform="rotate(-90 24 110)">track A →</text><rect x="275" y="20" width="180" height="180" class="bg"/><rect x="305.0" y="35.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="305.0" y="42.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="312.5" y="42.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="312.5" y="50.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="320.0" y="57.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="320.0" y="65.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="327.5" y="72.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="327.5" y="80.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="335.0" y="87.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="335.0" y="95.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="342.5" y="95.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="342.5" y="102.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="342.5" y="110.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="350.0" y="110.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="350.0" y="117.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="357.5" y="125.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="357.5" y="132.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="365.0" y="140.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="365.0" y="147.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="372.5" y="155.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="372.5" y="162.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="380.0" y="170.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="380.0" y="177.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="387.5" y="177.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="387.5" y="185.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><text x="365" y="226" text-anchor="middle" class="lab">Same tune, faster in B</text><text x="365" y="244" text-anchor="middle" class="sub">the line tilts</text><text x="365" y="14" text-anchor="middle" class="tick">track B →</text><text x="269" y="110" text-anchor="middle" class="tick" transform="rotate(-90 269 110)">track A →</text><rect x="520" y="20" width="180" height="180" class="bg"/><rect x="565.0" y="57.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="572.5" y="65.0" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="580.0" y="72.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="587.5" y="80.0" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="595.0" y="87.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="602.5" y="95.0" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="610.0" y="102.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="617.5" y="110.0" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="625.0" y="117.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="632.5" y="125.0" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="640.0" y="132.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="647.5" y="140.0" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="655.0" y="147.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="662.5" y="155.0" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><rect x="670.0" y="162.5" width="7.50" height="7.50" class="m oth" style="opacity:0.95"/><text x="610" y="226" text-anchor="middle" class="lab">Same tune, another key</text><text x="610" y="244" text-anchor="middle" class="sub">found after moving B by semitones</text><text x="610" y="14" text-anchor="middle" class="tick">track B →</text><text x="514" y="110" text-anchor="middle" class="tick" transform="rotate(-90 514 110)">track A →</text><rect x="765" y="20" width="180" height="180" class="bg"/><rect x="780.0" y="42.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="855.0" y="42.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="787.5" y="50.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="862.5" y="50.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="795.0" y="57.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="870.0" y="57.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="802.5" y="65.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="877.5" y="65.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="810.0" y="72.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="885.0" y="72.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="817.5" y="80.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="892.5" y="80.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="825.0" y="87.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="900.0" y="87.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="832.5" y="95.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="907.5" y="95.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="780.0" y="117.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="855.0" y="117.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="787.5" y="125.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="862.5" y="125.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="795.0" y="132.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="870.0" y="132.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="802.5" y="140.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="877.5" y="140.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="810.0" y="147.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="885.0" y="147.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="817.5" y="155.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="892.5" y="155.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="825.0" y="162.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="900.0" y="162.5" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="832.5" y="170.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><rect x="907.5" y="170.0" width="7.50" height="7.50" class="m " style="opacity:0.95"/><text x="855" y="226" text-anchor="middle" class="lab">A phrase that repeats</text><text x="855" y="244" text-anchor="middle" class="sub">parallel lines</text><text x="855" y="14" text-anchor="middle" class="tick">track B →</text><text x="759" y="110" text-anchor="middle" class="tick" transform="rotate(-90 759 110)">track A →</text></svg>
+<figcaption><b>Figure 3.</b> What a returning melody looks like in the matrix. The same tune at the same speed draws
+a line at 45°; at another speed the line tilts; in another key it is found only after moving one passage by some
+semitones; a phrase that repeats inside a passage adds parallel lines.</figcaption>
+</figure>
+
+<h2>Results</h2>
+<h3>Which tracks share the most</h3>
+<figure class="wide">
+<img src="article/tracks.png" alt="Track by track matrix of the longest passage shared by each pair of tracks" loading="lazy">
+<figcaption><b>Figure 4.</b> For every pair of tracks, the longest passage they share; darker means longer.
+Dashed squares mark the same recording released twice. Grey lines separate the three films.</figcaption>
+</figure>
+<p>The first thing the matrix shows is that the score does not stay inside one film. On average, two tracks of the
+same film share a passage of 7.4 seconds and two tracks of different films 6.9 seconds: almost the same. The music
+is one continuous fabric across the trilogy, not three separate scores.</p>
+<p>The two darkest cells, marked with dashed squares, are the same recordings released twice: “The Riders of Rohan” and
+“Théoden King” share 61 seconds, “A Knife in the Dark” and “The Caverns of Isengard” 39. Leaving those aside, the
+strongest links join the beginning of the story to its end. The close of the first film, “The Breaking of the
+Fellowship” and “Many Meetings”, returns in the finale “The Return of the King” (24 and 21 seconds). The Prologue,
+where the Ring is forged, returns in “Minas Morgul” (23 s) and “The Lighting of the Beacons” (20 s). The Rohan music of
+the second film returns in “The Battle of the Pelennor Fields” (25 s), when the riders of Rohan charge.</p>
+<p>A few tracks act as hubs: “The Riders of Rohan”, “Théoden King”, “The Return of the King”, “The Breaking of the
+Fellowship” and the Prologue. These are the places where Shore states his main themes in full, and later scenes keep
+pointing back to them; the row of the finale lights up against much of the first film. At the other end,
+“May It Be”, Enya’s end-credits song, shares little with the rest, and so do action cues such as “The Uruk-hai” and
+“Mount Doom”, which are built on rhythm more than on melody.</p>
+
+<h3>Six passages, up close</h3>
+<p>The map holds about 2,600 returning passages between different tracks. Here are six of the clearest, chosen to show
+the different kinds of match. Each one plays from the official recording on YouTube.</p>
+
+<section class="example" id="ex-shire">
+<h3>1. The Shire hymn: from a boat on the river to the coronation</h3>
+<p class="pairline">The Breaking of the Fellowship (Fellowship) 2:17–2:38 ↔ The Return of the King (Return of the King) 6:17–6:39 · same key · 20 s</p>
+<div class="listen">
+  <button class="btn" data-listen="10:137.83:158.08">▶ The Breaking of the Fellowship, 2:17</button>
+  <button class="btn" data-listen="28:377.46:399.2">▶ The Return of the King, 6:17</button>
+</div>
+<div class="player"></div>
+<div class="ex-grid">
+  <div><img src="article/zoom_shire.png" alt="Similarity map around the two passages: The Breaking of the Fellowship against The Return of the King" loading="lazy">
+    <p class="cap">Dashed box: the matched passages. Rows: The Breaking of the Fellowship; columns: The Return of the King.</p></div>
+  <div><p class="label">What the map shows</p><p class="mapnote">One clean line at 45°, twenty seconds long: the same melody at the same speed and in the same key from one end of the box to the other. The shorter parallel lines above and below it are the hymn’s own phrases repeating, each matching another phrase of the other passage.</p>
+    <p class="maplink"><a href="./#seg=49">See it on the interactive map →</a></p></div>
+</div>
+<p class="label">In the story</p>
+<p>At the end of <em>The Fellowship of the Ring</em>, Sam wades into the river after Frodo, almost drowns, and is pulled into the boat; the two go on alone, and the Shire theme plays in its quiet, hymn-like form. In the last film the same melody returns in full orchestra at Aragorn’s coronation, when the four hobbits bow and the new king tells them they bow to no one, and all of Gondor kneels to them instead. Shore gives one tune to the moment the friendship of Frodo and Sam is sealed and to the moment the whole world honours it. What was a private promise between two hobbits in a boat comes back as a public anthem.</p>
+</section>
+<section class="example" id="ex-fellowship">
+<h3>2. The Fellowship theme: from a broken company to the charge at Helm’s Deep</h3>
+<p class="pairline">The Breaking of the Fellowship (Fellowship) 6:12–6:30 ↔ Forth Eorlingas (Two Towers) 1:49–2:07 · same key · 18 s</p>
+<div class="listen">
+  <button class="btn" data-listen="10:372.45:390.47">▶ The Breaking of the Fellowship, 6:12</button>
+  <button class="btn" data-listen="20:109.04:127.06">▶ Forth Eorlingas, 1:49</button>
+</div>
+<div class="player"></div>
+<div class="ex-grid">
+  <div><img src="article/zoom_fellowship.png" alt="Similarity map around the two passages: The Breaking of the Fellowship against Forth Eorlingas" loading="lazy">
+    <p class="cap">Dashed box: the matched passages. Rows: The Breaking of the Fellowship; columns: Forth Eorlingas.</p></div>
+  <div><p class="label">What the map shows</p><p class="mapnote">Again a single line at 45°, eighteen seconds long, with no key change. The two shorter lines at the corners of the box are the opening and closing phrases of the theme meeting each other, a sign that the theme is built from a phrase that repeats.</p>
+    <p class="maplink"><a href="./#seg=68">See it on the interactive map →</a></p></div>
+</div>
+<p class="label">In the story</p>
+<p>The Fellowship theme belongs to the company of nine: it grows as they set out from Rivendell and is heard for the last time in the first film as it closes, after the company has broken apart at Amon Hen. In <em>The Two Towers</em> the same melody returns in heroic brass at dawn over Helm’s Deep, as Gandalf appears on the ridge with Éomer’s riders and charges down the slope. Aragorn, Legolas and Gimli are fighting inside the fortress and Gandalf comes from outside: members of the broken fellowship win a battle together again, and the music says that the alliance is not over. Our reading of the theme in this cue is likely but not certain; some sources hear Gandalf’s theme in the same passage.</p>
+</section>
+<section class="example" id="ex-rohan">
+<h3>3. The Rohan theme: from a kingdom in decline to its king restored</h3>
+<p class="pairline">The King of the Golden Hall (Two Towers) 1:12–1:28 ↔ Théoden King (Two Towers) 1:03–1:22 · same key · 16 s</p>
+<div class="listen">
+  <button class="btn" data-listen="15:72.26:88.79">▶ The King of the Golden Hall, 1:12</button>
+  <button class="btn" data-listen="18:63.9:82.29">▶ Théoden King, 1:03</button>
+</div>
+<div class="player"></div>
+<div class="ex-grid">
+  <div><img src="article/zoom_rohan.png" alt="Similarity map around the two passages: The King of the Golden Hall against Théoden King" loading="lazy">
+    <p class="cap">Dashed box: the matched passages. Rows: The King of the Golden Hall; columns: Théoden King.</p></div>
+  <div><p class="label">What the map shows</p><p class="mapnote">One line at 45°, sixteen and a half seconds long, in the same key but from two different recordings. To the left, further lines at the same angle show the theme’s phrases appearing again a few seconds apart in “Théoden King”.</p>
+    <p class="maplink"><a href="./#seg=88">See it on the interactive map →</a></p></div>
+</div>
+<p class="label">In the story</p>
+<p>When Aragorn, Legolas, Gimli and Gandalf first reach Edoras, the Rohan theme is a thin line on a solo Hardanger fiddle, while Éowyn stands alone on the steps of the Golden Hall in the wind. The kingdom is failing: its king sits under Saruman’s spell and his son has just died. Later, freed from the spell, Théoden takes up his sword, and the theme is heard complete for the first time, the fiddle growing into full brass. The map finds the same melody in both places: Shore introduces Rohan with the tune it will need for its recovery, and saves the full statement for the moment the recovery happens.</p>
+</section>
+<section class="example" id="ex-evil">
+<h3>4. The music of Sauron: from the forging of the Ring to the gates of Minas Morgul</h3>
+<p class="pairline">Prologue: One Ring to Rule Them All (Fellowship) 2:07–2:51 ↔ Minas Morgul (Return of the King) 1:00–1:23 · same key · 23 s</p>
+<div class="listen">
+  <button class="btn" data-listen="1:127.43:171.83">▶ Prologue: One Ring to Rule Them All, 2:07</button>
+  <button class="btn" data-listen="21:60.19:83.59">▶ Minas Morgul, 1:00</button>
+</div>
+<div class="player"></div>
+<div class="ex-grid">
+  <div><img src="article/zoom_evil.png" alt="Similarity map around the two passages: Prologue: One Ring to Rule Them All against Minas Morgul" loading="lazy">
+    <p class="cap">Dashed box: the matched passages. Rows: Prologue: One Ring to Rule Them All; columns: Minas Morgul.</p></div>
+  <div><p class="label">What the map shows</p><p class="mapnote">Not a thin line but a wide band, taller than it is wide. The prologue passage lasts 44 seconds and its partner in “Minas Morgul” 23, so the later scene moves through the same material about twice as fast. The band is wide because this is slow, low brass harmony rather than a crisp tune: many alignments agree, so the match is as much about harmony and orchestral colour as about melody.</p>
+    <p class="maplink"><a href="./#seg=27">See it on the interactive map →</a></p></div>
+</div>
+<p class="label">In the story</p>
+<p>In the prologue of the first film Sauron forges the Ring in Mount Doom, darkness spreads and the armies of Mordor gather; this is where Shore introduces the music of the Ring’s evil and the brass figures of Mordor. In <em>The Return of the King</em> the same writing returns when Minas Morgul erupts, a green beam shoots into the sky, and the Witch-king rises on his winged beast to lead an army against Gondor. Doug Adams describes the Morgul statement as the Evil of the Ring in its classic setting. What the prologue told as ancient history is now happening: the music connects the war of the past to the one that is starting.</p>
+</section>
+<section class="example" id="ex-greyhavens">
+<h3>5. The Grey Havens and “Into the West”: one farewell, told twice</h3>
+<p class="pairline">The Journey to the Grey Havens (Return of the King) 7:06–7:22 ↔ Into the West (Return of the King) 1:31–1:46 · another key (2 semitones) · 14 s</p>
+<div class="listen">
+  <button class="btn" data-listen="29:426.5:442.85">▶ The Journey to the Grey Havens, 7:06</button>
+  <button class="btn" data-listen="30:91.95:106.25">▶ Into the West, 1:31</button>
+</div>
+<div class="player"></div>
+<div class="ex-grid">
+  <div><img src="article/zoom_greyhavens.png" alt="Similarity map around the two passages: The Journey to the Grey Havens against Into the West" loading="lazy">
+    <p class="cap">Dashed box: the matched passages. Rows: The Journey to the Grey Havens; columns: Into the West.</p></div>
+  <div><p class="label">What the map shows</p><p class="mapnote">An orange line: the same melody, in another key (two semitones apart). Several lines run in parallel because the refrain repeats inside the song; the map finds this passage matching both the first and the later refrain of “Into the West”.</p>
+    <p class="maplink"><a href="./#seg=132">See it on the interactive map →</a></p></div>
+</div>
+<p class="label">In the story</p>
+<p>In the last scene of the trilogy Frodo leaves Middle-earth with the elves. He smiles back from the ship, the ship sails into the West, and Sam, Merry and Pippin turn away; the cellos play the Grey Havens theme. Over the end credits Annie Lennox sings “Into the West”, and Adams identifies the song as the vocal form of the same theme. The film ends twice with the same farewell: first without words, at the moment of parting, then sung, once the story is over and the audience is left with it.</p>
+</section>
+<section class="example" id="ex-isengard">
+<h3>6. Isengard: the same recording on two albums</h3>
+<p class="pairline">A Knife in the Dark (Fellowship) 1:41–2:18 ↔ The Caverns of Isengard (Fellowship) 1:29–2:07 · same recording · 38 s</p>
+<div class="listen">
+  <button class="btn" data-listen="4:101.05:138.76">▶ A Knife in the Dark, 1:41</button>
+  <button class="btn" data-listen="12:89.54:127.99">▶ The Caverns of Isengard, 1:29</button>
+</div>
+<div class="player"></div>
+<div class="ex-grid">
+  <div><img src="article/zoom_isengard.png" alt="Similarity map around the two passages: A Knife in the Dark against The Caverns of Isengard" loading="lazy">
+    <p class="cap">Dashed box: the matched passages. Rows: A Knife in the Dark; columns: The Caverns of Isengard.</p></div>
+  <div><p class="label">What the map shows</p><p class="mapnote">A grey, dark and wide line, the strongest match of its kind on the map. Here not only the notes but the sound itself is identical: a check of the full spectrum along the line flags it as the same recording, not a theme that returns. Matches like this are the longest in the collection because nothing at all differs.</p>
+    <p class="maplink"><a href="./#seg=6">See it on the interactive map →</a></p></div>
+</div>
+<p class="label">In the story</p>
+<p>This pair is not a return within the story but a trace of how the music was released. The album version of “A Knife in the Dark” ends with Shore’s first music for Isengard: Gandalf held at Orthanc while Saruman’s pits are dug, built on a five-beat pattern of metal percussion. In the finished film this music sits in a different cue, and the Complete Recordings release it there as “The Caverns of Isengard”. Finding it lets the method tell apart two things a listener could confuse: a theme that comes back, and a recording that was reused.</p>
+</section>
+
+<footer>
+<p>Audio plays only from the official uploads on YouTube (the “Howard Shore – Topic” and “Annie Lennox – Topic”
+channels, provided to YouTube by Reprise and Rhino/Warner Records); this page hosts no audio. Music by Howard Shore;
+recordings © New Line Productions / Reprise Records / Warner Records and their respective rightsholders. An unofficial,
+non-commercial research project, not affiliated with or endorsed by them.</p>
+<p>Scene and leitmotif readings are ours, from published sources, mainly Doug Adams’ annotated scores for the three films;
+times inside tracks are approximate. ·
+<a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Thodoris Giannakopoulos</a> ·
+<a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, Multimodal Analysis Group, NCSR “Demokritos”</p>
+</footer>
+</article>
+
+<script>
+(async function () {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("eome-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("theme").onclick = () => {
+    const dark = getComputedStyle(root).colorScheme.includes("dark");
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("eome-theme", root.dataset.theme); } catch (e) {}
+  };
+  // Listen buttons: the official upload of each track (data.json -> youtube), loaded only on click.
+  let yt = null;
+  try { yt = (await (await fetch("data/data.json")).json()).youtube; } catch (e) {}
+  document.querySelectorAll("[data-listen]").forEach((b) => {
+    const [n, t0, t1] = b.dataset.listen.split(":");
+    const v = yt && yt.tracks[n];
+    if (!v) { b.disabled = true; return; }
+    const start = Math.max(0, Math.floor(+t0 + v.offset - 1)), end = Math.ceil(+t1 + v.offset + 1);
+    b.onclick = () => {
+      const box = b.closest(".example").querySelector(".player");
+      box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?start=${start}&end=${end}&autoplay=1&rel=0"
+        title="${b.textContent.trim()}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      box.classList.add("on");
+    };
+  });
+})();
+</script>
+</body>
+</html>

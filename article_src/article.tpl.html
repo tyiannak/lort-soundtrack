@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of Middle-earth: how the music of The Lord of the Rings returns</title>
+<meta name="description" content="How Howard Shore's leitmotifs return across the three Lord of the Rings films: a music information retrieval analysis of the soundtrack, with examples to listen to and the scenes behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f6f4ef; --surface-1: #ffffff; --surface-2: #efece4; --border: #dcd7cb;
+  --text-primary: #191919; --text-secondary: #5c5c5c; --text-muted: #8a8a8a;
+  --series-same: #257de0; --series-other: #f47230; --series-cue: #8a8a8a; --ink: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #121212; --surface-1: #191919; --surface-2: #232323; --border: #333333;
+    --text-primary: #efefef; --text-secondary: #a8a8a8; --text-muted: #7c7c7c;
+    --series-same: #338ced; --series-other: #e76624; --series-cue: #9c9c9c; --ink: #efefef;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121212; --surface-1: #191919; --surface-2: #232323; --border: #333333;
+  --text-primary: #efefef; --text-secondary: #a8a8a8; --text-muted: #7c7c7c;
+  --series-same: #338ced; --series-other: #e76624; --series-cue: #9c9c9c; --ink: #efefef;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--surface-0); color: var(--text-primary); font: 16px/1.65 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration-color: var(--text-muted); text-underline-offset: 2px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+       max-width: 1000px; margin: 0 auto; padding: 14px 24px; font-size: 13px; color: var(--text-secondary); }
+.top a { text-decoration: none; }
+.top .nav a { margin-left: 14px; }
+.btn { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px;
+       cursor: pointer; font: inherit; font-size: 13px; color: inherit; white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+article { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
+h1 { font: 600 44px/1.08 "Cormorant Garamond", Georgia, serif; margin: 28px 0 10px; letter-spacing: 0.005em; }
+.dek { font-size: 19px; line-height: 1.5; color: var(--text-secondary); margin: 0 0 14px; }
+.byline { font-size: 13px; color: var(--text-muted); margin: 0 0 36px; }
+h2 { font: 600 30px/1.2 "Cormorant Garamond", Georgia, serif; margin: 52px 0 10px; }
+h3 { font: 600 15px/1.35 Inter, sans-serif; margin: 30px 0 6px; }
+p { margin: 0 0 14px; }
+.cta { display: inline-block; margin: 4px 0 8px; padding: 9px 16px; border-radius: 8px; text-decoration: none;
+       background: var(--text-primary); color: var(--surface-0); font-weight: 600; font-size: 14px; }
+figure { margin: 26px 0 30px; }
+figure.wide { margin-left: calc(50% - min(480px, 50vw - 12px)); margin-right: calc(50% - min(480px, 50vw - 12px)); }
+figure img, figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 13px; line-height: 1.5; color: var(--text-secondary); margin-top: 10px; }
+figcaption b { color: var(--text-primary); }
+.k { font-weight: 600; white-space: nowrap; }
+.k::before { content: ""; display: inline-block; width: 14px; border-top: 3px solid var(--c); border-radius: 2px;
+             vertical-align: middle; margin: 0 4px 3px 0; }
+.k.dash::before { border-top-style: dashed; }
+/* diagrams */
+svg .lab { font: 600 13px Inter, sans-serif; fill: var(--text-primary); }
+svg .sub, svg .tick { font: 12px Inter, sans-serif; fill: var(--text-muted); }
+svg .wave { fill: none; stroke: var(--text-secondary); stroke-width: 1.3; }
+svg .c { fill: var(--series-same); }
+svg .m { fill: var(--text-primary); }
+svg .m.oth { fill: var(--series-other); }
+svg .frame { fill: none; stroke: var(--border); }
+svg .bg { fill: var(--surface-2); stroke: var(--border); }
+svg .film { stroke: var(--text-muted); stroke-width: 0.8; opacity: 0.6; }
+svg .ln { stroke-width: 3; stroke-linecap: round; }
+svg .ln.same { stroke: var(--series-same); }
+svg .ln.other { stroke: var(--series-other); }
+svg .ln.cue { stroke: var(--series-cue); stroke-dasharray: 5 4; }
+svg .arrow { stroke: var(--text-muted); stroke-width: 1.5; fill: none; }
+svg .arrowhead { fill: var(--text-muted); }
+/* examples */
+.example { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 44px; }
+.example h3 { font: 600 24px/1.25 "Cormorant Garamond", Georgia, serif; margin: 14px 0 4px; }
+.pairline { font-size: 14px; color: var(--text-secondary); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.listen { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.player { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; min-height: 200px; border-radius: 8px; overflow: hidden;
+          background: var(--surface-2); display: none; }
+.player.on { display: block; }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ex-grid { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; margin: 16px 0 6px; }
+.ex-grid img { width: 100%; height: auto; display: block; }
+.ex-grid .cap { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 4px; font-weight: 600; }
+.mapnote { font-size: 15px; }
+.maplink { font-size: 13px; }
+@media (max-width: 720px) {
+  h1 { font-size: 34px; }
+  .ex-grid { grid-template-columns: 1fr; }
+  .ex-grid img { max-width: 360px; }
+}
+footer { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 16px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL · Multimodal Analysis Group</a>
+  <span class="nav"><a href="./">Interactive map</a><button class="btn" id="theme" style="margin-left:14px">Theme</button></span>
+</div>
+
+<article>
+<h1>Echoes of Middle-earth</h1>
+<p class="dek">How the music of <em>The Lord of the Rings</em> keeps returning to itself, and what a computer that only listens can find of that design.</p>
+<p class="byline">By <a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Thodoris Giannakopoulos</a> ·
+  <a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, NCSR “Demokritos” · An unofficial research project</p>
+
+<p>Howard Shore’s score for <em>The Lord of the Rings</em> is one of the most carefully built works of film music.
+Across about ten hours of film it sets up a vocabulary of musical ideas, or leitmotifs, each tied to a people,
+a place, an object or a bond between characters: the Shire, the Fellowship, Rohan, the Ring itself. Much of the
+score’s meaning lies in how these ideas come back. A tune first heard in a quiet scene returns much later in the
+story, in another key, at another speed, played by other instruments, and that return says something about the plot.</p>
+<p>This project asks how much of that design a computer can find by listening alone. We compared every few seconds
+of 30 tracks from the soundtrack releases with every other, looking for melodies that come back, and drew all the
+results on one map. Then we went back to the films to ask why each strong match is there. The aim is to make
+visible how a carefully structured work reuses its musical patterns, and how closely that reuse follows the story.</p>
+<p><a class="cta" href="./">Open the interactive map →</a></p>
+
+<h2>How the map is made</h2>
+<figure class="wide">
+{FIG1}
+<figcaption><b>Figure 1.</b> The process in four steps: a recording becomes notes over time; every moment is
+compared with every other; stretches that match become lines on the map.</figcaption>
+</figure>
+
+<h3>From sound to notes</h3>
+<p>A recording mixes orchestra, choir and voices. For every fifth of a second we keep only a <em>chroma</em>
+profile: how strongly each of the twelve notes of the scale (C, C♯, D and so on) sounds, whatever the octave or
+the instrument. The result is a picture of the music as notes over time. Two performances of the same melody give
+similar pictures even when the instruments, the mix and the recording differ (Figure 2).</p>
+<figure class="wide">
+<img src="article/chroma.png" alt="Notes over time for the Grey Havens theme and for Into the West, before and after moving the second by two semitones" loading="lazy">
+<figcaption><b>Figure 2.</b> Notes over time for the Grey Havens theme near the end of <em>The Return of the King</em>
+(left) and the sung refrain of “Into the West” (middle); darker means the note sounds more strongly. The two look
+different until the second is moved by two semitones (right): then the same melody lines up.</figcaption>
+</figure>
+
+<h3>Comparing every moment with every other</h3>
+<p>We then compare every moment of every track with every moment of every other track. The unit is a phrase of
+about seven seconds rather than a single chord, since a leitmotif is a phrase. Before comparing, the second phrase
+may be moved up or down by any number of semitones and played faster or slower, so the same tune is still found in
+another key or at another tempo. To keep the comparison about melody, each track’s overall key colour is removed,
+and held chords and drones are left out, because they would match almost anything. Only the top 1% of all
+comparisons counts as a match.</p>
+
+<h3>From matches to lines</h3>
+<p>The scores form a large square matrix, with the 30 tracks along both axes in film order. When a melody in one
+track returns in another, the matching moments form a diagonal stripe: as the first passage moves forward in time,
+so does the second (Figure 3). Every stripe at least four seconds long becomes a line on the map, coloured by kind:
+<span class="k" style="--c:var(--series-same)">same key</span>,
+<span class="k" style="--c:var(--series-other)">another key</span>, or
+<span class="k dash" style="--c:var(--series-cue)">the same recording</span> used twice, when not only the melody
+but the sound itself is identical. Finally, for each track we listed the scenes and leitmotifs from published
+analyses of the score, mainly Doug Adams’ annotated scores, so every match can be read against the story.</p>
+<figure class="wide">
+{FIG3}
+<figcaption><b>Figure 3.</b> What a returning melody looks like in the matrix. The same tune at the same speed draws
+a line at 45°; at another speed the line tilts; in another key it is found only after moving one passage by some
+semitones; a phrase that repeats inside a passage adds parallel lines.</figcaption>
+</figure>
+
+<h2>Results</h2>
+<h3>Which tracks share the most</h3>
+<figure class="wide">
+<img src="article/tracks.png" alt="Track by track matrix of the longest passage shared by each pair of tracks" loading="lazy">
+<figcaption><b>Figure 4.</b> For every pair of tracks, the longest passage they share; darker means longer.
+Dashed squares mark the same recording released twice. Grey lines separate the three films.</figcaption>
+</figure>
+<p>The first thing the matrix shows is that the score does not stay inside one film. On average, two tracks of the
+same film share a passage of 7.4 seconds and two tracks of different films 6.9 seconds: almost the same. The music
+is one continuous fabric across the trilogy, not three separate scores.</p>
+<p>The two darkest cells, marked with dashed squares, are the same recordings released twice: “The Riders of Rohan” and
+“Théoden King” share 61 seconds, “A Knife in the Dark” and “The Caverns of Isengard” 39. Leaving those aside, the
+strongest links join the beginning of the story to its end. The close of the first film, “The Breaking of the
+Fellowship” and “Many Meetings”, returns in the finale “The Return of the King” (24 and 21 seconds). The Prologue,
+where the Ring is forged, returns in “Minas Morgul” (23 s) and “The Lighting of the Beacons” (20 s). The Rohan music of
+the second film returns in “The Battle of the Pelennor Fields” (25 s), when the riders of Rohan charge.</p>
+<p>A few tracks act as hubs: “The Riders of Rohan”, “Théoden King”, “The Return of the King”, “The Breaking of the
+Fellowship” and the Prologue. These are the places where Shore states his main themes in full, and later scenes keep
+pointing back to them; the row of the finale lights up against much of the first film. At the other end,
+“May It Be”, Enya’s end-credits song, shares little with the rest, and so do action cues such as “The Uruk-hai” and
+“Mount Doom”, which are built on rhythm more than on melody.</p>
+
+<h3>Six passages, up close</h3>
+<p>The map holds about 2,600 returning passages between different tracks. Here are six of the clearest, chosen to show
+the different kinds of match. Each one plays from the official recording on YouTube.</p>
+
+{EXAMPLES}
+
+<footer>
+<p>Audio plays only from the official uploads on YouTube (the “Howard Shore – Topic” and “Annie Lennox – Topic”
+channels, provided to YouTube by Reprise and Rhino/Warner Records); this page hosts no audio. Music by Howard Shore;
+recordings © New Line Productions / Reprise Records / Warner Records and their respective rightsholders. An unofficial,
+non-commercial research project, not affiliated with or endorsed by them.</p>
+<p>Scene and leitmotif readings are ours, from published sources, mainly Doug Adams’ annotated scores for the three films;
+times inside tracks are approximate. ·
+<a href="https://tyiannak.github.io/" target="_blank" rel="noopener">Thodoris Giannakopoulos</a> ·
+<a href="https://magcil.github.io/" target="_blank" rel="noopener">MagCIL</a>, Multimodal Analysis Group, NCSR “Demokritos”</p>
+</footer>
+</article>
+
+<script>
+(async function () {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("eome-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("theme").onclick = () => {
+    const dark = getComputedStyle(root).colorScheme.includes("dark");
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("eome-theme", root.dataset.theme); } catch (e) {}
+  };
+  // Listen buttons: the official upload of each track (data.json -> youtube), loaded only on click.
+  let yt = null;
+  try { yt = (await (await fetch("data/data.json")).json()).youtube; } catch (e) {}
+  document.querySelectorAll("[data-listen]").forEach((b) => {
+    const [n, t0, t1] = b.dataset.listen.split(":");
+    const v = yt && yt.tracks[n];
+    if (!v) { b.disabled = true; return; }
+    const start = Math.max(0, Math.floor(+t0 + v.offset - 1)), end = Math.ceil(+t1 + v.offset + 1);
+    b.onclick = () => {
+      const box = b.closest(".example").querySelector(".player");
+      box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?start=${start}&end=${end}&autoplay=1&rel=0"
+        title="${b.textContent.trim()}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      box.classList.add("on");
+    };
+  });
+})();
+</script>
+</body>
+</html>
