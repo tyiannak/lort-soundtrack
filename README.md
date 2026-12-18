@@ -3,6 +3,12 @@
 Visualizing how melodic material (leitmotifs) recurs across the Lord of the Rings soundtrack,
 and later relating those recurrences to what happens on screen.
 
+[![The track-by-track similarity map of the web page](assets/screenshot.png)](https://tyiannak.github.io/lort-soundtrack/)
+
+*The self-similarity map: each row and column is a track in film order; blue = the same melody in
+the same key, orange = in another key, grey = the same recorded cue.
+[Open the live page](https://tyiannak.github.io/lort-soundtrack/).*
+
 ## Data (not in the repo)
 - `~/ResearchData/lotr_tracks/`: 30 WAV tracks (48 kHz stereo) + `tracklist.csv` (n, film, title, start_s, end_s)
 - `~/ResearchData/lotr_features/`: cached features, one `.npz` per track + `params.json`
